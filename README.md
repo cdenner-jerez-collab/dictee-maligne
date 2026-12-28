@@ -1,222 +1,103 @@
-# 🦊 Dictée Maligne
+# 🦊 Dictée Maligne · Le terrier de Pixel
 
-**Des mots, des syllabes et des phrases à réviser avec des exercices variés.**
+**Du CP au CM2 • Version 2.1 • Créée par Chloé Denner-Jerez**
 
-Dictée Maligne est une application web pour s’entraîner à la lecture, à l’encodage et à l’orthographe à partir de ses propres listes. Elle propose des réglages du **CP au CM2**, une lecture audio et un suivi des résultats par élève.
+Préparez une dictée à partir des mots de la classe. L’élève écoute, reconstitue et écrit les mots, puis retrouve ses progrès et habille Pixel avec les étoiles gagnées. L’application fonctionne dans un navigateur, en classe ou à la maison, sans création de compte en ligne.
 
-Créée par **Chloé Denner-Jerez**, elle peut être utilisée en classe ou à la maison, directement dans un navigateur, sans création de compte.
+[Ouvrir Dictée Maligne](https://cdenner-jerez-collab.github.io/dictee-maligne/) · [Voir les nouveautés](CHANGELOG.md)
 
-👉 [Ouvrir Dictée Maligne](https://cdenner-jerez-collab.github.io/dictee-maligne/)
+## Préparer une première séance
 
-## Fonctionnalités
-
-- Préparation de séances à partir de mots, de syllabes, de phrases et de familles de mots.
-- Neuf types d’exercices, à sélectionner selon les besoins.
-- Profils d’élèves avec historique des résultats.
-- Lecture avec une voix française et une vitesse réglable.
-- Révision intelligente basée sur les réponses précédentes.
-- Bilan de séance, reprise des exercices ratés et fiche à imprimer.
-- Export et import des données au format JSON.
-- Lecture d’une liste photographiée par reconnaissance de texte.
-- Génération de phrases de conjugaison à partir du CE2.
-
-## Démarrage rapide
-
-1. Ouvrir l’application et créer un profil avec **« Nouvel élève »**.
-2. Choisir le niveau de classe et la longueur de séance.
-3. Saisir la liste à travailler, avec une entrée par ligne.
-4. Vérifier le découpage en syllabes proposé.
-5. Choisir les exercices, la voix et la vitesse de lecture.
-6. Cliquer sur **« Commencer la séance »**.
-7. Consulter le bilan, rejouer les erreurs ou imprimer une fiche à réviser.
-
-Les formats **courte** et **normale** correspondent à une base de 15 ou 30 exercices. Le nombre peut être supérieur lorsque la liste contient beaucoup de mots ou lorsque la révision intelligente ajoute des répétitions. Le format **complète** utilise tous les exercices générés, avant l’adaptation liée à l’historique.
-
-## Préparer une liste
-
-### Mots et syllabes
-
-Saisir un mot ou une syllabe par ligne :
+1. Dans **Espace adulte**, sélectionnez un profil ou cliquez sur **Nouvel élève**.
+2. Choisissez le niveau avant de personnaliser les exercices. Un changement de niveau rétablit la sélection par défaut.
+3. Choisissez une séance **courte** (15 défis maximum), **normale** (30 maximum) ou **complète** (tous les défis retenus).
+4. Copiez cette liste pour un premier essai. Laissez le découpage des lignes en mots séparés désactivé.
 
 ```text
-chapeau
-tortue
-ba
-bi
-so
-os
-```
-
-Pour imposer le découpage d’un mot, séparer ses syllabes avec des tirets :
-
-```text
-cha-peau
-tor-tue
-```
-
-Sans tirets, le découpage est automatique et doit être vérifié. Les tirets servent de séparateurs et sont retirés du mot utilisé dans les exercices.
-
-Pour saisir plusieurs syllabes sur une même ligne, cocher **« Découper chaque ligne en mots/syllabes séparés »** :
-
-```text
-so sa si os
-```
-
-Cette option produit quatre entrées distinctes. Sans elle, une ligne contenant plusieurs mots est traitée comme une phrase.
-
-### Phrases
-
-Saisir une phrase par ligne. Pour choisir le mot ciblé dans les exercices, l’entourer d’astérisques :
-
-```text
-Le *chat* dort sur le tapis.
-La *tortue* avance doucement.
-```
-
-Sans astérisques, l’application choisit automatiquement une cible. Une phrase avec un mot entre astérisques reste une phrase, même si l’option de découpage des lignes est cochée.
-
-### Familles de mots
-
-Utiliser le format `mot > dérivé1, dérivé2` :
-
-```text
-dent > dentiste, dentifrice
+cha/peau
+lapin
+jardin
+Le *lapin* traverse le jardin.
 jardin > jardinier, jardinage
 ```
 
-Cocher **« Mots de la même famille »** pour générer les exercices correspondants.
+5. Ouvrez **Vérifier la liste et écouter les sons**. Écoutez les mots et les syllabes, puis ajustez la voix française et la vitesse de lecture.
+6. Cochez **Mots de la même famille** pour utiliser la dernière ligne. À partir du CE2, cochez aussi **Phrase à trous** pour travailler le mot *lapin* en contexte.
+7. Cliquez sur **Commencer la séance**. À la fin, choisissez **Rejouer les erreurs** ou **Fiche à réviser** pour imprimer le bilan de travail.
 
-### Liste photographiée
+Pour parcourir toute la liste, choisissez **Complète** et désactivez **Révision intelligente** si vous souhaitez inclure les mots déjà maîtrisés. Chaque entrée doit être compatible avec au moins un exercice sélectionné.
 
-Cliquer sur **« Lire une photo de la liste »**, puis sélectionner une image. Le texte reconnu est ajouté à la liste existante.
+## Saisir une liste
 
-Relire et corriger le résultat avant de commencer : la reconnaissance peut comporter des erreurs et nécessite une connexion Internet.
+Utilisez une ligne par entrée. Le tableau présente les formats acceptés.
 
-## Les exercices
+| À travailler | Saisie | Résultat |
+|---|---|---|
+| Mot ou syllabe | `lapin` ou `ba` | Une entrée par ligne. |
+| Syllabes écrites | `cha/peau` | Le mot reste « chapeau ». L’ancien format `cha-peau` reste accepté. |
+| Mot composé | `=porte-clés` | Le signe égal préserve le trait d’union et disparaît dans l’exercice. |
+| Plusieurs syllabes | `so sa si os` | Quatre entrées si le découpage des lignes en mots séparés est activé. |
+| Phrase | `Le chat dort.` | L’application choisit le mot cible si le découpage des lignes est désactivé. |
+| Mot répété | `Le chat regarde le *chat*.` | Seul le deuxième « chat » est ciblé. Entourez un seul mot entier. |
+| Famille | `dent > dentiste, dentifrice` | L’élève cherche un mot de la famille de « dent ». |
 
-| Exercice | Ce que fait l’élève |
-| --- | --- |
-| Écoute et clique sur la bonne syllabe | Écouter puis choisir la syllabe parmi plusieurs propositions. |
-| Remets les lettres de la syllabe dans l’ordre | Reconstituer une syllabe avec des lettres mélangées. |
-| Autres façons d’écrire ce son | Identifier une autre graphie d’un même son. |
-| Remets les lettres dans l’ordre | Reconstituer un mot ; certains mots longs sont proposés en tuiles de syllabes à partir du CE2. |
-| Dictée flash | Observer un mot ou une phrase, puis le saisir de mémoire après sa disparition. |
-| Phrase à trous | Choisir la bonne forme pour compléter une phrase. |
-| Chasse à l’erreur | Écouter et reconnaître l’orthographe attendue parmi plusieurs propositions. |
-| Mot mystère | Retrouver un mot à l’aide d’indices progressifs. |
-| Mots de la même famille | Choisir un dérivé du mot proposé. |
+La banque contient **116 entrées** pour le découpage écrit. Les syllabes simples peuvent aussi être reconnues. Si un mot apparaît dans « Mots entiers uniquement », ajoutez des barres obliques pour l’utiliser dans les activités syllabiques.
 
-Le changement de niveau applique une sélection d’exercices par défaut.
+**À partir d’une photo** — Sélectionnez **Lire une photo de la liste**. Le texte reconnu s’ajoute à la liste existante. Relisez notamment les accents, les apostrophes et les retours à la ligne. Cette fonction nécessite une connexion Internet pour charger les ressources de reconnaissance de texte.
 
-Le module des graphies est proposé en CP et désactivé par défaut ; les phrases à trous sont proposées à partir du CE2. Les familles de mots nécessitent leur format de saisie spécifique.
+## Choisir les exercices
 
-## Conjugaison
+| Activité | Travail proposé |
+|---|---|
+| Écoute et clique sur la bonne syllabe | Reconnaître la syllabe entendue parmi des formes proches. |
+| Remets les lettres de la syllabe dans l’ordre | Reconstituer une syllabe en respectant l’ordre des lettres. |
+| Autres façons d’écrire ce son | Repérer une autre graphie du même son sur une sélection de mots de CP. |
+| Remets les lettres dans l’ordre | Reconstruire un mot. À partir du CE2, certains mots longs sont proposés en tuiles de syllabes. |
+| Dictée flash | Observer, cacher, écrire de mémoire et vérifier. |
+| Phrase à trous | Dès le CE2, choisir ou saisir le mot manquant selon les propositions disponibles. |
+| Chasse à l’erreur | Reconnaître l’orthographe correcte parmi des propositions préparées pour 51 mots. |
+| Mot mystère | Écrire le mot entendu, avec des indices supplémentaires si nécessaire. |
+| Mots de la même famille | Reconnaître un dérivé fourni dans la liste. |
+| Conjugaison | Dès le CE2, compléter une forme verbale à partir du champ de conjugaison. |
 
-À partir du CE2, un champ permet de saisir des verbes à l’infinitif, un par ligne :
+Si la **Chasse à l’erreur** est indisponible pour certains mots, activez aussi **Mot mystère** pour les travailler à l’écrit.
 
-```text
-chanter
-finir
-être
-aller
-```
+### Conjugaison
 
-Les temps disponibles sont :
+Dans le champ dédié, saisissez un infinitif par ligne, par exemple `chanter`, `finir`, `être` ou `aller`. Choisissez le présent, l’imparfait, le futur ou le passé composé et vérifiez l’aperçu. Le générateur prend en charge **165 verbes**. Pour un verbe non reconnu, saisissez directement une phrase dans la liste, par exemple `Les enfants *dessinent* un arbre.`
 
-- le **présent** ;
-- le **futur** ;
-- l’**imparfait** ;
-- le **passé composé**.
+## Corriger et suivre les progrès
 
-L’application génère des phrases qui alimentent les exercices activés.
+Par défaut, l’application vérifie la casse, les accents et la ponctuation. Dans **Voix et correction**, vous pouvez régler séparément la vérification des majuscules, la tolérance de certains accents sur les voyelles et la prise en compte de la ponctuation des phrases. Les apostrophes, les traits d’union et les séparations entre mots restent nécessaires.
 
-Le moteur utilise des règles simplifiées et une liste de verbes irréguliers : il ne couvre pas tous les verbes ni tous les accords. Vérifier l’aperçu et les formes proposées ; pour maîtriser précisément le contenu, saisir ses propres phrases dans la liste.
+**Une réponse acceptée avec tolérance peut rapporter un point sans valider la maîtrise.** L’application affiche alors la forme attendue.
 
-## Audio et correction
+Avec **Révision intelligente**, les difficultés reviennent plus souvent et les cibles maîtrisées sont écartées. La maîtrise demande deux réussites écrites exactes, sans indice supplémentaire, sur deux jours distincts, en **Mot mystère** ou en **Phrase à trous** avec saisie. Un choix dans un QCM ne compte pas pour ces deux validations.
 
-Choisir une voix française parmi celles disponibles dans le navigateur. La vitesse est réglable ; le bouton **🐢** permet une écoute ralentie dans les exercices qui le proposent.
+> **Exemple** — Lundi, Léa écrit « chapeau » correctement deux fois. Cela compte pour une journée. Mardi, elle se trompe puis se corrige. L’erreur remet le compteur à zéro et mardi ne compte pas. Deux réussites exactes sans aide mercredi et vendredi permettent de valider le mot.
 
-Pour les réponses saisies, l’option **« Tolérance accents et ponctuation »**, activée par défaut, accepte l’absence d’accents et ignore certains signes de ponctuation. La désactiver pour exiger ces éléments.
+L’élève retrouve ses séances dans **Progrès**. L’adulte peut consulter **Suivi** pour repérer les mots à retravailler et les cibles maîtrisées.
 
-La casse reste ignorée et les espaces entre les mots restent significatifs.
+## Étoiles et vestiaire
 
-La disponibilité des voix et leur fonctionnement hors connexion dépendent du navigateur et du système : une voix peut utiliser un service local ou distant.[^voix]
+Les bonnes réponses rapportent des étoiles à dépenser dans le **Vestiaire** de Pixel. Le bonus de connexion est attribué une fois par jour et augmente avec la série de jours consécutifs.
 
-## Suivi et révision intelligente
+| Jour de la série | 1 | 2 | 3 | 4 | 5 et suivants |
+|---|---:|---:|---:|---:|---:|
+| Étoiles offertes | 1 | 3 | 5 | 8 | 12 |
 
-Le bouton **« Suivi »** affiche une vue des profils et le détail de l’élève sélectionné : résultats, mots à revoir et cibles classées par l’algorithme comme maîtrisées ou en difficulté.
+## Sauvegarder ou changer d’appareil
 
-Jusqu’à **50 séances terminées** sont conservées par élève ; le détail affiche les dix dernières. Une séance interrompue n’apparaît pas comme une séance terminée dans l’historique.
+La liste et les réglages sont communs aux profils. Chaque élève conserve son historique, ses acquis et son vestiaire dans le navigateur utilisé. Il n’y a pas de synchronisation automatique entre appareils ou entre deux adresses du site.
 
-Lorsque **« Révision intelligente »** est cochée :
+1. Exportez les données au format JSON avant de vider le navigateur ou de changer d’appareil.
+2. Ouvrez l’application sur l’appareil de destination et sauvegardez d’abord ses données si nécessaire.
+3. Importez le fichier JSON. **La confirmation remplace les profils, les listes et les réglages de destination.**
 
-- Une cible est écartée lorsque son nombre de réussites dépasse son nombre d’erreurs d’au moins trois.
-- Une cible ayant davantage d’erreurs que de réussites peut être proposée plus souvent.
-- Si toutes les cibles sont écartées, changer la liste ou décocher cette option pour les retravailler.
+Conservez les sauvegardes des élèves dans un espace privé, hors du dépôt GitHub.
 
-Ces catégories correspondent aux règles internes de l’application.
+## Publier avec GitHub Pages
 
-## Sauvegardes et données
+Placez [index.html](index.html), `README.md` et [CHANGELOG.md](CHANGELOG.md) à la racine du dossier publié. Pour ce dépôt, si la publication se fait depuis la branche `main`, sélectionnez **Settings → Pages → Deploy from a branch → main → / (root)**, puis enregistrez.
 
-Les profils, les résultats, la liste et les réglages sont enregistrés dans le **stockage local du navigateur** (`localStorage`).
-
-La liste et les réglages sont communs aux profils ; l’historique et les compteurs de réussite sont propres à chaque élève.
-
-Il n’y a pas de synchronisation automatique entre appareils ou navigateurs.
-
-- **Exporter** télécharge le fichier `dictee-maligne-sauvegarde.json` avec l’ensemble des données enregistrées.
-- **Importer** restaure une sauvegarde produite par l’application. **L’import remplace les données courantes ; il ne fusionne pas les profils.**
-
-Exporter régulièrement pour conserver une copie et transférer les données.
-
-L’effacement des données du navigateur supprime la sauvegarde locale. En navigation privée, les données sont effacées à la fermeture de la session privée ; pour un fichier ouvert directement depuis l’ordinateur, le comportement du stockage peut varier selon le navigateur.[^stockage]
-
-## Utilisation locale et connexion Internet
-
-Le fichier HTML peut être téléchargé et ouvert directement dans un navigateur avec JavaScript activé. Les exercices sont générés dans la page, sans serveur applicatif.
-
-Certaines fonctions ou ressources dépendent toutefois d’Internet :
-
-- **Reconnaissance de texte** : chargement de Tesseract.js et de ses ressources.
-- **Polices** : chargement de Baloo 2 et Atkinson Hyperlegible depuis Google Fonts.
-- **Lecture audio** : connexion éventuelle selon la voix utilisée.
-
-L’application ne contient pas de mécanisme dédié de mise en cache hors connexion du site publié.
-
-## Publication sur GitHub Pages
-
-Pour publier l’application depuis la racine d’une branche du dépôt :
-
-1. Ajouter le fichier de l’application sous le nom **`index.html`**, en minuscules, à la racine du dépôt.
-2. Ajouter ce fichier **`README.md`** au même emplacement.
-3. Ouvrir **Settings → Pages**.
-4. Choisir **Deploy from a branch** comme source.
-5. Sélectionner la branche contenant les fichiers, par exemple `main`, puis le dossier **`/ (root)`**, et enregistrer.
-6. Consulter l’adresse publiée dans les réglages de GitHub Pages.
-
-Le fichier d’entrée doit se trouver au niveau supérieur du dossier choisi comme source de publication.[^pages]
-
-| Fichier | Rôle |
-| --- | --- |
-| `index.html` | Application : structure HTML, styles CSS et logique JavaScript. |
-| `README.md` | Présentation du projet et mode d’emploi. |
-
-## Technologies
-
-- **HTML, CSS et JavaScript**, réunis dans un fichier.
-- **Web Speech API** pour la synthèse vocale.
-- **localStorage** pour les données enregistrées dans le navigateur.
-- **Tesseract.js 5.0.4**, chargé à la demande pour la reconnaissance de texte.
-- **Google Fonts** pour les polices de l’interface.
-
-Aucune installation de dépendances ni compilation n’est nécessaire pour ouvrir le fichier HTML.
-
-## Références
-
-Les fonctionnalités décrites correspondent au code du fichier `dictée-maligne.html` fourni pour rédiger cette documentation.
-
-[^pages]: GitHub Docs, [Configuration d’une source de publication](https://docs.github.com/fr/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site) et [Création d’un site GitHub Pages](https://docs.github.com/fr/pages/getting-started-with-github-pages/creating-a-github-pages-site), consultées le 30 septembre 2026.
-
-[^stockage]: Contributeurs de MDN, [Window : propriété localStorage](https://developer.mozilla.org/fr/docs/Web/API/Window/localStorage), page mise à jour le 1er août 2026, consultée le 30 septembre 2026.
-
-[^voix]: Contributeurs de MDN, [SpeechSynthesisVoice: localService property](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesisVoice/localService), consultée le 30 septembre 2026.
+Seul `index.html` est nécessaire au lancement. Les deux fichiers Markdown documentent l’utilisation et les mises à jour. Après publication, vérifiez la lecture audio sur l’appareil de l’élève. Les voix et la prononciation des syllabes dépendent du navigateur et du système.

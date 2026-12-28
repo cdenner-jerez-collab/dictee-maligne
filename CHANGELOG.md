@@ -1,0 +1,44 @@
+# Historique de Dictée Maligne
+
+[Retour au guide d’utilisation](README.md) · [Ouvrir l’application](https://cdenner-jerez-collab.github.io/dictee-maligne/)
+
+## 2.1 — 28 décembre 2026
+
+### À vérifier après la mise à jour
+
+- **Correction** — Les réglages sont stricts par défaut. Si vous utilisiez l’ancienne tolérance, vérifiez les trois options dans **Voix et correction**.
+- **Suivi** — L’historique des séances est conservé. Les anciens scores seuls ne suffisent plus à classer un mot comme maîtrisé. Certains mots peuvent donc réapparaître.
+- **Listes longues** — Les séances courtes et normales s’arrêtent désormais à 15 et 30 défis maximum. Choisissez **Complète** pour parcourir tous les exercices retenus.
+
+### Révision intelligente
+
+- Remplacement du seuil de trois réussites nettes par deux journées distinctes de réussite écrite exacte, sans indice supplémentaire.
+- Seuls **Mot mystère** et **Phrase à trous** avec réponse saisie peuvent valider une journée. Les QCM et les réponses tolérées restent distincts de la maîtrise.
+- Une erreur réinitialise les journées validées pour la cible. La correction le jour même ne valide pas une nouvelle journée.
+- Les répétitions des cibles difficiles sont prises en compte avant d’appliquer la limite de séance.
+
+### Préparation des listes et audio
+
+- Ajout d’un aperçu pour écouter séparément les mots et leurs syllabes avec la voix de l’appareil.
+- Signalement des lignes mal formées, des mots sans découpage disponible et des incompatibilités avec les exercices de famille ou de chasse à l’erreur.
+- Ajout du séparateur `/` pour les syllabes écrites et du préfixe `=` pour conserver les traits d’union. Le format historique `cha-peau` reste accepté.
+- Intégration de 116 entrées de découpage. Les mots sans découpage reconnu restent utilisables en entier.
+- Suppression des entrées identiques pour un même mot ou une même phrase avec la même cible.
+
+### Correction et exercices
+
+- Réglages indépendants pour les majuscules, les accents des voyelles et la ponctuation des phrases. Affichage du modèle attendu en cas d’écart toléré.
+- Prise en compte des apostrophes droites et typographiques. Une réponse vide invite l’élève à écrire avant de valider.
+- Ciblage précis d’un mot répété dans une phrase. Une saisie au clavier est proposée lorsqu’aucun choix préparé n’est disponible pour la phrase à trous.
+- Limitation de la chasse à l’erreur à 51 mots avec des propositions préparées. Pour les familles, remplacement des dérivés inventés par des mots existants.
+- Contrôle des choix en double et de l’ordre initial des tuiles à reconstituer.
+
+### Conjugaison
+
+- Génération encadrée pour 165 verbes au présent, à l’imparfait, au futur et au passé composé. Signalement des infinitifs non pris en charge.
+- Révision de formes irrégulières, de verbes en `-ger`, `-cer` et `-yer`, et de certains accords au passé composé.
+- Sélection de compléments adaptés aux verbes pour les phrases générées.
+
+### Vérifications et limites
+
+Les tests automatisés ont couvert les cinq niveaux, dix modalités et 7 920 combinaisons de conjugaison. Ce dernier nombre correspond à 165 verbes × 6 personnes × 4 temps × 2 variantes de genre. Ces contrôles vérifient la cohérence de la génération. Une relecture linguistique exhaustive et des essais audio sur les appareils des élèves restent à effectuer.
