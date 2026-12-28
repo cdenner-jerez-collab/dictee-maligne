@@ -61,15 +61,18 @@ nav{gap:4px}nav button,.meters button,.light,.primary,.btn-main,.btn-ghost,.btn-
         <option value="30" selected>Normale — 30 exercices max</option>
         <option value="0">Complète — tous les exercices</option>
       </select>
-      <div class="help">Les exercices sont répartis sur tous les mots : en séance courte, chaque mot est quand même travaillé au moins une fois si possible.</div>
+      <div class="help">Les séances de 15 et 30 défis respectent cette limite. Si la liste est plus longue, choisissez la séance complète pour tout travailler.</div>
 
       </div><div class="card"><label for="liste">Liste à étudier (un mot ou une phrase par ligne)</label>
       <textarea id="liste" placeholder="chapeau
 tortue
 Le chat dort sur le tapis.
 cha-peau  (pour indiquer vous-même le découpage en syllabes)"></textarea>
-      <div class="help">Astuce : séparez les syllabes vous-même avec un tiret (ex. cha-peau) pour un découpage garanti, sinon l'application le fait automatiquement. Dans une phrase, entourez le mot à travailler d'astérisques : Le *chat* dort. Pour une famille de mots, écrivez une ligne « mot &gt; dérivé1, dérivé2 » (ex. dent &gt; dentifrice, dentiste). <b>Pour travailler des syllabes pures (ba, bi, so, os…), entrez-les une par ligne</b> : chaque syllabe devient la cible des exercices d'écoute et d'encodage.</div>
-      <div class="status warn" id="sylWarning"></div>
+      <div class="help">Une entrée par ligne. Indiquez les syllabes écrites avec <b>cha/peau</b> (ou cha-peau). Pour garder un vrai trait d’union, écrivez <b>=porte-clés</b>. Pour cibler un mot, écrivez « Le *chat* dort. ». Pour une famille, « dent &gt; dentiste, dentifrice ». Seuls les découpages enregistrés et ceux que vous indiquez sont utilisés.</div>
+      <div class="status warn" style="white-space:pre-line" id="sylWarning"></div>
+      <details style="margin-top:12px"><summary>Vérifier la liste et écouter les sons</summary>
+      <p class="help">Écoutez les extraits avant de lancer une séance. Si la voix lit mal un son, désactivez les deux activités syllabiques dans « Choix des exercices ».</p>
+      <div id="listenStatus" role="status"></div><div id="listenList"></div></details>
 
       <div class="check-row"><input type="checkbox" id="splitWords"><div><div class="t">Découper chaque ligne en mots/syllabes séparés</div><div class="d">« so sa si os » devient 4 syllabes travaillées une par une — sinon la ligne entière est traitée comme une phrase. Une ligne contenant des astérisques reste toujours une phrase (ex. Le *chat* dort.).</div></div></div>
 
@@ -80,7 +83,7 @@ finir
 être
 aller
 dormir"></textarea>
-        <div class="help">Chaque verbe est conjugué au temps choisi et inséré dans une phrase d'entraînement, avec un mot de la liste quand il y en a. Les verbes irréguliers courants sont reconnus — vérifiez l'aperçu ci-dessous.</div>
+        <div class="help">Chaque verbe est conjugué au temps choisi et inséré dans une phrase d'entraînement, avec un complément adapté lorsqu’il est disponible. Les verbes irréguliers courants sont reconnus — vérifiez l'aperçu ci-dessous.</div>
         <label for="tensConj">Temps de conjugaison travaillé</label>
         <select id="tensConj">
           <option value="present">Présent</option>
@@ -111,19 +114,22 @@ dormir"></textarea>
       <label for="rateSel">Vitesse de lecture</label>
       <input type="range" id="rateSel" min="0.5" max="1.2" step="0.05" value="0.9">
       <div class="help" id="rateLabel"></div>
-      <div class="check-row"><input type="checkbox" id="tolAccents" checked><div><div class="t">Tolérance accents et ponctuation</div><div class="d">« é » accepté comme « e », ponctuation ignorée — décochez pour une dictée strictement orthographique. Les espaces restent toujours obligatoires dans les phrases.</div></div></div>
+      <label class="check-row"><input type="checkbox" id="caps" checked>Vérifier les majuscules et les minuscules</label>
+<label class="check-row"><input type="checkbox" id="tolAccents">Tolérer les erreurs d’accents sur les voyelles</label>
+<label class="check-row"><input type="checkbox" id="skipPunct">Ignorer la ponctuation des phrases</label>
+<div class="help">Par défaut, la correction est stricte. Les apostrophes, traits d’union et séparations entre mots restent obligatoires. Les écarts tolérés sont signalés et ne valident pas la maîtrise.</div>
     </details>
     <details class="card"><summary>Choix des exercices</summary>
       <div class="check-row"><input type="checkbox" id="ex-syllabe" checked><div><div class="t">Écoute et clique sur la bonne syllabe</div><div class="d">avec syllabes proches et syllabe inversée — fonctionne aussi sur des syllabes seules (ba, so…)</div></div></div>
       <div class="check-row"><input type="checkbox" id="ex-encodage" checked><div><div class="t">Remets les lettres de la syllabe dans l'ordre</div><div class="d">encoder chaque syllabe du mot — l'ordre compte : « so » et « os » ne se lisent pas pareil !</div></div></div>
-      <div class="check-row" id="row-graphie"><input type="checkbox" id="ex-graphie" checked><div><div class="t">Autres façons d'écrire ce son (fin CP)</div><div class="d">relie les différentes graphies d'un même son, jamais mélangées dans un même mot</div></div></div>
+      <div class="check-row" id="row-graphie"><input type="checkbox" id="ex-graphie" checked><div><div class="t">Autres façons d'écrire ce son (fin CP)</div><div class="d">sur une sélection de mots et de graphies</div></div></div>
       <div class="check-row"><input type="checkbox" id="ex-lettres" checked><div><div class="t">Remets les lettres dans l'ordre</div><div class="d">reconstruction de l'orthographe du mot — en tuiles-syllabes pour les mots longs (CE2 et +)</div></div></div>
       <div class="check-row"><input type="checkbox" id="ex-flash" checked><div><div class="t">Dictée flash (regarde, cache, écris, vérifie)</div><div class="d">mémorisation par rappel actif</div></div></div>
       <div class="check-row" id="row-phrase"><input type="checkbox" id="ex-phrase" checked><div><div class="t">Phrase à trous</div><div class="d">utiliser le mot dans une phrase — nécessite au moins une phrase dans la liste, à partir du CE2</div></div></div>
-      <div class="check-row"><input type="checkbox" id="ex-chasse" checked><div><div class="t">Chasse à l'erreur</div><div class="d">écoute le mot et repère la seule orthographe correcte parmi des erreurs plausibles (lettres inversées, lettres oubliées, é/è confondus…)</div></div></div>
+      <div class="check-row"><input type="checkbox" id="ex-chasse" checked><div><div class="t">Chasse à l'erreur</div><div class="d">uniquement pour les mots dont les propositions ont été préparées</div></div></div>
       <div class="check-row"><input type="checkbox" id="ex-mystere" checked><div><div class="t">Mot mystère</div><div class="d">indices progressifs (nombre de lettres, première syllabe…) à découvrir avant d'écrire le mot</div></div></div>
       <div class="check-row"><input type="checkbox" id="ex-famille"><div><div class="t">Mots de la même famille</div><div class="d">nécessite une ligne « mot &gt; dérivé1, dérivé2 » dans la liste</div></div></div>
-      <div class="check-row"><input type="checkbox" id="adaptive" checked><div><div class="t">Révision intelligente 🧠</div><div class="d">les mots et syllabes déjà bien maîtrisés ne sont plus proposés à l'élève ; ceux qu'il rate reviennent plus souvent — basé sur l'historique de l'élève sélectionné</div></div></div>
+      <div class="check-row"><input type="checkbox" id="adaptive" checked><div><div class="t">Révision intelligente 🧠</div><div class="d">Un mot est maîtrisé après deux jours distincts de réussite écrite exacte, sans indice supplémentaire, en mot mystère ou en phrase à trous saisie. Une erreur relance ce suivi. Les exercices de reconnaissance restent disponibles.</div></div></div>
     </details><div class="row"><button class="btn-main" id="startBtn">Commencer la séance ▸</button>
       <button class="btn-ghost" id="suiviBtn" type="button">📊 Suivi</button>
     </div>
@@ -141,7 +147,7 @@ dormir"></textarea>
     </div>
   </div>
 
-  <div id="screen-exercise">
+  <div id="screen-exercise"><div class="status warn" role="status" id="soundAlert"></div>
     <div class="progress" id="progress"></div>
     <div class="exo-card"><div class="exo-inner" id="exoZone" aria-live="polite" tabindex="-1"></div></div>
     <div class="nav-row">
@@ -271,7 +277,7 @@ function route(i){
  if(i===0){$('lobby').style.display='block';home()}
  if(i===2){$('dresser').style.display='block';drawRack()}
  if(i===3){$('stats').style.display='block';stats()}
- if(i===4){scrSetup.style.display='block';refreshEleveSel();updateConjPreview()}
+ if(i===4){scrSetup.style.display='block';refreshEleveSel();updateConjPreview();updateSylWarning()}
  scrollTo(0,0)
 }
 const xpbar=()=>'<div class="track"><div style="width:'+4*(s.xp%25)+'%"></div></div>'
@@ -295,7 +301,7 @@ refreshEleveSel()
 let lines=listLines(),names=Object.keys(store.eleves)
 $('lobby').innerHTML='<div class="between row greeting"><b>Bonjour'+(store.currentEleve?', '+esc(store.currentEleve):'')+' !</b><div class="row">'+(names.length?'<select aria-label="Changer de profil" id="switcher" onchange="switcherChange(this.value)">'+$('eleve').innerHTML+'</select>':'<button class="light" onclick="route(4);$(\'newEleveBtn\').click()">'+ico('user')+' Mon profil</button>')+'</div></div>'+
 '<section class="banner">'+landscape()+'<button class="buddy" aria-label="Habiller Pixel" onclick="route(2)">'+bird()+'</button><div class="pill">'+ico('book')+niveauSel.value+' · Niveau '+(1+Math.floor(s.xp/25))+'</div><h1>Ma dictée du jour</h1><p>'+ (lines.length?'Prêt à retrouver les mots de ta liste ?':'Découvre les mots de la forêt avec Pixel !')+'</p><button class="primary start" onclick="begin()">'+ico('play')+(lines.length?'Commencer':'Essayer une séance')+'</button></section>'+
-'<div class="dashboard"><div><div class="card"><h2><span class="book">'+ico('book')+'</span>'+(lines.length?'Ma liste':'Liste découverte')+'<button class="light" onclick="editList()">'+ico('pen')+(lines.length?'Modifier':'Ma liste')+'</button></h2><div class="words">'+(lines.length?lines:example()).slice(0,8).map(x=>'<span>'+esc(x.replace(/[*]/g,'').replace(/^(\S+)$/,m=>m.replaceAll('-','')))+'</span>').join('')+(lines.length>8?'<span>+ '+(lines.length-8)+'</span>':'')+'</div><p>'+(lines.length?'La séance utilise les réglages de l’espace adulte.':'Ajoute tes propres mots dans l’espace adulte.')+'</p></div><button class="card mascotCard" onclick="route(2)">'+bird()+'<div><h2>Habille Pixel</h2><small>'+s.closet.length+' articles dans ton vestiaire</small></div><b>›</b></button></div><div>'+week()+'<div class="card"><h2>'+gold+' Niveau '+(1+Math.floor(s.xp/25))+'<small>'+s.xp%25+' / 25</small></h2>'+xpbar()+'<p>Encore '+(25-s.xp%25)+' bonnes réponses pour changer de niveau.</p></div></div></div>'
+'<div class="dashboard"><div><div class="card"><h2><span class="book">'+ico('book')+'</span>'+(lines.length?'Ma liste':'Liste découverte')+'<button class="light" onclick="editList()">'+ico('pen')+(lines.length?'Modifier':'Ma liste')+'</button></h2><div class="words">'+(lines.length?lines:example()).slice(0,8).map(x=>'<span>'+esc(/\s|>/.test(x)?x.replaceAll('*',''):wordItemFromLine(x.replaceAll('*','')).text)+'</span>').join('')+(lines.length>8?'<span>+ '+(lines.length-8)+'</span>':'')+'</div><p>'+(lines.length?'La séance utilise les réglages de l’espace adulte.':'Ajoute tes propres mots dans l’espace adulte.')+'</p></div><button class="card mascotCard" onclick="route(2)">'+bird()+'<div><h2>Habille Pixel</h2><small>'+s.closet.length+' articles dans ton vestiaire</small></div><b>›</b></button></div><div>'+week()+'<div class="card"><h2>'+gold+' Niveau '+(1+Math.floor(s.xp/25))+'<small>'+s.xp%25+' / 25</small></h2>'+xpbar()+'<p>Encore '+(25-s.xp%25)+' bonnes réponses pour changer de niveau.</p></div></div></div>'
 }
 function switcherChange(v){$('eleve').value=v;$('eleve').dispatchEvent(new Event('change'));route(0)}
 function editList(){route(4);$('liste').focus();$('liste').scrollIntoView({block:'center'})}
@@ -349,44 +355,22 @@ function confetti(n){
   }catch(e){}
 }
 
-function syllabify(w){
-  w = w.toLowerCase();
-  let syl=[], cur='';
-  for(let i=0;i<w.length;i++){
-    cur+=w[i];
-    const isV = VOWELS.includes(w[i]);
-    const nextV = i+1<w.length && VOWELS.includes(w[i+1]);
-    if(isV && !nextV){
-      let j=i+1, cons='';
-      while(j<w.length && !VOWELS.includes(w[j])){cons+=w[j];j++;}
-      if(j>=w.length){ cur+=cons; i=j-1; syl.push(cur); cur=''; }
-      else if(cons.length===0){ syl.push(cur); cur=''; }
-      else if(cons.length===1){ syl.push(cur); cur=''; }
-      else{
-        const two=cons.slice(-2);
-        if(BLENDS.includes(two)){ cur+=cons.slice(0,-2); i+=cons.length-2; syl.push(cur); cur=''; }
-        else{ cur+=cons.slice(0,-1); i+=cons.length-1; syl.push(cur); cur=''; }
-      }
-    }
-  }
-  if(cur){ if(syl.length) syl[syl.length-1]+=cur; else syl.push(cur); }
-  return syl.length?syl:[w];
-}
 
 function shuffle(arr){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 
 /* ---------- Audio ---------- */
 function frVoices(){ try{ return (speechSynthesis.getVoices()||[]).filter(v=>(v.lang||'').toLowerCase().startsWith('fr')); }catch(e){ return []; } }
+function audioWarning(){if(view==='adult')$('listenStatus').textContent='Audio indisponible sur cet appareil.';if(view==='play')$('soundAlert').textContent='Lecture audio indisponible. Demande à un adulte de lire la consigne ou le mot de la liste.'}
 function speak(text, slow){
   try{
-    if(!window.speechSynthesis) return;
-    const u=new SpeechSynthesisUtterance(text); u.lang='fr-FR';
+    if(!window.speechSynthesis){audioWarning();return}
+    const u=new SpeechSynthesisUtterance(text); u.lang='fr-FR';u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))audioWarning()};
     const vs=frVoices();
     const chosen = vs.find(v=>v.name===store.voiceName) || vs.find(v=>v.localService) || vs[0];
     if(chosen) u.voice = chosen;
     u.rate = (store.rate||0.9) * (slow ? 0.72 : 1);
     speechSynthesis.cancel(); speechSynthesis.speak(u);
-  }catch(e){}
+  }catch(e){audioWarning()}
 }
 function refreshVoices(){
   const sel=document.getElementById('voiceSel');
@@ -395,39 +379,6 @@ function refreshVoices(){
 }
 try{ speechSynthesis.onvoiceschanged = refreshVoices; }catch(e){}
 
-function orthoVariants(w){
-  const low=w.toLowerCase();
-  const phon=[['an','en'],['en','an'],['ain','in'],['in','ain'],['ein','ain'],['aim','in'],
-              ['ai','è'],['è','ai'],['ai','a'],['ei','ai'],['eau','o'],['eau','au'],['au','o'],
-              ['ph','f'],['ch','c'],['gu','g'],['g','j'],['j','g'],['y','i'],
-              ['ss','s'],['tt','t'],['ll','l'],['er','é'],['é','er'],['ez','é'],['on','om']];
-  const phonOut=[];
-  phon.forEach(([a,b])=>{ if(low.includes(a)){ const v=low.replace(a,b); if(v!==low) phonOut.push(v); } });
-  // confusions visuelles classiques
-  const vis=[['b','d'],['d','b'],['p','q'],['q','p'],['m','n'],['n','m'],['f','v'],['t','d']];
-  const visOut=[];
-  vis.forEach(([a,b])=>{ if(low.includes(a)) visOut.push(low.replace(a,b)); });
-  ['é','è','ê'].forEach(a=>{ if(low.includes(a)){ visOut.push(low.replace(new RegExp(a,'g'),'e')); visOut.push(low.replace(new RegExp(a,'g'),'è')); } });
-  // uniquement des erreurs orthographiques plausibles : sons proches et confusions visuelles.
-  // pas de fautes de frappe (doublement, omission, inversion) : elles n'apprennent rien en dictée.
-  return [...new Set([...phonOut, ...visOut])].filter(v=>v && v!==low && v.length>1);
-}
-function confusableSwap(syl){
-  const low = syl.toLowerCase();
-  const candidates = CONFUSABLE.filter(([a])=>low.includes(a));
-  if(candidates.length===0){
-    return null;  // aucune confusion de son disponible : pas de piège inventé
-  }
-  const [a,b] = candidates[Math.floor(Math.random()*candidates.length)];
-  return low.replace(a,b);
-}
-
-/* Erreurs orthographiques plausibles, comme en ferait un élève :
-   - inversion de deux lettres adjacentes (cheavl)
-   - lettre oubliée (chapeu)
-   - confusions visuelles b/d, p/q, m/n, f/v, t/d
-   - é/è/e confondus
-   Jamais de pluriel ou forme valide, jamais de double consonne initiale artificielle. */
 
 /* ---------- Stockage local (avec détection de blocage) ---------- */
 const STORE_KEY = 'dicteeMaligneV2';
@@ -527,60 +478,64 @@ document.getElementById('importInput').addEventListener('change', (e)=>{
 });
 
 /* ---------- Parsing de la liste ---------- */
+const canon=x=>String(x).normalize('NFC').replace(/[’‘ʼ]/g,"'").replace(/[‑‐]/g,'-').trim().replace(/\s+/g,' ')
+const low=x=>canon(x).toLocaleLowerCase('fr')
+const sylBank=new Map()
+for(const cut of ('cha-peau re-nard sa-pin la-pin ma-man pa-pa mou-ton mou-lin tri-co-ter bou-ton li-mon cha-ton che-val sa-lon ca-na-pé ca-na-ri é-lé-phant pa-pil-lon ba-teau gâ-teau pois-son ca-deau bi-jou mé-tro pho-to cho-co-lat a-mi va-loir vé-lo ha-ri-cot co-chon ma-tin pa-nier pi-ra-te ca-mion ra-dio di-no-sau-re jar-din lu-tin bal-lon ci-tron mai-son oi-seau bon-jour sou-ris tou-jours mer-ci a-ni-mal hi-ver es-car-got é-cri-re ba-na-ne do-mi-no la-va-bo lion py-ja-ma é-co-le ven-dre-di sa-me-di lun-di mar-di jeu-di mar-ché mer-cre-di va-li-se sa-la-de tour-ne-sol pé-da-ler pa-ra-sol a-na-nas é-té fo-rêt bé-bé cou-sin pom-me por-te tor-tue cra-yon train chat bois pain pas lait chien eau nez feu jour nuit nez main dent loup fleur pied dans sur les des mes mon ton son un u-ne il el-le on et la le de je tu vous nous').split(' '))sylBank.set(cut.replaceAll('-',''),cut.split('-'))
+const compound=new Set("arc-en-ciel porte-monnaie après-midi peut-être grand-père grand-mère grand-parent grands-parents grand-maman grand-mères grand-pères petit-déjeuner aujourd'hui au-dessus au-dessous tout-à-coup là-bas celui-ci celle-ci sous-marin chou-fleur cerf-volant tire-bouchon porte-clés pique-nique t-shirt week-end avant-hier après-demain vingt-et-un quatre-vingts dix-sept dix-huit dix-neuf".split(' '))
 function wordItemFromLine(line){
-  const hasHyphen = line.includes('-');
-  const clean = line.replace(/-/g,'');
-  const syl = hasHyphen ? line.split('-') : syllabify(clean);
-  return {kind:'word', text:clean, syllables:syl, auto:!hasHyphen};
+ let literal=line.startsWith('=')||compound.has(low(line)),raw=literal?line.replace(/^=/,''):line
+ let manual=!literal&&/[-/]/.test(raw),text=manual?raw.replace(/[-/]/g,''):raw
+ let syl=manual?raw.split(/[-/]/):sylBank.get(low(text))
+ if(!syl&&/^(?:ch|ph|br|bl|tr|dr|pr|pl|cr|cl|fr|fl|[bcdfgjklmnprstvz])?(?:a|e|i|o|u|é|è|ou|on|an|in|au|oi|eu|un|en|ai|eau)$/i.test(text))syl=[text]
+ if(!syl&&/^[aeioué][slrmfpct]$/i.test(text))syl=[text]
+ let at=0
+ return {kind:'word',text,manual,syllables:syl?syl.map(bit=>{let start=at;at+=bit.length;return text.slice(start,at)}):[]}
 }
-function parseInput(raw, splitWords){
-  const lines = raw.split("\n").map(l=>l.trim()).filter(Boolean);
-  const families = [];
-  const itemLines = [];
-  lines.forEach(line=>{
-    if(line.includes('>')){
-      const [base, rest] = line.split('>').map(s=>s.trim());
-      const derived = (rest||'').split(',').map(s=>s.trim()).filter(Boolean);
-      if(base && derived.length) families.push({base, derived});
-    } else itemLines.push(line);
-  });
-  // Mode découpage : une ligne sans astérisque est séparée en mots/syllabes individuels
-  const flatLines = [];
-  itemLines.forEach(line=>{
-    const m = line.match(/\*([^*]+)\*/);
-    if(splitWords && !m){
-      line.split(/\s+/)
-        .map(t=>t.replace(/[.,!?;:«»"]/g,''))
-        .filter(Boolean)
-        .forEach(t=>flatLines.push(t));
-    } else flatLines.push(line);
-  });
-  const items = flatLines.map(line=>{
-    const isPhrase = /\s/.test(line.replace(/^\*|\*$/g,'').trim()) && line.trim().split(/\s+/).length>1;
-    if(isPhrase){
-      let target=null;
-      const m = line.match(/\*([^*]+)\*/);
-      if(m){ target=m[1]; line = line.replace(/\*/g,''); }
-      else{
-        const words = line.replace(/[.,!?;:]/g,'').split(/\s+/).filter(w=>w.length>=4 && !STOPWORDS.has(w.toLowerCase()));
-        target = words.length? words[Math.floor(Math.random()*words.length)] : line.split(/\s+/)[0];
-      }
-      return {kind:'phrase', text:line, target};
-    }
-    return wordItemFromLine(line);
-  });
-  return {items, families};
+function parseInput(raw,splitWords){
+ const items=[],families=[],errors=[],seen=new Set()
+ const put=entry=>{let k=[entry.kind,entry.text,entry.start].join('|');if(!seen.has(k)){items.push(entry);seen.add(k)}}
+ for(let [i,line] of raw.split(/\r?\n/).entries()){
+ line=canon(line);if(!line)continue
+ let warn=t=>errors.push('Ligne '+(i+1)+' · '+t)
+ if(line.includes('>')){
+ let [base,rest,...extra]=line.split('>').map(canon)
+ let derived=[...new Set((rest||'').split(',').map(canon).filter(x=>x&&low(x)!==low(base)))]
+ if(!base||!derived.length||extra.length)warn('Indique une famille comme « dent > dentiste, dentifrice ».')
+ else families.push({base,derived});continue}
+ const m=line.match(/\*([^*]+)\*/)
+ if(line.includes('*')&&(!m||line.split('*').length!==3||!/^[\p{L}]+(?:['-]\p{L}+)*$/u.test(m[1])||/\p{L}/u.test(line[m.index-1]||'')||/\p{L}/u.test(line[m.index+m[0].length]||''))){warn('Entoure un seul mot entier de deux astérisques.');continue}
+ if(!/\p{L}/u.test(line)){warn('Ajoute un mot.');continue}
+ if(/\s/.test(line)&&(m||!splitWords)){
+ let text=line.replaceAll('*',''),parts=[...text.matchAll(/\p{L}+(?:[-']\p{L}+)*/gu)]
+ let choice=parts.find(t=>t[0].length>=4&&!STOPWORDS.has(low(t[0])))||parts[0]
+ put({kind:'phrase',text,target:m?m[1]:choice[0],start:m?m.index:choice.index});continue}
+ for(let token of line.split(' ')){
+ token=token.replace(/^[«"“(]+|[.,!?;:»"”)]+$/g,'').replaceAll('*','')
+ if(!token)continue
+ if(!/^=?\p{L}+(?:[/'-]\p{L}+)*$/u.test(token)){warn('Vérifie les lettres et les séparateurs de « '+token+' ».');continue}
+ put(wordItemFromLine(token))
+ }}
+ return {items,families,errors}
 }
-
 function updateSylWarning(){
-  const zone=document.getElementById('sylWarning');
-  try{
-    const {items} = parseInput(document.getElementById('liste').value, document.getElementById('splitWords').checked);
-    const auto = items.filter(it=>it.kind==='word' && it.auto);
-    if(auto.length===0){ zone.textContent=''; return; }
-    const ex = auto.slice(0,3).map(it=>`${it.text} → ${it.syllables.join('-')}`).join(' ; ');
-    zone.textContent = `⚠️ Découpage automatique pour ${auto.length} mot(s) : ${ex}${auto.length>3?'…':''} — vérifiez, ou indiquez le découpage avec des tirets.`;
-  }catch(e){ zone.textContent=''; }
+ const data=parseInput($('liste').value,$('splitWords').checked)
+ const words=data.items.filter(x=>x.kind==='word')
+ const problems=data.errors.slice()
+ const unknown=words.filter(x=>!x.syllables.length)
+ const cuts=words.filter(x=>x.syllables.length>1).map(x=>x.syllables.join(' · '))
+ if(cuts.length)problems.push('Découpage écrit à vérifier · '+cuts.join(' / '))
+ if(unknown.length)problems.push('Mots entiers uniquement · '+unknown.map(x=>x.text).join(', ')+'. Ajoute des barres pour préciser les syllabes si besoin.')
+ const omitted=words.filter(x=>!spellBank.has(low(x.text)))
+ if($('ex-chasse').checked&&omitted.length)problems.push('Chasse à l’erreur indisponible pour ces mots · '+omitted.map(x=>x.text).join(', ')+'. Utilise aussi un autre exercice, par exemple « Mot mystère ».')
+ if(data.families.length&&!$('ex-famille').checked)problems.push('Active « Mots de la même famille » pour inclure ces lignes.')
+ const samples=[]
+ $('listenList').innerHTML=data.items.map(it=>{
+ const pieces=[it.text,...(it.syllables?.length>1?it.syllables:[])]
+ return '<div class="row" style="padding:8px 0;border-bottom:1px solid #dfece7">'+pieces.map(x=>'<button type="button" class="light" onclick="playSample('+(samples.push(x)-1)+')">🔊 '+esc(x)+'</button>').join('')+(it.kind==='phrase'?'<small>Mot ciblé · '+esc(it.target)+'</small>':'')+'</div>'
+ }).join('')
+ window.playSample=i=>{if(samples[i]){$('listenStatus').textContent='';speak(samples[i])}}
+ $('sylWarning').textContent=problems.join('\n')
 }
 
 /* ---------- OCR (best effort) ---------- */
@@ -631,65 +586,120 @@ function applyNiveauDefaults(){
   document.getElementById('row-verbes').style.display = (niveauSel.value==='CP'||niveauSel.value==='CE1') ? 'none' : 'block';
   document.getElementById('tensConj').value = niveauSel.value==='CE2' ? 'present' : niveauSel.value==='CM1' ? 'futur' : 'imparfait';
 }
-niveauSel.addEventListener('change', ()=>{ applyNiveauDefaults();store.opts={};store.splitWords=false; store.niveau=niveauSel.value; store.tensConj=document.getElementById('tensConj').value; saveStore(); updateConjPreview(); });
+niveauSel.addEventListener('change', ()=>{ applyNiveauDefaults();store.opts={};store.splitWords=false; store.niveau=niveauSel.value; store.tensConj=document.getElementById('tensConj').value; saveStore();updateSylWarning();updateConjPreview(); });
 sessLenSel.addEventListener('change', ()=>{ store.sessLen=sessLenSel.value; saveStore(); });
 
 /* ---------- Génération des exercices ---------- */
-function genSyllabeExo(item, target){
-  let distractors = new Set();
-  const reversed = target.split('').reverse().join('');
-  if(reversed!==target) distractors.add(reversed);   // pas de doublon si palindrome (non, ana…)
-  let guard=0;
-  let noSwap=false;
-  while(distractors.size<3 && guard<30 && !noSwap){
-    guard++;
-    const d = confusableSwap(target);
-    if(!d){ noSwap=true; }
-    else if(d!==target && !distractors.has(d)) distractors.add(d);
-    if(distractors.size<3 && Math.random()<0.3){
-      for(const key in GRAPHIES){ if(target.includes(key)){ const alts=GRAPHIES[key].filter(g=>g!==key); if(alts.length){ const d2=target.replace(key, alts[Math.floor(Math.random()*alts.length)]); if(d2!==target) distractors.add(d2); } } }
-    }
-  }
-  const options = shuffle([target, ...Array.from(distractors).slice(0,3)]);
-  return {type:'syllabe', item, target, options};
+const spellBank=new Map()
+for(let row of `maison maizon mèson maisson
+chapeau chapo chappeau chapau
+renard renar rennard
+sapin sapain sapim
+lapin lapain lappin
+bois boi boix
+école ecole écolle
+éléphant éléfant éléphan élèphant
+beaucoup bocoup beaucou beaucout
+chat chatt châ
+chien chiain chient
+oiseau oiso oisau
+bateau bato batteau
+voiture voiturre voitur
+tortue tortu torttue
+pomme pome paumme
+ballon balon ballont
+soleil soleille solei
+jardin jardain jarddin
+forêt forèt forê
+toujours toujour toujoure
+bonjour bonjourr bonjourt
+fille fiye
+enfant anfant enfent
+dort dord daurt
+maman mamman mamant
+papa pappa papat
+table tabl tablle
+gâteau gateau gâto
+chocolat chocola chokolat
+étoile étoille étoil
+vélo vélau véllo
+montagne montane montagnie
+photo foto photto
+dent dant dentt
+écrire écrirre écrir
+livre livrre livr
+petit peti petti
+petite petitte petitt
+grand gran grend
+leçon lecon leson
+classe clase clace
+fleur fleurr
+bientôt bientot bienntôt
+aujourd'hui aujourdhui aujourdui
+alors alor allors
+cahier cahierr caier
+trousse trouse
+souris sourri sourris
+papillon papilon pappillon
+poisson poissont poissone`.split('\n')){let [w,...rest]=row.split(' ');spellBank.set(low(w),rest)}
+function spelling(item,type){
+ const target=item.kind==='word'?item.text:item.target
+ if(!target||item.kind==='conj')return null
+ const alt=spellBank.get(low(target))
+ if(!alt)return null
+ const options=shuffle([target,...alt.map(x=>target===target.toUpperCase()?x.toUpperCase():target[0]===target[0].toUpperCase()?x[0].toUpperCase()+x.slice(1):x)])
+ return {type,target,item,options,blanked:type==='phrase'?item.text.slice(0,item.start)+'_____'+item.text.slice(item.start+target.length):''}
 }
+function genSyllabeExo(item,target){
+ let v=low(target),list=[]
+ if(!/^[a-zàâéèêîïôùûç]+$/.test(v))return null
+ if(/^[bcdfgjklmnprstvz][aiou]$/.test(v)&&!['tu','du','si'].includes(v))list.push(v[1]+v[0])
+ for(const [a,b] of [['b','d'],['d','b'],['p','t'],['t','p'],['f','v'],['v','f'],['m','n'],['n','m'],['ch','j'],['s','m'],['r','l'],['l','r']])if(v.startsWith(a))list.push(b+v.slice(a.length))
+ if(/^(?:[a-z]{0,2})[aiou]$/.test(v))for(let x of ['a','i','o','u'])list.push(v.slice(0,-1)+x)
+ for(const x of ['mi','la','tou','fa','ri','vé'])if(!v.startsWith(x)&&x!==v)list.push(x)
+ return {type:'syllabe',item,target:v,options:shuffle([v,...[...new Set(list)].filter(x=>x!==v).slice(0,3)])}
+}
+const sounds=[
+ ['eau','o','chapeau bateau cadeau gâteau eau oiseau tableau château drapeau marteau beau manteau'],
+ ['au','o','chaud jaune aussi'],['o','eau','vélo moto photo domino zéro'],
+ ['an','en','maman enfant blanc grand danse éléphant'],['en','an','enfant dent vent temps lent'],
+ ['in','ain','lapin sapin matin jardin moulin dessin chemin poussin voisin'],['ain','in','main bain pain train demain'],
+ ['ph','f','photo éléphant téléphone phare'],['f','ph','fille forêt feu fleur farine four'],
+ ['s','z','maison valise rose fusée musique'],['ss','s','poisson classe trousse tasse']
+]
 function genGraphieExos(item){
-  const keys = [...new Set(Object.keys(GRAPHIES).filter(k=>item.text.toLowerCase().includes(k)))];
-  return keys.filter(key=>GRAPHIES[key].some(g=>g!==key)).map(key=>{
-    const alts = GRAPHIES[key].filter(g=>g!==key);
-    const otherKeys = Object.keys(GRAPHIES).filter(k=>k!==key);
-    let pool = new Set(alts);
-    while(pool.size<3 && otherKeys.length){
-      const ok = otherKeys[Math.floor(Math.random()*otherKeys.length)];
-      GRAPHIES[ok].forEach(g=>pool.add(g));
-    }
-    const options = shuffle([key, ...Array.from(pool).filter(g=>g!==key).slice(0,3)]);
-    return {type:'graphie', item, key, correct:key, options};
-  });
+ return sounds.filter(([key,alt,words])=>words.split(' ').includes(low(item.text))&&low(item.text).includes(key)).map(([key,alt])=>{
+ const bad=['ou','ch','oi','m'].filter(x=>x!==alt&&x!==key)
+ return {type:'graphie',item,key,correct:alt,options:shuffle([alt,...shuffle(bad).slice(0,3)])}
+ })
 }
+function genPhraseExo(item){return spelling(item,'phrase')||{type:'phrase',item,target:item.target,typed:true,blanked:item.text.slice(0,item.start)+'_____'+item.text.slice(item.start+item.target.length)}}
+function genChasseExo(item){return spelling(item,'chasse')}
+function genFamilleExo(fam,allFamilies){
+ let correct=shuffle(fam.derived)[0],blocked=new Set([fam.base,...fam.derived].map(low))
+ let pool=[]
+ const extras=['nuage','crocodile','musique','bougie','pantalon','triangle','fromage','montagne']
+ let wrong=[]
+ for(let w of [...shuffle(pool),...shuffle(extras)]){
+ if(blocked.has(low(w))||[...blocked].some(v=>v.slice(0,3)===low(w).slice(0,3)))continue
+ wrong.push(w);blocked.add(low(w));if(wrong.length===3)break}
+ return wrong.length?{type:'famille',base:fam.base,correct,options:shuffle([correct,...wrong]),item:{text:fam.base}}:null
+}
+
 function genLettresExo(item, niveau){
   const useSyl = item.syllables && item.syllables.length>=3 && item.text.length>=7 && !['CP','CE1'].includes(niveau);
   const pieces = useSyl ? item.syllables.slice() : item.text.split('');
-  return {type:'lettres', item, pieces: shuffle(pieces), solution: item.text, useSyl};
+  return {type:'lettres', item, pieces: rearrange(pieces), solution: item.text, useSyl};
 }
 function genLettresSyllabeExo(item, syl){
   const pieces = syl.split('');
-  return {type:'lettresSyl', item, syl, pieces: shuffle(pieces), solution: pieces};
+  return {type:'lettresSyl', item, syl, pieces: rearrange(pieces), solution: pieces};
 }
 function genFlashExo(item){
   const text = item.text;
   return {type:'flash', item, text, isPhrase: /\s/.test(text.trim()), seconds: Math.max(3, Math.min(9, Math.round(text.length/2)))};
 }
-function genPhraseExo(item){
-  if(item.kind!=='phrase' || !item.target) return null;
-  const target = item.target;
-  let pool = new Set(orthoVariants(target));
-  let guard=0;
-  while(pool.size<2 && guard<20){ guard++; const d=confusableSwap(target); if(d && d.toLowerCase()!==target.toLowerCase() && !pool.has(d)) pool.add(d); if(!d) break; }
-  const options = shuffle([target, ...Array.from(pool).slice(0,2)]);
-  const blanked = item.text.replace(new RegExp(escapeRegExp(target),'i'), '_____');
-  return {type:'phrase', item, target, blanked, options};
-}
+
 function genTerminaisonExo(item){
   if(item.kind!=='conj') return null;
   const forms=[];
@@ -707,38 +717,8 @@ function genTerminaisonExo(item){
   if(!uniq.includes(answer)) uniq.push(answer);
   const options=shuffle(uniq).slice(0, Math.max(3, Math.min(4, uniq.length)));
   if(!options.includes(answer)) { options[0]=answer; }
-  const blanked=item.text.replace(correct, useStem? stem+'_____' : '_____');
+  const blanked=item.text.slice(0,item.start)+(useStem?stem:'')+'_____'+item.text.slice(item.start+correct.length);
   return {type:'terminaison', item, target:correct, blanked, options:shuffle(options), answer, useStem, stem};
-}
-function genChasseExo(item){
-  let target = item.kind==='word' ? item.text : item.target;
-  if(!target) return null;
-  if(target.includes(' ')) target = target.split(' ').pop();
-  let pool = new Set(orthoVariants(target));
-  let tries=0;
-  while(pool.size<3 && tries<12){ const d=confusableSwap(target); if(d && d.toLowerCase()!==target.toLowerCase() && !pool.has(d)) pool.add(d); tries++; if(!d) break; }
-  // si le mot est trop court pour offrir 3 pièges crédibles, on se contente de 1 ou 2 — jamais de fausses lettres inventées
-  const options = shuffle([target, ...Array.from(pool).slice(0,3)]);
-  return {type:'chasse', item, target, options};
-}
-function genMystereExo(item){
-  let word = item.kind==='word' ? item.text : item.target;
-  if(!word) return null;
-  if(word.includes(' ')) word = word.split(' ').pop();
-  const syl = item.kind==='word' ? item.syllables : syllabify(word);
-  const hints = [`Ce mot a ${word.length} lettres.`, `Il commence par « ${word[0].toUpperCase()} ».`];
-  if(syl.length>1) hints.push(`Sa première syllabe est « ${syl[0]} ».`);
-  if(word.length>3) hints.push(`Il manque juste la fin : « ${word.slice(0, Math.ceil(word.length*0.6))}… ».`);
-  return {type:'mystere', item, word, hints};
-}
-function genFamilleExo(fam, allFamilies, allItems){
-  const correct = fam.derived[Math.floor(Math.random()*fam.derived.length)];
-  let pool = new Set();
-  allFamilies.filter(f=>f!==fam).forEach(f=>f.derived.forEach(d=>pool.add(d)));
-  if(pool.size<3){ allItems.forEach(it=>{ if(it.kind==='word' && it.text.toLowerCase()!==fam.base.toLowerCase()) pool.add(it.text); }); }
-  while(pool.size<3){ const suff=['age','erie','ette','oire','isme'][Math.floor(Math.random()*5)]; pool.add(fam.base+suff); }
-  const options = shuffle([correct, ...shuffle(Array.from(pool)).slice(0,3)]);
-  return {type:'famille', base:fam.base, correct, options, item:{text:fam.base}};
 }
 
 /* Mélange espacé : répartit les exercices d'un même mot dans toute la séance */
@@ -750,39 +730,51 @@ function interleave(exos){
   while(groups.some(g=>g.length>0)){ groups.forEach(g=>{ if(g.length) q.push(g.shift()); }); }
   return q;
 }
-function buildQueue(items, families, opts){
-  let all = [];
-  items.forEach(item=>{
-    if(item.kind==='word'){
-      if(opts.syllabe){
-        if(item.syllables.length>1){ item.syllables.forEach(syl=>all.push(genSyllabeExo(item, syl))); }
-        else if(item.text.length<=4){ all.push(genSyllabeExo(item, item.text)); }  // syllabe pure : la cible est la syllabe elle-même
-      }
-      if(opts.encodage){ item.syllables.forEach(syl=>{ if(syl.length>1) all.push(genLettresSyllabeExo(item, syl)); }); }
-      if(opts.graphie){ genGraphieExos(item).forEach(e=>all.push(e)); }
-      if(opts.lettres && !(opts.encodage && item.syllables.length===1 && item.text.length<=3)){ all.push(genLettresExo(item, opts.niveau)); }  // pas de doublon avec l'encodage sur les toutes petites syllabes
-      if(opts.flash){ all.push(genFlashExo(item)); }
-    } else if(item.kind==='conj'){
-      const e=genTerminaisonExo(item); if(e) all.push(e);
-      if(opts.flash){ all.push(genFlashExo(item)); }
-    } else {
-      if(opts.phrase){ const e=genPhraseExo(item); if(e) all.push(e); }
-      if(opts.flash){ all.push(genFlashExo(item)); }
-    }
-    if(opts.chasse){ const e=genChasseExo(item); if(e) all.push(e); }
-    if(opts.mystere && item.text.length>2){ const e=genMystereExo(item); if(e) all.push(e); }  // trop trivial sur une syllabe de 2 lettres
-  });
-  if(opts.famille){ families.forEach(fam=>all.push(genFamilleExo(fam, families, items))); }
-  const interleaved = interleave(all);
-  const max = parseInt(sessLenSel.value, 10);
-  if(max>0 && interleaved.length>max){
-    // garantir au moins un exercice par mot : on garde les premiers de chaque groupe puis on complète
-    const seen=new Set(); const keep=[];
-    interleaved.forEach(e=>{ if(!seen.has(e.item.text)){ seen.add(e.item.text); keep.push(e); } });
-    const rest = interleaved.filter(e=>!keep.includes(e));
-    return keep.concat(shuffle(rest)).slice(0, Math.max(max, keep.length));
-  }
-  return interleaved;
+function rearrange(bits){
+ let order=shuffle(bits)
+ if(order.join('')===bits.join('')){
+ for(let i=1;i<bits.length;i++)if(bits[0]!==bits[i]){
+ order=bits.slice();[order[0],order[i]]=[order[i],order[0]]
+ if(order.join('')!==bits.join(''))return order}}
+ return order
+}
+const clues={mer:'Les vagues y roulent.',mère:'C’est un autre mot pour maman.',maire:'Cette personne dirige la commune.',ver:'Ce petit animal vit dans la terre.',vert:'C’est une couleur.',vers:'Ce mot peut indiquer une direction.',verre:'On peut boire dedans.',père:'C’est un autre mot pour papa.',paire:'Deux objets qui vont ensemble.',pain:'Le boulanger le prépare.',pin:'Cet arbre a des aiguilles.',sans:'Ce mot signifie « en l’absence de ».',sang:'Ce liquide circule dans les veines.',cent:'C’est dix fois dix.',fois:'On le dit pour multiplier.',foie:'Un organe du corps.',voix:'Elle permet de parler.',voie:'Un chemin.',seau:'On peut le remplir d’eau.',saut:'Un bond.',sot:'Le contraire de malin.',peau:'Elle recouvre notre corps.',pot:'On peut y planter des fleurs.',cou:'Entre la tête et les épaules.',coup:'On peut en donner un avec le poing.',dent:'Elle sert à mâcher.',dans:'À l’intérieur.',lait:'On le trait à la ferme.',laid:'Le contraire de beau.'}
+function genMystereExo(item){
+ if(item.kind==='conj')return null
+ const word=item.kind==='word'?item.text:item.target
+ let length=word.match(/\p{L}/gu)?.length||0
+ if(length<3)return null
+ let hints=['Écoute le mot de la liste. Il a '+length+' lettres.','Il commence par « '+word[0]+' ».']
+ if(item.kind==='word'&&item.syllables.length>1)hints.push('Première syllabe écrite · '+item.syllables[0])
+ if(length>3)hints.push('Le début du mot · '+word.slice(0,Math.ceil(word.length/2))+'…')
+ return {type:'mystere',item,word,hints,context:item.kind==='phrase'?item.text.slice(0,item.start)+'_____'+item.text.slice(item.start+word.length):Object.hasOwn(clues,low(word))?clues[low(word)]:''}
+}
+function buildQueue(items,families,opts){
+ let all=[]
+ for(let item of items){
+ if(item.kind==='word'){
+ let encoded=false
+ item.syllables.forEach((syl,index)=>{
+ if(opts.syllabe)all.push(genSyllabeExo(item,syl))
+ if(opts.encodage&&new Set(syl).size>1){encoded=true;all.push({...genLettresSyllabeExo(item,syl),position:index+1})}})
+ if(opts.graphie&&opts.niveau==='CP')all.push(...genGraphieExos(item))
+ if(opts.lettres&&new Set(item.text).size>1&&!(encoded&&item.syllables.length===1))all.push(genLettresExo(item,opts.niveau))
+ }else if(item.kind==='conj')all.push(genTerminaisonExo(item))
+ else if(opts.phrase&&grades.indexOf(opts.niveau)>1)all.push(genPhraseExo(item))
+ if(opts.flash)all.push(genFlashExo(item))
+ if(opts.chasse)all.push(genChasseExo(item))
+ if(opts.mystere)all.push(genMystereExo(item))
+ }
+ if(opts.famille)for(let f of families)all.push(genFamilleExo(f,families))
+ let valid=all.filter(ex=>ex&&(!ex.options||(ex.options.length>=2&&new Set(ex.options.map(low)).size===ex.options.length))&&(!ex.pieces||ex.pieces.join('')!==(ex.syl||ex.solution)))
+ return interleave(valid)
+}
+function capQueue(q){
+ let max=Number(sessLenSel.value)
+ if(!max||q.length<=max)return q
+ const first=[],more=[],seen=new Set()
+ for(let ex of q){let key=ex.item.text;if(seen.has(key))more.push(ex);else first.push(ex);seen.add(key)}
+ return first.concat(more).slice(0,max)
 }
 
 /* ---------- Conjugaison automatique (CE2 et +) ---------- */
@@ -828,198 +820,113 @@ const E1=['e','es','e','ons','ez','ent'];
 const E2=['is','is','it','issons','issez','issent'];
 const EF=['ai','as','a','ons','ez','ont'];
 const EI=['ais','ais','ait','ions','iez','aient'];
-const MASC_EN_E=new Set(['livre','arbre','père','frère','chêne','lièvre','maître','cube','terme','cône','renne','mètre','goûter','anniversaire','populaire','silence','nuage','voyage','message','jardin','dessin','romarin']);
-function presForms(key, inf){
-  const ir=IRREG[key];
-  if(ir) return ir.p;
-  if(key.endsWith('er')){
-    let st=inf.slice(0,-2);
-    if(key.endsWith('yer')) st=inf.slice(0,-3)+'i';  // nettoyer → je nettoie (y devient i)
-    const f=E1.map(e=>st+e); if(key.endsWith('ger')) f[3]=st+'eons'; else if(key.endsWith('cer')) f[3]=st.slice(0,-1)+'çons'; return f;
-  }
-  if(key.endsWith('ir')) return E2.map(e=>inf.slice(0,-2)+e);
-  if(key.endsWith('re')) return ['s','s','','ons','ez','ent'].map(e=>inf.slice(0,-2)+e);
-  return null;
+const verbs1=new Set(('aimer jouer imaginer dessiner manger fermer regarder écouter parler travailler chercher observer partager laver ranger préparer compter nommer réciter sauter marcher aider arriver rester tomber entrer monter retourner passer effacer placer avancer danser chanter étudier nager voyager bouger ranger changer commencer lancer tracer habiter donner demander montrer raconter colorier copier étudier crier jouer gagner porter apporter emporter aimer rester penser rêver visiter trouver acheter lever nettoyer préférer espérer répéter essayer payer porter laisser attraper toucher planter raconter tourner cuisiner goûter écouter inventer garder discuter compter oublier pleurer rouler poser couper cacher souhaiter aider skier plier finir oublier marcher envoyer manger goûter grimper tomber coller applaudir').split(' ').filter(x=>x.endsWith('er')))
+const verbs2=new Set('finir choisir grandir fleurir agir réussir réfléchir rougir applaudir remplir bâtir obéir punir nourrir grossir guérir ralentir bondir fournir réunir saisir salir jaunir blanchir maigrir vieillir'.split(' '))
+const verbs3=new Set('vendre attendre répondre perdre rendre descendre entendre apprendre comprendre reprendre permettre promettre revenir devenir construire sourire mourir offrir découvrir sentir servir courir'.split(' '))
+for(const [v,series,f,pp,aux] of [
+ ['construire','construis construis construit construisons construisez construisent','construir','construit'],
+ ['sourire','souris souris sourit sourions souriez sourient','sourir','souri'],
+ ['mourir','meurs meurs meurt mourons mourez meurent','mourr','mort',1],
+ ['sentir','sens sens sent sentons sentez sentent','sentir','senti'],
+ ['servir','sers sers sert servons servez servent','servir','servi'],
+ ['offrir','offre offres offre offrons offrez offrent','offrir','offert']
+])IRREG[v]={p:series.split(' '),f,pp,aux}
+for(const [v,base,prefix] of [['apprendre','prendre','ap'],['comprendre','prendre','com'],['reprendre','prendre','re'],['permettre','mettre','per'],['promettre','mettre','pro'],['revenir','venir','re'],['devenir','venir','de'],['découvrir','ouvrir','déc']]){
+ let a=IRREG[base];IRREG[v]={p:a.p.map(x=>prefix+x),pp:prefix+a.pp,f:prefix+a.f,aux:a.aux}}
+IRREG.vivre.f='vivr';IRREG.naitre.f='naîtr'
+const changes={acheter:'achèt',lever:'lèv',préférer:'préfèr',espérer:'espèr',répéter:'répèt',nettoyer:'nettoi',essayer:'essai',payer:'pai'}
+function known(key){return Object.hasOwn(IRREG,key)||verbs1.has(key)||verbs2.has(key)||verbs3.has(key)}
+function presForms(key,inf){
+ if(!known(key))return null
+ if(IRREG[key])return IRREG[key].p
+ if(verbs2.has(key))return E2.map(x=>key.slice(0,-2)+x)
+ const stem=key.slice(0,-2)
+ if(verbs3.has(key))return ['s','s','','ons','ez','ent'].map(x=>stem+x)
+ const forms=E1.map((x,i)=>((i===3||i===4)?stem:changes[key]||stem)+x)
+ if(key.endsWith('ger'))forms[3]=stem+'eons'
+ if(key.endsWith('cer'))forms[3]=stem.slice(0,-1)+'çons'
+ return forms
 }
-function conjAt(inf, tense, i){
-  const key=conjKey(inf); const ir=IRREG[key];
-  if(tense==='present'){ const p=presForms(key, inf); return p? p[i] : null; }
-  if(tense==='futur'){ let st=null; if(ir) st=ir.f; else if(key.endsWith('yer')) st=inf.slice(0,-3)+'ier'; else if(key.endsWith('er')||key.endsWith('ir')) st=inf; else if(key.endsWith('re')) st=inf.slice(0,-1)+'r'; return st? st+EF[i] : null; }
-  if(tense==='imparfait'){ if(key==='etre') return 'ét'+EI[i]; const p=presForms(key, inf); return p? p[3].replace(/ons$/,'')+EI[i] : null; }
-  if(tense==='passe'){
-    let pp = ir? ir.pp : key.endsWith('er')? inf.slice(0,-2)+'é' : key.endsWith('ir')? inf.slice(0,-2)+'i' : key.endsWith('re')? inf.slice(0,-2)+'u' : null;
-    if(!pp) return null;
-    const auxEtre = (ir&&ir.aux) || ETRE_AUX.has(key);
-    if(!auxEtre) return AUX_PRES[i]+' '+pp;
-    // accord du participe avec être : pluriel pour nous/vous/ils (le féminin est géré dans conjSentence)
-    return ETRE_PRES[i]+' '+pp+((i===3||i===4||i===5)?'s':'');
-  }
-  return null;
+function conjAt(inf,tense,i){
+ const k=conjKey(low(inf)),ir=IRREG[k]
+ if(!known(k))return null
+ let forms=presForms(k,k)
+ if(tense==='present')return forms[i]
+ if(tense==='futur'){
+ let stem=ir?ir.f:k.endsWith('re')?k.slice(0,-1):['acheter','lever','nettoyer','essayer','payer'].includes(k)?changes[k]+'er':k
+ return stem+EF[i]}
+ if(tense==='imparfait'){
+ let stem=k==='etre'?'ét':forms[3].slice(0,-3)
+ if(i===3||i===4){if(k.endsWith('ger'))stem=stem.slice(0,-1);if(k.endsWith('cer'))stem=stem.slice(0,-1)+'c'}
+ return stem+EI[i]}
+ if(tense==='passe'){
+ let pp=ir?ir.pp:k.slice(0,-2)+(verbs2.has(k)?'i':verbs1.has(k)?'é':'u')
+ return ETRE_AUX.has(k)?ETRE_PRES[i]+' '+pp+(i>=3?'s':''):AUX_PRES[i]+' '+pp}
+ return null
 }
-const AUX_PRES=['ai','as','a','avons','avez','ont'];
-const ETRE_PRES=['suis','es','est','sommes','êtes','sont'];
-const CONJ_PREFS={
-  present:["Aujourd'hui, ","Tous les jours, ","En classe, "],
-  futur:["Demain, ","La semaine prochaine, ","Ce soir, "],
-  imparfait:["Autrefois, ","Avant, ","Dimanche dernier, "],
-  passe:["Hier, ","Ce matin, ","Pendant les vacances, "]
-};
-function detWord(w){
-  const fem = /e$/.test(w) && !MASC_EN_E.has(w.toLowerCase());
-  return /^[aeiouéèêàîôh]/i.test(w)? "l'"+w : (fem?'la ':'le ')+w;
+const AUX_PRES=['ai','as','a','avons','avez','ont'],ETRE_PRES=['suis','es','est','sommes','êtes','sont']
+const complements={
+etre:'à la maison',avoir:'un vélo',faire:'du vélo',dire:'bonjour',voir:'la mer',savoir:'nager',pouvoir:'jouer',vouloir:'partir',tenir:'un livre',prendre:'le train',mettre:'la table',ouvrir:'la fenêtre',boire:'du lait',ecrire:'une lettre',lire:'un livre',connaitre:'le chemin',devoir:'partir',recevoir:'une lettre',suivre:'le sentier',envoyer:'une carte',appeler:'un ami',jeter:'la balle',aller:'au parc',venir:'à pied',partir:'en voyage',sortir:'du jardin',descendre:'du bus',passer:'à table',devenir:'artiste',revenir:'à midi',retourner:'au parc',monter:'dans le train',entrer:'en classe',arriver:'à midi',rester:'à la maison',tomber:'dans la neige',mourir:'de rire',dormir:'sous la tente',apprendre:'une chanson',comprendre:'la consigne',reprendre:'le jeu',permettre:'à Léo de jouer',promettre:'de revenir',construire:'une cabane',offrir:'un livre',découvrir:'une île',servir:'le dîner',sentir:'le parfum des fleurs',attendre:'le bus',répondre:'à la question',perdre:'la partie',rendre:'le livre',entendre:'un bruit',vendre:'des pommes',
+aimer:'le chocolat',imaginer:'une histoire',dessiner:'une maison',fermer:'la porte',regarder:'la lune',écouter:'la radio',chercher:'un trésor',observer:'les oiseaux',partager:'un gâteau',laver:'la voiture',ranger:'la salle',préparer:'le repas',nommer:'les couleurs',réciter:'une poésie',aider:'un ami',effacer:'le tableau',placer:'les jetons',tracer:'un cercle',lancer:'la balle',habiter:'à Rennes',donner:'un exemple',demander:'le chemin',montrer:'un dessin',raconter:'une histoire',colorier:'une carte',copier:'la phrase',porter:'un sac',apporter:'le pain',emporter:'le goûter',visiter:'un musée',trouver:'une clé',acheter:'du pain',lever:'la main',nettoyer:'la table',préférer:'le bleu',espérer:'gagner',répéter:'la phrase',essayer:'un chapeau',payer:'le repas',laisser:'un mot',attraper:'la balle',toucher:'le mur',planter:'un arbre',inventer:'une histoire',garder:'le secret',oublier:'la clé',poser:'une question',couper:'le pain',cacher:'le trésor',souhaiter:'un bon voyage à Léo',plier:'une feuille',coller:'une image',finir:'le travail',choisir:'un livre',remplir:'le seau',bâtir:'une tour',punir:'le coupable',nourrir:'les oiseaux',fournir:'un effort',réunir:'les équipes',saisir:'la corde',salir:'le tapis',commencer:'le jeu',changer:'de place',compter:'les étoiles',jouer:'au ballon',chanter:'dans la cour',manger:'une pomme'}
+function conjSentence(inf,tense,pers,word,feminine=false){
+ inf=low(inf)
+ let verb=conjAt(inf,tense,pers)
+ if(!verb)return null
+ let k=conjKey(inf),pron=PERS[pers]
+ if(feminine&&(pers===2||pers===5)){
+ pron=pers===2?'elle':'elles'
+ if(tense==='passe'&&ETRE_AUX.has(k))verb=pers===5?verb.slice(0,-1)+'es':verb+'e'
+ }
+ if(pron==='je'&&/^[aeiouyéèêàîôh]/i.test(verb))pron="j'"
+ let intro=pron[0].toUpperCase()+pron.slice(1)+(pron==="j'"?'':' ')
+ let comp=k==='devenir'&&pers>=3?'artistes':complements[k]
+ return {text:intro+verb+(comp?' '+comp:'')+'.',target:verb,start:intro.length,inf,tense,pers}
 }
-const VERB_COMPL={
-'chanter':['une chanson','une comptine','dans la chorale'],
-'finir':['son travail','son exercice','son dessin'],
-'imaginer':['une histoire','un voyage','une solution'],
-'dessiner':['un château','un animal','une maison'],
-'jouer':['dans la cour','au ballon','avec ses amis'],
-'lire':['un livre','une bande dessinée','une histoire'],
-'ecrire':['une lettre','un poème','un mot'],
-'manger':['une pomme','à la cantine','un gâteau'],
-'boire':['de l\'eau','un jus de fruit'],
-'dormir':['dans son lit','chez sa mamie'],
-'partir':['en vacances','à l\'école'],
-'aller':['à l\'école','à la piscine','au marché'],
-'faire':['ses devoirs','du vélo','un gâteau'],
-'prendre':['le bus','son cartable','le goûter'],
-'mettre':['son manteau','ses chaussures','la table'],
-'ouvrir':['son livre','la porte','la fenêtre'],
-'fermer':['la porte','son cahier','la fenêtre'],
-'regarder':['un film','les oiseaux','le tableau'],
-'ecouter':['la maîtresse','une histoire','la radio'],
-'parler':['à sa copine','avec ses amis','français'],
-'travailler':['à l\'école','en silence'],
-'apprendre':['une poésie','sa leçon','un chant'],
-'choisir':['un livre','un jeu','un dessert'],
-'attendre':['son tour','le bus','la récré'],
-'aimer':['les histoires','le sport','les animaux'],
-'avoir':['un cadeau','un cartable','faim'],
-'etre':['content','à l\'école'],
-'savoir':['sa leçon','une comptine','nager'],
-'pouvoir':['nager','lire','jouer'],
-'vouloir':['un livre','un gâteau','jouer'],
-'voir':['ses amis','un film','un arc-en-ciel'],
-'lever':['la main','la tête'],
-'chercher':['un livre','ses crayons','sa gomme'],
-'observer':['les insectes','le ciel','une image'],
-'partager':['son goûter','un jeu','ses crayons'],
-'construire':['une cabane','une tour','un château de sable'],
-'laver':['ses mains','la vaisselle'],
-'ranger':['sa chambre','ses affaires','les livres'],
-'préparer':['un gâteau','sa leçon','un exposé'],
-'compter':['jusqu\'à dix','les étoiles','ses crayons'],
-'nommer':['les couleurs','les animaux'],
-'reciter':['une poésie','sa leçon'],
-'sauter':['dans la cour','comme un kangourou'],
-'courir':['dans la cour','après le ballon'],
-'marcher':['doucement','dans la classe'],
-'grandir':['vite','comme un arbre'],
-'fleurir':['au printemps'],
-'sourire':['à ses amis'],
-'aider':['sa maman','un copain','la maîtresse'],
-'agir':['comme un grand','sagement'],
-'arriver':['à l\'heure','les premiers'],
-'rester':['calme','en classe'],
-'tomber':['par terre','de son vélo'],
-'devenir':['grand','fort'],
-'entrer':['en classe','dans la classe'],
-'sortir':['en récré','de la classe'],
-'monter':['dans le bus','à l\'étage'],
-'descendre':['de sa chambre','de l\'autobus'],
-'revenir':['tôt','de l\'école'],
-'retourner':['chez lui','à l\'école'],
-'passer':['à table','un bon moment'],
-'envoyer':['une lettre','un message'],
-'appeler':['sa mamie','un copain'],
-'jeter':['un papier','la balle'],
-'effacer':['le tableau','ses erreurs'],
-'placer':['les lettres','sa chaise'],
-'avancer':['doucement','jusqu\'au tableau'],
-'danser':['dans la classe','sur la musique']
-};
-const GENERIC_COMPL=['avec plaisir','tout doucement','en classe','comme un champion','sans se tromper'];
-function conjCompl(inf){
-  const key=conjKey(inf);
-  const pool = VERB_COMPL[key] || null;
-  if(pool) return pool[Math.floor(Math.random()*pool.length)];
-  return Math.random()<0.5? GENERIC_COMPL[Math.floor(Math.random()*GENERIC_COMPL.length)] : '';
-}
-function conjSentence(inf, tense, pers, word){
-  const base=conjAt(inf, tense, pers);
-  if(!base) return null;
-  const key=conjKey(inf); const ir=IRREG[key];
-  let pron=PERS[pers], verb=base;
-  if(tense==='passe' && (pers===2||pers===5) && ((ir&&ir.aux)||ETRE_AUX.has(key))){
-    if(Math.random()<0.3){ pron = pers===2?'elle':'elles'; const pp=base.split(' ')[1]; verb = base.split(' ')[0]+' '+pp+(pron==='elle'?'e':'es'); }
-  }
-  if(pron==='je' && /^[aeiouéèêàîôh]/i.test(verb)) pron="j'";
-  const prefs=CONJ_PREFS[tense]; const pref=prefs[Math.floor(Math.random()*prefs.length)];
-  let comp = conjCompl(inf);
-  if(comp && word && Math.random()<0.4){ // intégrer le mot de la liste dans un complément cohérent
-    if(key==='lire'||key==='ecrire'||key==='dessiner'||key==='choisir'||key==='regarder'||key==='chercher'||key==='apprendre') comp = detWord(word);
-  }
-  return {text: pref+pron+(pron==="j'"?'':' ')+verb+(comp? ' '+comp : '')+'.', target: verb, inf, tense, pers};
-}
-function getVerbes(){
-  return document.getElementById('verbes').value.split(/\n|,/).map(s=>s.trim()).filter(Boolean);
-}
-function conjItemsFor(items){
-  const verbes=getVerbes();
-  if(!verbes.length) return {items:[], errs:[]};
-  const tense=document.getElementById('tensConj').value;
-  const words=items.filter(it=>it.kind==='word' && it.text.length>2).map(it=>it.text);
-  const out=[], errs=[];
-  verbes.forEach(inf=>{
-    const pers=Math.floor(Math.random()*6);
-    const w = words.length? words[Math.floor(Math.random()*words.length)] : null;
-    const s=conjSentence(inf, tense, pers, w);
-    if(s) out.push({kind:'conj', text:s.text, target:s.target, inf:s.inf, tense:s.tense, pers:s.pers}); else errs.push(inf);
-  });
-  return {items:out, errs};
+function getVerbes(){return [...new Set($('verbes').value.split(/[,;\n]/).map(low).filter(Boolean))]}
+function conjItemsFor(){
+ let tense=$('tensConj').value,out=[],errs=[]
+ for(let inf of getVerbes()){
+ let k=conjKey(inf),pers=tense==='passe'&&ETRE_AUX.has(k)?shuffle([2,5])[0]:Math.floor(Math.random()*6)
+ let v=conjSentence(inf,tense,pers,null,Math.random()<.5)
+ if(v)out.push({...v,kind:'conj'});else errs.push(inf)}
+ return {items:out,errs}
 }
 function updateConjPreview(){
-  const zone=document.getElementById('conjPreview');
-  const verbes=getVerbes();
-  if(!verbes.length || niveauSel.value==='CP' || niveauSel.value==='CE1'){ zone.textContent=''; return; }
-  const words=parseInput(document.getElementById('liste').value, false).items.filter(it=>it.kind==='word' && it.text.length>2).map(it=>it.text);
-  const tense=document.getElementById('tensConj').value;
-  const gens=verbes.slice(0,6).map(inf=>{ const s=conjSentence(inf, tense, 2, words[0]||null); return s? s.text : '✗ '+inf+' (non reconnu)'; });
-  zone.textContent='Aperçu ('+TENSES[tense]+') : '+gens.join('  ·  ');
+ let zone=$('conjPreview'),tense=$('tensConj').value
+ let examples=grades.indexOf(niveauSel.value)<2?[]:getVerbes().map(v=>conjSentence(v,tense,2)?.text||'À écrire en phrase complète · '+v)
+ zone.textContent=examples.length?'Exemples au '+TENSES[tense]+' · '+examples.join(' / '):''
 }
 
 /* ---------- Révision intelligente : maîtrise par élève ---------- */
 function exoKey(ex){
-  if(ex.item && (ex.item.kind==='conj'||ex.item.kind==='phrase') && ex.item.target) return String(ex.item.target).toLowerCase();
-  return String(ex.target || ex.item.text).toLowerCase();
+ if(ex.type==='famille')return low(ex.base)+' · famille'
+ if(ex.type==='graphie')return low(ex.item.text)+' · son '+ex.key
+ if(ex.type==='syllabe'||ex.type==='lettresSyl')return low(ex.item.text)+' · syllabe '+low(ex.syl||ex.target)
+ if(ex.item.kind==='conj')return low(ex.item.text)
+ if(ex.item.kind==='phrase'&&ex.type==='flash')return low(ex.item.text)
+ return low(ex.item.target||ex.item.text)
 }
 function missLabel(ex){
-  if(ex.item && (ex.item.kind==='conj'||ex.item.kind==='phrase') && ex.item.target) return ex.item.target;
-  return ex.item.text;
+ if(ex.type==='syllabe'||ex.type==='lettresSyl')return ex.item.text+' ('+(ex.syl||ex.target)+')'
+ return ex.type==='flash'?ex.item.text:ex.item.target||ex.item.text
 }
-function masteryOf(){
-  if(!storageOK || !store.currentEleve) return null;
-  const e = store.eleves[store.currentEleve];
-  return (e && e.mastery) ? e.mastery : null;
+function masteryOf(){return player().mastery||{}}
+function bumpMastery(ex,ok){
+ let m=player().mastery??={},k=exoKey(ex),row=Object.hasOwn(m,k)?m[k]:{ok:0,ko:0}
+ if(!Object.hasOwn(m,k))Object.defineProperty(m,k,{enumerable:true,writable:true,value:row})
+ row.days??=[]
+ if(!ok){row.ko++;row.days=[];row.lastMiss=dayNumber();return}
+ row.ok++
+ if((ex.type==='mystere'||ex.typed)&&!ex.helped&&ex.exact&&row.lastMiss!==dayNumber()&&!row.days.includes(dayNumber()))row.days=[...row.days,dayNumber()].slice(-2)
 }
-function bumpMastery(ex, ok){
-  if(!storageOK || !store.currentEleve) return;
-  const e = store.eleves[store.currentEleve] = store.eleves[store.currentEleve] || {history:[]};
-  e.mastery = e.mastery || {};
-  const k = exoKey(ex);
-  const s = e.mastery[k] = e.mastery[k] || {ok:0, ko:0};
-  if(ok) s.ok++; else s.ko++;
-}
-function isMastered(k, m){ const s=m[k]; return !!(s && s.ok - s.ko >= 3); }
-function isWeak(k, m){ const s=m[k]; return !!(s && s.ko > s.ok); }
+function isMastered(k,m){return m[k]?.days?.length>=2}
+function isWeak(k,m){return !isMastered(k,m)&&m[k]?.ko>0}
 function adaptQueue(q){
-  const m = masteryOf();
-  if(!m) return q;
-  const kept = q.filter(e=>!isMastered(exoKey(e), m));
-  if(kept.length===0) return null;  // tout est maîtrisé
-  const boosted=[];
-  kept.forEach(e=>{ boosted.push(e); if(isWeak(exoKey(e), m) && Math.random()<0.75) boosted.push(e); });
-  return interleave(boosted);
+ const m=masteryOf()
+ let kept=q.filter(ex=>!isMastered(exoKey(ex),m))
+ if(!kept.length)return null
+ let boosted=kept.filter(ex=>isWeak(exoKey(ex),m)&&ex.type!=='flash')
+ return interleave([...kept,...boosted.map(ex=>({...ex}))])
 }
 
 /* ---------- Moteur de séance ---------- */
@@ -1028,10 +935,14 @@ const scrSetup=document.getElementById('screen-setup'), scrExo=document.getEleme
 const exoZone=document.getElementById('exoZone'), nextBtn=document.getElementById('nextBtn'), progress=document.getElementById('progress');
 
 document.getElementById('startBtn').addEventListener('click', ()=>{
+  $('setupStatus').textContent=''
   const raw = document.getElementById('liste').value;
-  const {items, families} = parseInput(raw, document.getElementById('splitWords').checked);
+  const {items,families,errors}=parseInput(raw,$('splitWords').checked)
+  if(errors.length){$('setupStatus').textContent=errors.join(' ');return}
+  if(families.length&&!$('ex-famille').checked){$('setupStatus').textContent='Cochez « Mots de la même famille » dans le choix des exercices ou retirez les lignes avec >.';return}
   if(niveauSel.value!=='CP' && niveauSel.value!=='CE1'){
     const conj = conjItemsFor(items);
+    if(conj.errs.length){$('setupStatus').textContent='Verbes non pris en charge · '+conj.errs.join(', ')+'. Retirez-les et ajoutez vos phrases conjuguées dans la liste.';return}
     conj.items.forEach(p=>items.push(p));
     document.getElementById('setupStatus').textContent = conj.errs.length ? "Verbes non reconnus (laissés de côté) : "+conj.errs.join(', ') : '';
   }
@@ -1049,6 +960,8 @@ document.getElementById('startBtn').addEventListener('click', ()=>{
     famille: document.getElementById('ex-famille').checked
   };
   queue = buildQueue(items, families, opts);
+  const uncovered=items.filter(it=>!queue.some(q=>q.item===it))
+  if(uncovered.length){$('setupStatus').textContent='Aucun exercice adapté pour '+uncovered.map(it=>it.text).join(', ')+'. Activez la dictée flash ou adaptez les choix de la séance.';return}
   if(queue.length===0){ document.getElementById('setupStatus').textContent="Aucun exercice possible avec ces réglages — cochez au moins un type adapté à votre liste."; return; }
   if(document.getElementById('adaptive').checked){
     const before = queue.length;
@@ -1057,6 +970,7 @@ document.getElementById('startBtn').addEventListener('click', ()=>{
     if(adapted.length<before){ document.getElementById('setupStatus').textContent=(before-adapted.length)+" exercice(s) écarté(s) : mots déjà maîtrisés par "+store.currentEleve+" 🎉"; }
     queue = adapted;
   }
+  queue=capQueue(queue);
   sessionWords = [...new Set(queue.map(e=>e.item.text))];
   qi=0; score=0; missedItems=[]; streak=0;
   scrSetup.style.display='none'; scrSuivi.style.display='none'; scrExo.style.display='block'; scrRes.style.display='none';
@@ -1104,8 +1018,8 @@ function showSuivi(){
     const worst=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8);
     const statsHtml = worst.length? '<label>Mots les plus souvent ratés</label><div class="tiles">'+worst.map(([w,c])=>`<span class="tile">${esc(w)} ×${c}</span>`).join('')+'</div>' : '';
     const mas = el.mastery||{};
-    const masteredK = Object.keys(mas).filter(k=>mas[k].ok-mas[k].ko>=3);
-    const weakK = Object.keys(mas).filter(k=>mas[k].ko>mas[k].ok);
+    const masteredK = Object.keys(mas).filter(k=>isMastered(k,mas));
+    const weakK = Object.keys(mas).filter(k=>isWeak(k,mas));
     const masHtml = (masteredK.length? '<label>Mots maîtrisés (plus proposés 🧠)</label><div class="tiles">'+masteredK.slice(0,12).map(k=>`<span class="tile">${esc(k)}</span>`).join('')+'</div>' : '') +
       (weakK.length? '<label>En difficulté (proposés plus souvent)</label><div class="tiles">'+weakK.slice(0,12).map(k=>`<span class="tile">${esc(k)}</span>`).join('')+'</div>' : '');
     detail = `<label style="margin-top:18px;">Détail — ${esc(name)}</label>${rows}${statsHtml}${masHtml}`;
@@ -1123,7 +1037,7 @@ function updateProgress(){
   const ex=queue[qi];
   progress.innerHTML=bird()+'<span>Défi '+(qi+1)+' / '+queue.length+'</span><div class="track"><div style="width:'+100*(qi+Number(answered))/queue.length+'%"></div></div><b class="award">'+(answered&&streak?'+1 ⭐':score+' ⭐')+'</b>';
 }
-function showExercise(){view='play';answered=false;player();header();scrollTo(0,0);
+function showExercise(){$('soundAlert').textContent='';view='play';answered=false;player();header();scrollTo(0,0);
   nextBtn.classList.add('hidden');
   stopAudioTimers();
   const ex = queue[qi];
@@ -1190,13 +1104,27 @@ document.getElementById('printBtn').addEventListener('click', ()=>{
 });
 
 /* Normalisation : accents/ponctuation si tolérance ; les ESPACES restent toujours significatifs dans les phrases */
-function normAns(s, isPhrase){
-  s = String(s).trim().replace(/’/g,"'").toLowerCase();
-  if(document.getElementById('tolAccents').checked){
-    s = s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-    s = s.replace(/[.,!?;:«»"']/g,'');
-  }
-  return s;
+function strictForm(t){return canon(t).replace(/\s+([,.;:!?])/g,'$1').replace(/…/g,'...')}
+function normAns(t,isPhrase){
+ let v=strictForm(t)
+ if(!$('caps').checked)v=v.toLowerCase()
+ if($('tolAccents').checked)v=v.normalize('NFD').replace(/[\u0300-\u0301\u0302\u0308]/g,'').normalize('NFC')
+ if($('skipPunct').checked&&isPhrase)v=canon(v.replace(/[.,!?;:«»"]/g,''))
+ return v
+}
+function written(ex,word,input,fb,phrase){
+ let val=input.value.trim()
+ if(!val){fb.className='feedback';fb.textContent='Écris une réponse avant de vérifier.';input.focus();return false}
+ const exact=strictForm(val)===strictForm(word)
+ const ok=normAns(val,phrase)===normAns(word,phrase)
+ ex.exact=exact
+ fb.className='feedback '+(ok?'ok':'bad')
+ let comment='Compare ta réponse avec le modèle.'
+ if(low(val)===low(word))comment='Regarde les majuscules.'
+ else if(low(val).normalize('NFD').replace(/\p{M}/gu,'')===low(word).normalize('NFD').replace(/\p{M}/gu,''))comment='Vérifie les accents et la cédille.'
+ else if(low(val).replace(/[ '-]/g,'')===low(word).replace(/[ '-]/g,''))comment='Regarde les espaces, les apostrophes et les traits d’union.'
+ fb.innerHTML=exact?pickPraise():(ok?'Réponse acceptée avec les réglages choisis. ':comment)+'<br>Modèle · <b>'+esc(word)+'</b><br>Ta réponse · '+esc(val)
+ input.disabled=true;finishExercise(ok,ex);return true
 }
 
 function renderSyllabe(ex){
@@ -1226,7 +1154,7 @@ function renderSyllabe(ex){
 function renderGraphie(ex){
   exoZone.innerHTML = `
     <div class="exo-kind">Autres façons d'écrire ce son</div>
-    <div class="exo-prompt">Écoute le mot : le son s'écrit « ${esc(ex.key)} ».
+    <div class="exo-prompt">Écoute le mot : dans « ${esc(ex.item.text)} », repère « ${esc(ex.key)} ».
       <button class="speak-btn" id="playBtn" type="button" aria-label="Écouter">🔊</button>
       <br>Clique sur une autre façon d'écrire ce même son.</div>
     <div class="opt-grid" id="opts"></div>`;
@@ -1236,8 +1164,8 @@ function renderGraphie(ex){
   ex.options.forEach(opt=>{
     const b=document.createElement('button'); b.className='opt-btn'; b.textContent=opt;
     b.addEventListener('click', ()=>{
-      const ok = opt!==ex.correct && GRAPHIES[ex.key].includes(opt);
-      if(!ok) [...grid.children].filter(c=>c.textContent!==ex.correct&&GRAPHIES[ex.key].includes(c.textContent)).forEach(c=>c.classList.add('correct'));
+      const ok = opt===ex.correct;
+      if(!ok) [...grid.children].filter(c=>c.textContent===ex.correct).forEach(c=>c.classList.add('correct'));
       b.classList.add(ok?'correct':'wrong');
       [...grid.children].forEach(c=>c.disabled=true);
       finishExercise(ok, ex);
@@ -1275,7 +1203,8 @@ function renderLettres(ex){
     });
   }
   document.getElementById('checkLettres').addEventListener('click', ()=>{
-    const built = answer.map(a=>a.p).join('');
+    const built=answer.map(a=>a.p).join('')
+    if(!built){answerZone.textContent='Choisis les lettres avant de valider.';return}
     const ok = built===ex.solution;
     const fb=document.getElementById('fbLettres');
     fb.className='feedback '+(ok?'ok':'bad');
@@ -1287,7 +1216,7 @@ function renderLettres(ex){
 }
 function renderLettresSyl(ex){
   const syl = ex.syl;
-  const position = ex.item.syllables.length>1 ? (ex.item.syllables.indexOf(syl)+1) : 0;
+  const position = ex.item.syllables.length>1 ? (ex.position) : 0;
   exoZone.innerHTML = `
     <div class="exo-kind">Remets les lettres de la syllabe dans l'ordre</div>
     <div class="exo-prompt">Écoute bien la syllabe ${position?`n°${position} `:''}du mot, puis remets ses lettres dans le bon ordre.
@@ -1318,7 +1247,8 @@ function renderLettresSyl(ex){
   document.getElementById('slowBtn').addEventListener('click', ()=>speak(syl, true));
   speak(syl);
   document.getElementById('checkSyl').addEventListener('click', ()=>{
-    const built = answer.map(a=>a.p).join('');
+    const built=answer.map(a=>a.p).join('')
+    if(!built){answerZone.textContent='Choisis les lettres avant de valider.';return}
     const ok = built===syl;
     const fb=document.getElementById('fbSyl');
     fb.className='feedback '+(ok?'ok':'bad');
@@ -1336,7 +1266,7 @@ function renderFlash(ex){
     <div class="flash-count" id="flashCount"></div>
     <div id="flashHiddenZone" class="hidden">
       <label for="flashInput">Écris ce que tu as retenu (appuie sur Entrée pour vérifier) :</label>
-      <input type="text" autocorrect="off" spellcheck="false" id="flashInput" autocomplete="off">
+      <input type="text" autocorrect="off" spellcheck="false" id="flashInput" autocapitalize="none" autocomplete="off">
       <button class="btn-main btn-sm" id="checkFlash" style="margin-top:10px;">Vérifier</button>
     </div>
     <div class="feedback" id="fbFlash" role="status"></div>`;
@@ -1359,26 +1289,14 @@ function renderFlash(ex){
   document.getElementById('checkFlash').addEventListener('click', function(){
     const input=document.getElementById('flashInput');
     if(input.disabled) return;
-    const val = input.value.trim();
-    const ok = normAns(val, ex.isPhrase)===normAns(ex.text, ex.isPhrase);
-    const fb=document.getElementById('fbFlash');
-    let diffHtml='';
-    for(let i=0;i<Math.max(val.length, ex.text.length);i++){
-      const c = val[i]||'·';
-      diffHtml += `<span class="${(val[i]||'').toLowerCase()===(ex.text[i]||'').toLowerCase()?'ok':'bad'}">${esc(c)}</span>`;
-    }
-    fb.className='feedback '+(ok?'ok':'bad');
-    fb.innerHTML = (ok? pickPraise() : `Réponse attendue : <b>${esc(ex.text)}</b><br>Ta réponse : <span class="diff">${diffHtml}</span>`);
-    document.getElementById('checkFlash').disabled=true;
-    input.disabled=true;
-    finishExercise(ok, ex);
+    if(written(ex,ex.text,input,$('fbFlash'),ex.isPhrase))$('checkFlash').disabled=true;
   });
   document.getElementById('flashInput').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('checkFlash').click(); });
 }
 function renderChasse(ex){
   exoZone.innerHTML = `
     <div class="exo-kind">Chasse à l'erreur</div>
-    <div class="exo-prompt">Écoute le mot et clique sur la seule orthographe correcte.
+    <div class="exo-prompt">Écoute et retrouve l’orthographe du mot de ta liste.
       <button class="speak-btn" id="playBtn" type="button" aria-label="Écouter">🔊</button>
       <button class="speak-btn slow" id="slowBtn" type="button" aria-label="Écouter lentement">🐢</button>
     </div>
@@ -1399,33 +1317,27 @@ function renderChasse(ex){
   document.getElementById('slowBtn').addEventListener('click', ()=>speak(ex.target, true));
   speak(ex.target);
 }
-function renderMystere(ex){
+function renderMystere(ex){ex.helped=false;
   let hintLevel=0;
   exoZone.innerHTML = `
     <div class="exo-kind">Mot mystère</div>
+    <div>${esc(ex.context||'')}</div><button class="speak-btn" id="hearWord" aria-label="Écouter le mot">🔊</button>
     <div class="exo-prompt" id="mysterePrompt">${esc(ex.hints[0])}</div>
     <button class="btn-ghost btn-sm" id="hintBtn" type="button">Un indice de plus</button>
     <label for="mystereInput" style="margin-top:14px;">Écris le mot :</label>
-    <input type="text" id="mystereInput" autocomplete="off">
+    <input type="text" id="mystereInput" autocorrect="off" autocapitalize="none" spellcheck="false" autocomplete="off">
     <button class="btn-main btn-sm" id="checkMystere" style="margin-top:10px;">Vérifier</button>
     <div class="feedback" id="fbMystere" role="status"></div>`;
+  $('hearWord').onclick=()=>speak(ex.word);speak(ex.word);
   const hintBtn=document.getElementById('hintBtn'), promptZone=document.getElementById('mysterePrompt');
   hintBtn.addEventListener('click', ()=>{
-    hintLevel++;
-    if(hintLevel>=ex.hints.length){ hintBtn.disabled=true; }
+    ex.helped=true;hintLevel++;
+    if(hintLevel>=ex.hints.length-1){ hintBtn.disabled=true; }
     promptZone.textContent = ex.hints.slice(0,hintLevel+1).join(' ');
   });
   if(ex.hints.length<=1) hintBtn.disabled=true;
   document.getElementById('checkMystere').addEventListener('click', ()=>{
-    const val = document.getElementById('mystereInput').value.trim();
-    const ok = normAns(val, false)===normAns(ex.word, false);
-    const fb=document.getElementById('fbMystere');
-    fb.className='feedback '+(ok?'ok':'bad');
-    fb.innerHTML = ok? pickPraise() : `Le mot était : <b>${esc(ex.word)}</b>`;
-    document.getElementById('checkMystere').disabled=true;
-    document.getElementById('mystereInput').disabled=true;
-    hintBtn.disabled=true;
-    finishExercise(ok, ex);
+    if(written(ex,ex.word,$('mystereInput'),$('fbMystere'),false)){$('checkMystere').disabled=true;hintBtn.disabled=true}
   });
   document.getElementById('mystereInput').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('checkMystere').click(); });
 }
@@ -1448,6 +1360,12 @@ function renderFamille(ex){
   });
 }
 function renderPhrase(ex){
+  if(ex.typed){
+    exoZone.innerHTML='<div class="exo-kind">Phrase à trous</div><div class="exo-prompt">'+esc(ex.blanked)+'</div><button class="speak-btn" id="soundPhrase" aria-label="Écouter la phrase">🔊</button><label for="phraseInput">Écris le mot qui manque.</label><input id="phraseInput" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="btn-main" style="margin-top:15px" id="verifyPhrase">Vérifier</button><div class="feedback" role="status" id="phraseFb"></div>'
+    $('soundPhrase').onclick=()=>speak(ex.item.text);speak(ex.item.text)
+    $('verifyPhrase').onclick=()=>{if(written(ex,ex.target,$('phraseInput'),$('phraseFb'),false))$('verifyPhrase').disabled=true}
+    $('phraseInput').onkeydown=event=>{if(event.key==='Enter')$('verifyPhrase').click()};return
+  }
   exoZone.innerHTML = `
     <div class="exo-kind">Phrase à trous</div>
     <div class="exo-prompt">${esc(ex.blanked)}</div>
@@ -1470,7 +1388,7 @@ function renderTerminaison(ex){
   const whole = !ex.useStem;
   exoZone.innerHTML = `
     <div class="exo-kind">Terminaison du verbe</div>
-    <div class="exo-prompt">Écoute la phrase et choisis ${whole? 'le verbe conjugué qui convient':'la terminaison qui convient'}.
+    <div class="exo-prompt">Verbe « ${esc(ex.item.inf)} » ${ex.item.tense==='imparfait'?'à l’imparfait':'au '+TENSES[ex.item.tense]}. Écoute la phrase et choisis ${whole? 'le verbe conjugué qui convient':'la terminaison qui convient'}.
       <button class="speak-btn" id="playBtn" type="button" aria-label="Écouter">🔊</button>
       <button class="speak-btn slow" id="slowBtn" type="button" aria-label="Écouter lentement">🐢</button>
     </div>
@@ -1503,7 +1421,8 @@ function restore(){
   if(store.sessLen!==undefined){ sessLenSel.value = store.sessLen; }
   applyNiveauDefaults();
   if(store.opts){ for(const k in store.opts){ const el=document.getElementById('ex-'+k); if(el) el.checked = store.opts[k]; } }
-  if(typeof store.tolAccents === 'boolean'){ document.getElementById('tolAccents').checked = store.tolAccents; }
+  for(let id of ['caps','tolAccents','skipPunct'])$(id).checked=store.rules?.[id]??(id==='caps')
+  updateSylWarning()
   if(typeof store.splitWords === 'boolean'){ document.getElementById('splitWords').checked = store.splitWords; }
   if(typeof store.adaptive === 'boolean'){ document.getElementById('adaptive').checked = store.adaptive; }
   document.getElementById('verbes').value=store.verbes||'';
@@ -1520,12 +1439,14 @@ function rateLabel(){const rateSel=document.getElementById("rateSel"); document.
     const el=document.getElementById('ex-'+k);
     el.addEventListener('change', ()=>{ store.opts = store.opts||{}; store.opts[k]=el.checked; saveStore(); });
   });
-  document.getElementById('tolAccents').addEventListener('change', e=>{ store.tolAccents=e.target.checked; saveStore(); });
+  for(let id of ['caps','tolAccents','skipPunct'])$(id).addEventListener('change',()=>{store.rules??={};store.rules[id]=$(id).checked;saveStore()})
+  $('ex-chasse').addEventListener('change',updateSylWarning)
+  $('ex-famille').addEventListener('change',updateSylWarning)
   document.getElementById('splitWords').addEventListener('change', e=>{ store.splitWords=e.target.checked; saveStore(); updateSylWarning(); });
   document.getElementById('adaptive').addEventListener('change', e=>{ store.adaptive=e.target.checked; saveStore(); });
   const verbesTa=document.getElementById('verbes');
-  verbesTa.addEventListener('input', ()=>{ store.verbes=verbesTa.value; saveStore(); updateConjPreview(); });
-  document.getElementById('tensConj').addEventListener('change', e=>{ store.tensConj=e.target.value; saveStore(); updateConjPreview(); });
+  verbesTa.addEventListener('input', ()=>{ store.verbes=verbesTa.value; saveStore();updateSylWarning();updateConjPreview(); });
+  document.getElementById('tensConj').addEventListener('change', e=>{ store.tensConj=e.target.value; saveStore();updateSylWarning();updateConjPreview(); });
   const rateSel=document.getElementById('rateSel');
   rateSel.addEventListener('input', ()=>{ store.rate=Number(rateSel.value); saveStore(); rateLabel(); });
   document.getElementById('voiceSel').addEventListener('change', e=>{ store.voiceName=e.target.value; saveStore(); speak('Bonjour ! Je lis les mots de la dictée.'); });
