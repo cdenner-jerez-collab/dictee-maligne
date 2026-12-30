@@ -1,16 +1,35 @@
 # 🦊 Dictée Maligne · Le terrier de Pixel
 
-**Du CP au CM2 • Version 3.3 • Créée par Chloé Denner-Jerez**
+**Du CP au CM2 • Version 3.4 • Créée par Chloé Denner-Jerez**
 
 Préparez une dictée à partir des mots de la classe. L’élève écoute, reconstitue et écrit les mots, puis retrouve ses progrès et habille Pixel avec les étoiles gagnées. L’application fonctionne dans un navigateur, en classe ou à la maison, sans création de compte en ligne.
 
 [Ouvrir Dictée Maligne](https://cdenner-jerez-collab.github.io/dictee-maligne/) · [Voir les nouveautés](CHANGELOG.md)
 
-## Installer la version 3.3
+## Installer la version 3.4
 
-Avant de mettre le site à jour, ouvrez **Espace adulte → Sauvegardes → Exporter** et conservez le fichier JSON. Sur le même site et dans le même navigateur, la migration se fait à la première ouverture. Les bibliothèques, les réglages et les tenues des versions 2.5, 3.0, 3.1 et 3.2 sont repris. Pour une ancienne sauvegarde 2.2, chaque profil reçoit une copie indépendante de la liste et des réglages précédents. Les résultats, les acquis, les étoiles et les tenues sont conservés. Une copie de précaution des anciennes données peut aussi rester dans le stockage local du navigateur.
+Avant de mettre le site à jour, ouvrez **Espace adulte → Sauvegardes → Exporter** et conservez le fichier JSON. Sur le même site et dans le même navigateur, la migration se fait à la première ouverture. Les bibliothèques, les réglages et les tenues des versions 2.5, 3.0, 3.1, 3.2 et 3.3 sont repris. Pour une ancienne sauvegarde 2.2, chaque profil reçoit une copie indépendante de la liste et des réglages précédents. Les résultats, les acquis, les étoiles et les tenues sont conservés. Une copie de précaution des anciennes données peut aussi rester dans le stockage local du navigateur.
 
 Pour changer de site ou d’appareil, importez le fichier JSON dans **Sauvegardes**. Cette action remplace toutes les données du navigateur de destination. Pour ajouter une seule liste, utilisez plutôt **Bibliothèque → Importer une liste**.
+
+## Consulter le tableau de bord parental
+
+Ouvrez **Espace adulte → Tableau de bord parental** ou **Suivi**. Le tableau propose la dictée non archivée la plus proche à partir d’aujourd’hui. Sans date à venir, il affiche la liste active. Changer la liste consultée conserve celle du jeu. Changer d’élève sélectionne son profil dans toute l’application.
+
+| Indicateur | Interprétation |
+| --- | --- |
+| Maîtrisés | Éléments au stade Maîtrisé ou Expert. |
+| À consolider | Première écriture autonome ou réussite guidée sans erreur écrite restant à reprendre. |
+| À retravailler | Éléments au stade À découvrir ou en apprentissage avec une réponse écrite non exacte. |
+| Non travaillés | Aucune tentative enregistrée. |
+
+Le total compte les éléments suivis. Une phrase et son mot ciblé déjà travaillé comptent séparément. Chaque forme conjuguée rencontrée est suivie dans sa phrase. Un verbe sans tentative apparaît une fois avant le premier exercice. Le nombre d’éléments peut donc différer du nombre de lignes saisies.
+
+Le tableau affiche les difficultés les plus fréquentes en premier. Les acquis et erreurs cumulées sont communs aux listes du même profil pour une même cible. La dernière réponse à corriger et sa date apparaissent si elles sont disponibles. La version 3.4 conserve le dernier écrit par cible sur cet appareil. Pour les anciennes séances, le tableau peut retrouver les réponses des dictées blanches conservées. Les indications décrivent des écarts visibles entre la réponse et le modèle.
+
+**Retravailler uniquement les difficultés** lance une séance sur les éléments à reprendre de la liste affichée. **Télécharger la fiche PDF** prépare une fiche A4 avec le conseil de Pixel et deux lignes pour chaque élément. Sans difficulté, la fiche reprend les apprentissages en cours et les rappels dus, puis la liste complète si tout est acquis. **Imprimer** utilise la boîte de dialogue du navigateur. Elle prend aussi le relais si le PDF direct ne peut pas représenter certains caractères, par exemple un emoji dans le titre. La fiche inclut le nom du profil.
+
+Le graphique compare jusqu’à cinq dictées blanches conservées de la liste, avec les mêmes éléments que la dernière copie, quel que soit leur ordre. Seules les écritures exactes comptent. La comparaison porte sur les copies historiques même si vous avez modifié la liste depuis. Le volet **Historique et vue classe** conserve le suivi des autres activités.
 
 ## Suivre Pixel dans la forêt
 

@@ -142,12 +142,41 @@ label.book25 input{width:22px;height:22px;accent-color:#078e78;flex:none}
 .ok33{background:#e2faef;color:#116a4c}
 .medal33{background:#fff0b6;color:#81510b;text-align:center;font-weight:900}
 @media(max-width:550px){.exo-card:has(.paper33){padding:12px}.paper33{padding:5px}.entry33{grid-template-columns:24px minmax(0,1fr) 44px;gap:4px}.entry33 textarea{font-size:17px}}
+#screen-suivi{max-width:900px}
+.parent34{color:#193657;text-align:left;overflow-wrap:anywhere;line-height:1.45}
+.pick34,.act34,.tiles34,.tip34,.trend34,.track34{display:flex;align-items:center;gap:12px}
+.pick34 label{flex:1;min-width:0;margin:0}
+.pick34 select{width:100%;margin-top:5px;text-overflow:ellipsis}
+.hero34{background:#203f68;color:white;border-radius:22px;padding:20px;margin:18px 0 12px}
+.hero34 h2{color:white;display:block;margin:4px 0;font-size:26px}
+.hero34 strong{display:block;font-size:21px;margin:16px 0 8px}
+.track34{height:13px;border-radius:12px;overflow:hidden;background:#e4ecf7;gap:0}
+.track34 i{display:block;height:100%}
+.c340{background:#fc856b}.c341{background:#ffc54a}.c342{background:#25c69d}.c343{background:#bac7df}
+.tiles34{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tiles34 div{background:#f2f6fd;border-radius:14px;padding:12px;font-size:14px;font-weight:750}
+.tiles34 i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px}
+.tiles34 b{display:block;font-size:24px}
+.tip34{background:#e2f9f2;border-radius:16px;padding:15px;margin:16px 0}
+.tip34 svg{width:64px;height:70px;flex:none}
+.tip34>div{flex:1;min-width:0}
+.act34{flex-wrap:wrap}
+.act34 button{flex:1 1 190px;font-size:16px;width:auto;line-height:1.35}
+.line34{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:12px 4px;border-bottom:1px solid #e0e8f3;font-size:16px}
+.parent34 small{display:block;font-size:14px;color:#4b617e}
+.hero34 small{color:#c8e5ff}
+.head34{background:#edf4fd;font-size:14px;border-radius:10px;padding:9px}
+.parent34 summary,#suiviZone>details>summary{cursor:pointer;font-weight:800;padding:12px 0}
+.trend34{margin:10px 0}.trend34 .track34{flex:1}
+.parent34 h3{margin:24px 0 8px}
+@media(max-width:640px){.tiles34{grid-template-columns:1fr 1fr}.pick34{display:grid;grid-template-columns:100%}.line34{grid-template-columns:1fr 1fr;font-size:15px}.line34>div:last-child{grid-column:1/-1}.head34 b:last-child{display:none}.tip34 svg{width:44px}.hero34 h2{font-size:21px}#screen-suivi>.card{padding:14px}.tiles34 div{padding:9px;font-size:13px}}
+@media print{.sheet34{font:12pt/1.45 sans-serif;overflow-wrap:anywhere}.sheet34 h1{font-size:23pt;margin:6pt 0}.sheet34 h2{font-size:15pt}.sheet34 section{break-inside:avoid;padding:10pt 0}.sheet34 section b{font-size:15pt}.sheet34 section div{height:10mm;border-bottom:1px solid #8294aa}}
 </style></head><body>
 <header><div id="bar"></div></header>
 <div class="wrap"><div id="lobby"></div><div id="dresser"></div><div id="stats"></div>
 <div class="storage-warn" id="storageWarn">⚠️ La sauvegarde n'est pas disponible dans cet aperçu (elle fonctionne une fois la page téléchargée et ouverte dans un navigateur). Vous pouvez utiliser l'application normalement, mais listes et scores ne seront pas conservés.</div>
 
-  <div id="screen-setup"><h1>Espace adulte</h1>
+  <div id="screen-setup"><h1>Espace adulte</h1><button class="btn-main" onclick="open34()">Tableau de bord parental</button>
 <p style="margin-bottom:18px">Chaque profil garde ses listes, ses réglages et ses progrès sur ce navigateur.</p>
     <div class="card">
       <label for="eleve">Élève</label>
@@ -271,7 +300,7 @@ dormir"></textarea>
 
   <div id="screen-suivi">
     <div class="card">
-      <h2>📊 Suivi</h2>
+      <h2>Tableau de bord parental</h2>
       <div id="suiviZone"></div>
       <div class="row" style="margin-top:16px;">
         <button class="btn-ghost" id="suiviBackBtn" type="button">← Retour</button>
@@ -307,7 +336,7 @@ dormir"></textarea>
 
 <dialog id="panel25" aria-labelledby="dialogTitle"><div class="row between"><h2 id="dialogTitle"></h2><button class="light" onclick="$('panel25').close()" aria-label="Fermer">✕</button></div><div id="dialogBody"></div></dialog>
 <input type="file" id="oneFile" accept=".json,application/json" hidden>
-<footer class="footer">Dictée Maligne 3.3 · Chloé Denner-Jerez</footer>
+<footer class="footer">Dictée Maligne 3.4 · Chloé Denner-Jerez</footer>
 
 <script>
 const groups=['Chapeaux','Vêtements','Lunettes','Accessoires']
@@ -788,6 +817,7 @@ function bumpMastery(ex,ok){
  row.days??=[]
  const previous=row.lastSeen??row.days.at(-1),due=due32(row)
  row.lastSeen=d
+ if(typeof ex.given==='string')row.write34={word:ex.word34||ex.item.text,given:ex.given,exact:ex.exact===true,ok,date:new Date().toLocaleDateString('fr-FR')}
  if(ex.item.kind==='conj'){row.inf=ex.item.inf;row.tense=ex.item.tense;row.text=ex.item.text}
  if(!ok){
  row.ko++;row.days=[];row.lastMiss=d;row.next=d+1;row.expert=false;row.guided=false;row.stage=0;return
@@ -1365,7 +1395,7 @@ function migrate(d){
  if(!Object.keys(d.eleves).length||d.guest)d.guest=initP(d.guest||{},d)
  if(!Object.hasOwn(d.eleves,d.currentEleve||''))d.currentEleve=Object.keys(d.eleves)[0]||''
  for(let k of [...Object.keys(defaultPrefs),'liste','verbes','splitWords','tensConj'])delete d[k]
- d.version='3.3'
+ d.version='3.4'
  return d
 }
 function currentP(){return store.currentEleve?store.eleves[store.currentEleve]:store.guest}
@@ -2661,7 +2691,7 @@ document.getElementById('retryMissBtn').addEventListener('click', ()=>{
 });
 
 /* ---------- Suivi ---------- */
-document.getElementById('suiviBtn').addEventListener('click', ()=>{ scrSetup.style.display='none';showSuivi();scrollTo(0,0); });
+document.getElementById('suiviBtn').addEventListener('click', open34);
 document.getElementById('suiviBackBtn').addEventListener('click', ()=>route(4));
 let clearArmed=false;
 document.getElementById('suiviClearBtn').addEventListener('click', function(){
@@ -2671,11 +2701,159 @@ document.getElementById('suiviClearBtn').addEventListener('click', function(){
   clearArmed=false; this.textContent='Effacer l\'historique de cet élève';
   store.eleves[name].history=[];delete store.eleves[name].mastery;store.eleves[name].hard=[]; saveStore(); showSuivi();
 });
+let chosen34=-1
+function open34(){
+ const p=currentP()
+ const next=p.books.map((b,i)=>({i,b,d:deadline32(b)})).filter(x=>!x.b.archived&&x.d!==null&&x.d>=dayNumber()).sort((a,b)=>a.d-b.d||Number(b.i===p.active)-Number(a.i===p.active))[0]
+ chosen34=next?.i??p.active
+ scrSetup.style.display='none';showSuivi();scrollTo(0,0)
+}
+function change34(i){
+ if(!currentP().books[i]||currentP().books[i].archived)return
+ chosen34=i;showSuivi()
+}
+function family34(i){
+ const name=Object.keys(store.eleves)[i]
+ if(!name)return
+ store.currentEleve=name;syncProfile();header();open34()
+}
+const labels34=['À retravailler','À consolider','Maîtrisés','Non travaillés']
+function report34(){
+ const p=currentP(),b=p.books[chosen34]&&!p.books[chosen34].archived?p.books[chosen34]:book()
+ const data=parseInput(b.liste,b.splitWords),errors=data.errors.slice()
+ const hist=p.history.filter(h=>h.list===b.id&&Array.isArray(h.answers)&&h.answers.length)
+ const latest=new Map()
+ for(const h of hist)for(const a of h.answers)if(typeof a.word==='string')latest.set(low(a.word),{...a,date:h.date})
+ const words=new Set(data.items.map(x=>low(x.text)))
+ const all=entries32([b]).filter(x=>!x.context||words.has(x.k)||x.st!==0)
+ const verbs=grades.indexOf(p.prefs.niveau)>1?getVerbes(b.verbes):[]
+ for(const v of verbs){
+ if(all.some(x=>row32(x.k)?.inf===v))continue
+ if(!conjSentence(v,b.tensConj,2)){errors.push('Verbe à vérifier · '+v);continue}
+ all.push({text:v+' · '+TENSES[b.tensConj],st:0,k:null})
+ }
+ for(const x of all){
+ const r=x.k?row32(x.k):null
+ const a=r?.write34||latest.get(x.k)
+ x.misses=r?.ko||0
+ x.attempt=a&&!a.exact?a:null
+ x.issue=x.attempt?diagnosis33(strictForm(a.given),strictForm(a.word)):x.st===1?'Exercice à reprendre':x.st===2?'Réussite avec aide ou après reprise':''
+ x.group=x.st===0?3:x.st>=4?2:x.st===1||x.st===2&&!!x.attempt?0:1
+ }
+ all.sort((a,b)=>a.group-b.group||b.misses-a.misses||Number(!!b.ready)-Number(!!a.ready))
+ const groups=labels34.map((_,i)=>all.filter(x=>x.group===i)),weak=groups[0]
+ const amount=all.length,done=groups[2].length,percent=amount?Math.round(done*100/amount):0
+ const ms=weak[0],issue=ms?.issue||''
+ let advice=''
+ if(errors.length)advice='Vérifiez les lignes signalées dans l’espace adulte avant de commencer.'
+ else if(!amount)advice='Ajoutez des mots à cette liste pour commencer.'
+ else if(ms){
+ const tip=/ccent/.test(issue)?'Faites entourer les accents et la cédille, puis cachez le modèle.':/onctuation|ajuscule/.test(issue)?'Faites relire le début et la fin de chaque phrase à voix haute.':/ettre|Fin/.test(issue)?'Faites épeler le modèle, puis comparer les deux écritures lettre par lettre.':'Faites lire le modèle, cachez-le puis dictez-le à nouveau.'
+ advice='Commencez par « '+ms.text+' ». '+tip
+ }else if(groups[3].length)advice='Découvrez d’abord « '+groups[3][0].text+' » avec le modèle, puis essayez sans aide.'
+ else if(all.some(x=>x.ready))advice='Un rappel est prévu. Proposez une écriture de mémoire avant de montrer le modèle.'
+ else if(groups[1].length)advice='Faites écrire « '+groups[1][0].text+' » sans aide lors de la prochaine révision.'
+ else advice='Tous les éléments suivis sont maîtrisés. Une dictée blanche permettra de vérifier la liste en situation.'
+ const sig=a=>JSON.stringify(a.map(x=>x.word).sort())
+ const last=hist.at(-1),series=last?hist.filter(h=>sig(h.answers)===sig(last.answers)).slice(-5).map(h=>({date:h.date,n:h.answers.filter(x=>x.exact).length,total:h.answers.length})):[]
+ const d=deadline32(b),n=phase32(b)
+ const when=d===null?'Date à définir':date32(d,true)+' · '+(n===0?'aujourd’hui':n<0?'date passée':'dans '+n+' jour'+(n>1?'s':''))
+ return {b,errors,all,groups,weak,amount,done,percent,advice,series,when}
+}
+function repeat34(){
+ const {b,weak,errors}=report34()
+ if(!weak.length||errors.length)return
+ launch25('hard',weak.map(review32),'Difficultés · '+b.name,b.id,false,true)
+}
+function line34(x){
+ const a=x.attempt
+ return '<div class="line34"><div><b>'+esc(x.text)+'</b><small>'+levels32[x.st]+(x.misses?' · '+x.misses+' erreur'+(x.misses>1?'s':'')+' au total':'')+'</small></div><div>'+(a?'<b>'+esc(a.given||'Non renseignée')+'</b><small>'+esc(a.date)+(a.ok?' · tolérée':'')+'</small>':'<small>—</small>')+'</div><div>'+esc(x.issue||'')+'<small>'+(x.ready?'Rappel dû':x.due!=null?'Rappel · '+date32(x.due):'')+'</small></div></div>'
+}
+function parent34(){
+ const r=report34(),p=currentP(),s=r.series,t=s.at(-1)
+ const trend=t&&s.length>1?t.n-s.at(-2).n:null
+ const select='<div class="pick34">'+(store.currentEleve?'<label>Élève<select onchange="family34(+this.value)">'+Object.keys(store.eleves).map((n,i)=>'<option value="'+i+'" '+(n===store.currentEleve?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>':'<b>Profil invité</b>')+'<label>Liste suivie<select onchange="change34(+this.value)">'+p.books.map((b,i)=>b.archived?'':'<option value="'+i+'" '+(b===r.b?'selected':'')+'>'+esc(b.name)+'</option>').join('')+'</select></label></div>'
+ const hero='<section class="hero34"><small>'+esc(store.currentEleve||'Invité')+' · '+esc(p.prefs.niveau)+'</small><h2>'+esc(r.b.name)+'</h2><div>'+esc(r.when)+'</div><strong>'+r.done+' / '+r.amount+' maîtrisés</strong><div class="track34">'+r.groups.map((g,i)=>'<i class="c34'+i+'" style="width:'+100*g.length/(r.amount||1)+'%"></i>').reverse().join('')+'</div></section>'
+ const tiles='<div class="tiles34">'+[2,1,0,3].map(i=>'<div><i class="c34'+i+'"></i>'+labels34[i]+'<b>'+r.groups[i].length+'</b></div>').join('')+'</div>'
+ const guide='<div class="tip34">'+bird()+'<div><b>Le conseil de Pixel</b><div>'+esc(r.advice)+'</div></div></div>'
+ const actions='<div class="act34">'+(r.weak.length&&!r.errors.length?'<button class="btn-main" onclick="repeat34()">Retravailler uniquement les difficultés</button>':'')+(r.amount?'<button class="btn-ghost" onclick="print34()">Imprimer</button><button class="btn-ghost" onclick="download34()">Télécharger la fiche PDF</button>':'')+'</div>'
+ const evolution='<h3>Dictées blanches</h3>'+(t?'<p>Réponses exactes, sans tolérance · '+(trend===null?'Premier résultat comparable':trend===0?'Résultat stable':(trend>0?'+':'')+trend+' par rapport à la précédente')+'</p>'+s.map(v=>'<div class="trend34"><span>'+esc(v.date)+'</span><div class="track34"><i class="c342" style="width:'+v.n*100/v.total+'%"></i></div><b>'+v.n+' / '+v.total+'</b></div>').join('')+'<small>Jusqu’à cinq copies de cette liste avec les mêmes éléments que la dernière, même si la liste a depuis changé.</small>':'<p>Aucune copie enregistrée pour cette liste.</p>')
+ const table='<div class="line34 head34"><b>Attendu</b><b>Dernier écrit</b><b>À vérifier</b></div>'
+ return '<section class="parent34">'+select+hero+tiles+(r.errors.length?'<p role="alert">'+r.errors.map(esc).join(' · ')+'</p>':'')+guide+actions+'<h3>Difficultés à reprendre</h3>'+(r.weak.length?table+r.weak.map(line34).join(''):'<p>Aucune difficulté repérée pour le moment.</p>')+r.groups.slice(1).map((g,j)=>g.length?'<details><summary>'+labels34[j+1]+' · '+g.length+'</summary>'+table+g.map(line34).join('')+'</details>':'').join('')+'<p class="note33">Les acquis et les erreurs d’un même élément sont partagés entre les listes de cet élève. Les phrases, les mots ciblés déjà travaillés et les formes conjuguées sont suivis séparément. Un tiret indique qu’aucune réponse écrite à corriger n’est disponible.</p>'+evolution+'</section>'
+}
+function sheet34(){
+ const r=report34()
+ const work=r.weak.length?r.weak:r.all.filter(x=>x.group!==2||x.ready)
+ return '<div class="sheet34"><b>DICTÉE MALIGNE · '+esc(store.currentEleve||'Invité')+' · '+esc(prefs().niveau)+'</b><h1>'+esc(r.b.name)+'</h1><p>'+esc(r.when)+' · '+r.done+' / '+r.amount+' maîtrisés</p><p><b>Le conseil de Pixel</b> · '+esc(r.advice)+'</p><h2>Je lis, je cache, j’écris, je vérifie</h2>'+ (work.length?work:r.all).map((x,i)=>'<section><b>'+(i+1)+'. '+esc(x.text)+'</b> '+esc(x.issue)+'<div></div><div></div></section>').join('')+'</div>'
+}
+function print34(){
+ const zone=document.createElement('div')
+ zone.id='printZone';zone.innerHTML=sheet34();document.body.appendChild(zone)
+ try{window.print()}finally{zone.remove()}
+}
+function pdf34(r=report34()){
+ const pages=[],name=store.currentEleve||'Invité'
+ let y=0,buf=''
+ const encode=t=>String(t).replace(/[’‘]/g,"'").replace(/[–—‑]/g,'-').replace(/…/g,'...').replace(/[œŒŸ]/g,c=>String.fromCharCode({'œ':156,'Œ':140,'Ÿ':159}[c])).replace(/[\r\n\t]/g,' ')
+ const txt=(t,x,size,bold=false,color='0.1 0.21 0.35')=>{
+ const v=encode(t)
+ if(/[^\x20-\xff]/.test(v))throw Error('Unicode')
+ const hex=Array.from(v,c=>c.charCodeAt(0).toString(16).padStart(2,'0')).join('')
+ buf+='BT /F'+(bold?2:1)+' '+size+' Tf '+color+' rg '+x+' '+y+' Td <'+hex+'> Tj ET\n'
+ }
+ const page=()=>{
+ if(buf)pages.push(buf)
+ buf='0.12 0.24 0.4 rg 0 776 595 66 re f\n0.1 0.76 0.61 rg 0 771 595 5 re f\n'
+ y=800;txt('Dictée Maligne   /   Ma fiche de révision',44,19,true,'1 1 1')
+ y=27;txt('Je lis, je cache, j’écris, je vérifie.',44,10);txt('Page '+(pages.length+1),505,10);y=736
+ }
+ const wrap=(t,size)=>{
+ let s='',width=0,lines=[]
+ for(let w of String(t).split(/(\s+)/)){
+ const measure=c=>size*(/[iljI. ,’':!]/.test(c)?.37:/[MW@%Œœ]/.test(c)?1.05:/[A-ZÀ-Ü]/.test(c)?.8:.63)
+ if(width+Array.from(w).reduce((a,c)=>a+measure(c),0)>492&&s){lines.push(s);s='';width=0}
+ for(let c of w){if(!s&&c===' ')continue;if(width+measure(c)>492){lines.push(s);s='';width=0}s+=c;width+=measure(c)}
+ }
+ if(s)lines.push(s)
+ return lines
+ }
+ const para=(t,size,bold=false)=>{
+ for(let line of wrap(t,size)){if(y<60)page();txt(line,44,size,bold);y-=size+6}
+ }
+ page();para(name+' · '+prefs().niveau+' · '+r.when,12)
+ para(r.b.name,19,true)
+ para(r.done+' / '+r.amount+' maîtrisés',12)
+ y-=7;para('Le conseil de Pixel',13,true);para(r.advice,12);y-=10
+ const work=r.weak.length?r.weak:r.all.filter(x=>x.group!==2||x.ready)
+ ;(work.length?work:r.all).forEach((x,i)=>{
+ const title=(i+1)+'.  '+x.text
+ if(y<135+wrap(title,16).length*22+(x.issue?18:0))page()
+ para(title,16,true)
+ if(x.issue)para(x.issue,11)
+ if(y<115)page()
+ for(let j=0;j<2;j++){y-=21;buf+='0.55 0.65 0.76 RG 0.7 w 44 '+y+' m 551 '+y+' l S\n';y-=8}
+ y-=19
+ })
+ pages.push(buf)
+ const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(5+2*i)+' 0 R').join(' ')+'] >>',...['Helvetica','Helvetica-Bold'].map(f=>'<< /Type /Font /Subtype /Type1 /BaseFont /'+f+' /Encoding /WinAnsiEncoding >>')]
+ pages.forEach((v,i)=>objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(6+2*i)+' 0 R >>','<< /Length '+v.length+' >>\nstream\n'+v+'endstream'))
+ let file='%PDF-1.4\n',offsets='0000000000 65535 f \n'
+ objs.forEach((o,i)=>{offsets+=String(file.length).padStart(10,'0')+' 00000 n \n';file+=(i+1)+' 0 obj\n'+o+'\nendobj\n'})
+ return file+'xref\n0 '+(objs.length+1)+'\n'+offsets+'trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+file.length+'\n%%EOF\n'
+}
+function download34(){
+ try{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([pdf34()],{type:'application/pdf'}));a.download='Ma-fiche-de-revision.pdf'
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ }catch{print34()}
+}
+
 function showSuivi(){
   scrSuivi.style.display='block';
   const zone=document.getElementById('suiviZone');
   const names=Object.keys(store.eleves);
-  if(names.length===0){ zone.innerHTML='<p>Créez un élève pour suivre ses progrès.</p>'; return; }
+  if(names.length===0){ zone.innerHTML=parent34(); return; }
   // Vue classe : une ligne par élève
   const classRows = names.map(n=>{
     const h=store.eleves[n].history||[];
@@ -2694,7 +2872,7 @@ function showSuivi(){
     const statsHtml = worst.length? '<label>Mots les plus souvent ratés</label><div class="tiles">'+worst.map(([w,c])=>`<span class="tile">${esc(w)} ×${c}</span>`).join('')+'</div>' : '';
     detail = `<label style="margin-top:18px;">Détail — ${esc(name)}</label>${rows}${statsHtml}`;
   }
-  zone.innerHTML = dashboard32()+`<label style="margin-top:0;">Vue classe</label>${classRows}${detail}`;
+  zone.innerHTML = parent34()+`<details><summary>Historique et vue classe</summary>${classRows}${detail}</details><details><summary>Toutes les listes · mémorisation</summary>${dashboard32()}</details>`;
 }
 function recordSession(){
   const e=player();e.history??=[];
@@ -2796,7 +2974,7 @@ function written(ex,word,input,fb,phrase){
  if(!val){fb.className='feedback';fb.textContent='Écris une réponse avant de vérifier.';input.focus();return false}
  const exact=strictForm(val)===strictForm(word)
  const ok=normAns(val,phrase)===normAns(word,phrase)
- ex.exact=exact
+ ex.exact=exact;ex.given=val;ex.word34=word
  fb.className='feedback '+(ok?'ok':'bad')
  let comment='Compare ta réponse avec le modèle.'
  if(low(val)===low(word))comment='Regarde les majuscules.'

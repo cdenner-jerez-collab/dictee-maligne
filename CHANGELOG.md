@@ -2,6 +2,15 @@
 
 [Retour au guide d’utilisation](README.md) · [Ouvrir l’application](https://cdenner-jerez-collab.github.io/dictee-maligne/)
 
+## 3.4 — Tableau de bord parental · 30 décembre 2026
+
+- Accès direct dans l’espace adulte, sélection du profil et de la liste, priorité à la prochaine dictée.
+- Répartition des éléments en quatre groupes et détail des erreurs avec la dernière réponse écrite disponible.
+- Conseil de Pixel et séance limitée aux difficultés de la liste consultée.
+- Évolution sur cinq dictées blanches comparables au maximum.
+- Fiche personnalisée à télécharger en PDF ou à imprimer depuis le navigateur.
+- Conservation du dernier écrit par cible dans la sauvegarde locale. Réutilisation des anciennes copies disponibles.
+
 ## 3.3 — Dictée blanche et relecture · 30 décembre 2026
 
 - Le bouton Dictée blanche remplace Dictée bilan sur l’accueil. La préparation à cinq jours utilise le même exercice.
