@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dictée Maligne</title>
+<title>Dictée Maligne · Le parcours de Pixel</title>
 <style>
 .ward{display:grid;grid-template-columns:37% 1fr;gap:26px;align-items:start}.mirror{position:sticky;top:10px;overflow:hidden;border-radius:26px;background:white;z-index:2;box-shadow:0 4px 0 #d9e8f3}.stage{height:350px;display:grid;place-items:center}.stage small{position:absolute;left:12px;top:10px;background:#fffd;padding:5px 9px;border-radius:15px}.fit{height:92%;width:85%;position:absolute;bottom:2%}.action{display:flex;align-items:center;justify-content:space-between;padding:18px 12px;gap:6px;min-height:80px}.action button,.rack .light{padding:9px 12px;font-size:15px}.rack h2{font-size:29px;margin-bottom:10px}.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}.tabs button{padding:10px;border-radius:14px}.tabs .on{background:#1379dd;color:white}.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.piece{border:2px solid #dfeaf4;box-shadow:0 3px #dfeaf4;border-radius:20px;display:grid;background:white;padding:12px 4px;justify-items:center;gap:6px;align-items:center}.piece svg{display:block;width:94%;height:90px}.piece.chosen{border-color:#2786eb;box-shadow:0 3px #2786eb;background:#edf8ff}.piece small{color:#196d70}.rack p{margin:18px 0;font-size:14px}
 @media(max-width:850px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.action{flex-wrap:wrap}.ward{gap:14px}}
@@ -43,6 +43,55 @@ label.book25 input{width:22px;height:22px;accent-color:#078e78;flex:none}
 #dialogBody p{margin:12px 0}
 #missZone .book25{text-align:left}
 @media(max-width:720px){.modes25{grid-template-columns:1fr;gap:9px}.modes25 button{padding:9px 13px}.modes25 small{font-size:13px}.modes25 b{height:39px;min-width:39px}#panel25{padding:17px}}
+.journey{display:grid;grid-template-columns:1.13fr 1fr;align-items:center;gap:clamp(20px,4vw,56px);background:white;padding:18px 4% 18px 18px;border:2px solid #dfece7;border-radius:32px;box-shadow:0 4px #dceae3}
+.forest{position:relative;isolation:isolate;border-radius:23px;overflow:hidden;aspect-ratio:46/61;width:100%;max-width:462px;margin:auto;container-type:inline-size}
+.terrain{position:absolute;width:100%;height:100%;inset:0}
+.pin26{position:absolute;width:14%;aspect-ratio:1;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;overflow:visible}
+.pin26:active{transform:translate(-50%,-48%)}
+.pin26 b{display:grid;place-items:center;width:100%;height:100%;background:#789c91;box-shadow:0 1.2cqw #486e62,0 1.9cqw #335b4521;border:1cqw solid #fff9eb;border-radius:50%}
+.pin26 b svg{width:63%;height:63%}
+.pin26 span{position:absolute;left:112%;background:#fffef3ed;color:#244a40;border-radius:3cqw;font-size:3.55cqw;font-weight:850;white-space:nowrap;box-shadow:0 .7cqw #31683a33;padding:1cqw 2.6cqw}
+.pin26.west span{left:auto;right:112%}
+.pin26:disabled{opacity:1}.pin26.won26 b{background:#119d71;box-shadow:0 1.2cqw #057155}
+.pin26.now26 b{background:#ff792f;box-shadow:0 1.1cqw #c25118,0 0 0 1.9cqw #fff9}
+.pin26.now26 span{background:#164a43;color:white}
+.pin26:nth-of-type(6) b{background:none;border:none;box-shadow:none}.pin26:nth-of-type(6) svg{width:118%;height:auto;max-width:none}
+.fox26{width:18%;position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+.fox26 svg{display:block;width:100%}
+.guide26 h1{font-size:clamp(32px,3.8vw,46px);margin:14px 0 20px}
+.tag26{display:inline-block;background:#e6f7f1;color:#0c735d;border-radius:18px;font-size:15px;font-weight:800;padding:6px 13px;max-width:100%}
+.pace26,.more26{display:flex;gap:9px}
+.pace26 button{padding:9px 3px;border-radius:16px;border:2px solid #dceae8;flex:1;background:#fff;font-size:16px}
+.pace26 small{display:block;font-size:14px}
+.pace26 [aria-pressed=true]{color:#056852;background:#e4fbef;border-color:#1bae86;box-shadow:0 2px #1bae86}
+.pace26 button:disabled{opacity:.7}.pace26 button[aria-pressed=true]:disabled{opacity:1}
+.task26{margin:24px 0 18px;background:#f5faf8;border-radius:22px;padding:22px}
+.task26 strong{color:#08745a}.task26 h2{font-size:26px}.task26 p{margin:6px 0 17px}.task26 .start{width:100%}.more26 button{flex:1}
+@media(max-width:780px){.journey{display:flex;flex-direction:column;gap:0;padding:0;border:none;background:transparent;box-shadow:none}.guide26{display:contents}.intro26{width:100%;order:-1;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;margin-bottom:12px}.guide26 h1{font-size:21px;grid-area:1/1}.tag26{justify-self:end;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.pace26{grid-column:span 2;gap:6px}.pace26 button{font-size:14px;padding:5px 0}.pace26 small{font-size:13px}.forest{width:min(100%,390px)}.task26{width:100%;margin:12px 0;padding:13px;background:white;border:2px solid #deebe5}.task26 .track{margin:8px 0}.task26 h2{font-size:20px}.task26 p{font-size:15px;margin:2px 0 10px}.more26{width:100%}.pin26{min-width:42px}.guide26 h1{margin:0}.pin26 span{font-size:max(12px,3.7cqw)}}
+@media(max-width:410px){.guide26 h1{font-size:18px}.tag26{padding:4px 8px}.task26 .start{max-width:100%}}
+.celebrate28{text-align:center}.celebrate28>svg,.prize28,.item28{width:128px;margin:auto;display:block}.celebrate28 h2{justify-content:center}.celebrate28 button{display:flex;margin:14px auto}.celebrate28 .item28{width:95px}.celebrate28 strong{font-size:20px}
+@media(prefers-reduced-motion:no-preference){
+ .prize28,.celebrate28>svg,.item28{animation:appear28 .6s cubic-bezier(.15,1.4,.4,1) both}.item28{animation-delay:.25s}
+ .fox26 svg{animation:bounce28 2.7s ease-in-out infinite}
+ .now26 b:after{content:'';position:absolute;inset:-9%;border:3px solid white;border-radius:50%;animation:pulse28 2.7s infinite;pointer-events:none}
+ @keyframes pulse28{0%,20%{opacity:.9;transform:scale(.85)}75%,100%{opacity:0;transform:scale(1.35)}}
+ @keyframes bounce28{50%{transform:translateY(-5px) rotate(2deg)}}
+ @keyframes appear28{0%{opacity:0;transform:translateY(25px) rotate(-12deg) scale(.5)}100%{opacity:1;transform:none}}
+}
+.swap29,#missionResult:not(:empty){font-size:15px;padding:12px;background:#fff3ce;border-radius:14px;margin-bottom:12px}
+.swap29 button{text-decoration:underline;color:#0b644f}
+#missionResult:not(:empty){background:#d8f6df;color:#146041}
+.fox26{z-index:3}
+.trophy30{display:flex;align-items:center;gap:12px;padding:0 6px;margin:12px 0 16px}
+.trophy30 svg{width:53px;flex-shrink:0}.trophy30 small{display:block;color:#546969}
+.guide26 h1{font-size:clamp(30px,3vw,40px);letter-spacing:-.05em;text-wrap:balance}
+.guide26{min-width:0}.task26{margin-top:22px;margin-bottom:12px}.task26 .track{margin:12px 0}
+#lobby button:focus-visible{outline:4px solid #6c47bd;outline-offset:3px}
+#lobby .pin26:focus-visible{border-radius:100%}
+.pin26.now26:nth-of-type(6) b:after{border-radius:24px}
+@media(min-width:781px){.journey{gap:clamp(16px,3vw,42px)}.intro26 .tag26{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:min(40vw,390px)}}
+@media(max-width:780px){.guide26 h1{font-size:21px}.trophy30{width:100%;margin:2px 0 12px}.intro26{max-width:100%;grid-template-columns:max-content minmax(0,1fr)}.guide26 .task26 .start{font-size:17px;padding:11px 15px}.task26 h2{line-height:1.15}.pin26{touch-action:manipulation}.pin26 span{font-size:3.85cqw}.pace26 button{min-height:44px}.task26 .track{margin:6px 0}.greeting{flex-wrap:wrap}}
+@media(max-width:410px){.guide26 h1{font-size:18px}.tag26{font-size:12px}.more26 button{font-size:14px}.pin26 span{font-size:max(11px,3.8cqw)}}
 </style></head><body>
 <header><div id="bar"></div></header>
 <div class="wrap"><div id="lobby"></div><div id="dresser"></div><div id="stats"></div>
@@ -206,7 +255,7 @@ dormir"></textarea>
 
 <dialog id="panel25" aria-labelledby="dialogTitle"><div class="row between"><h2 id="dialogTitle"></h2><button class="light" onclick="$('panel25').close()" aria-label="Fermer">✕</button></div><div id="dialogBody"></div></dialog>
 <input type="file" id="oneFile" accept=".json,application/json" hidden>
-<footer class="footer">Réalisé par Chloé Denner-Jerez</footer>
+<footer class="footer">Dictée Maligne 3.0 · Chloé Denner-Jerez</footer>
 
 <script>
 const groups=['Chapeaux','Vêtements','Lunettes','Accessoires']
@@ -267,15 +316,15 @@ const vectors=['13 0 174 99','24 115 152 108','30 62 140 86','0 70 200 150']
 function shop(){
 let look=[...s.look],selected=trial??s.look[group];look[group]=selected
 let key=group+''+selected,own=selected===-1||s.closet.includes(key),[name,price]=stock[group][selected]||['Sans article',0],wear=selected===s.look[group],need=price-s.stars
-return '<div class="ward"><section class="mirror"><div class="stage"><div class="fit">'+bird(look)+'</div><small>'+(wear?'Ma tenue':'Essayage')+'</small></div><div class="action"><h3>'+name+'</h3>'+(wear?selected===-1?'<small>Choisis un article</small>':'<button class="light" onclick="dressUp(-1)">Retirer</button>':own?'<button class="primary" onclick="dressUp('+selected+')">Porter</button>':need>0?'<small>Encore '+need+' ⭐</small>':'<button class="primary" onclick="dressUp('+selected+')">Acheter • '+price+' ⭐</button>')+'</div></section><section class="rack"><h2>Le vestiaire de Pixel</h2><div class="row between"><small>'+s.closet.length+' / '+stock.flat().length+' articles</small><button class="light" onclick="onlyMine=!onlyMine;trial=null;drawRack()">'+(onlyMine?'Tout afficher':'Mes articles')+'</button></div><div class="tabs">'+groups.map((x,g)=>'<button class="'+(g===group?'on':'')+'" onclick="group='+g+';trial=null;drawRack()">'+x+'</button>').join('')+'</div><div class="shelf">'+stock[group].map(([x,c],i)=>{
+return '<div class="ward"><section class="mirror"><div class="stage"><div class="fit">'+bird(look)+'</div><small>'+(wear?'Ma tenue':'Essayage')+'</small></div><div class="action"><h3>'+name+'</h3>'+(wear?selected===-1?'<small>Choisis un article</small>':'<button class="light" onclick="dressUp(-1)">Retirer</button>':own?'<button class="primary" onclick="dressUp('+selected+')">Porter</button>':price===null?'<small>Exclusivité du coffre</small>':need>0?'<small>Encore '+need+' ⭐</small>':'<button class="primary" onclick="dressUp('+selected+')">Acheter • '+price+' ⭐</button>')+'</div></section><section class="rack"><h2>Le vestiaire de Pixel</h2><div class="row between"><small>'+s.closet.length+' / '+stock.flat().length+' articles</small><button class="light" onclick="onlyMine=!onlyMine;trial=null;drawRack()">'+(onlyMine?'Tout afficher':'Mes articles')+'</button></div><div class="tabs">'+groups.map((x,g)=>'<button class="'+(g===group?'on':'')+'" onclick="group='+g+';trial=null;drawRack()">'+x+'</button>').join('')+'</div><div class="shelf">'+stock[group].map(([x,c],i)=>{
 let mine=s.closet.includes(group+''+i);if(onlyMine&&!mine)return ''
-return '<button class="piece '+(i===selected?'chosen':'')+'" onclick="trial='+i+';drawRack()">'+svg(vectors[group],items[group][i])+'<b>'+x+'</b><small>'+(i===s.look[group]?'✓ Sur Pixel':mine?'Dans mon sac':c+' ⭐')+'</small></button>'}).join('')+'</div><p>Essaie les articles en les touchant. Les achats sont définitifs et tu peux porter tes articles autant de fois que tu veux.</p></section></div>'}
+return '<button class="piece '+(i===selected?'chosen':'')+'" onclick="trial='+i+';drawRack()">'+svg(vectors[group],items[group][i])+'<b>'+x+'</b><small>'+(i===s.look[group]?'✓ Sur Pixel':mine?'Dans mon sac':c===null?'Coffre du jour':c+' ⭐')+'</small></button>'}).join('')+'</div><p>Essaie les articles en les touchant. Les achats sont définitifs et tu peux porter tes articles autant de fois que tu veux.</p></section></div>'}
 function drawRack(){header();$('dresser').innerHTML=shop()}
 function dressUp(i){
 let k=group+''+i
 if(i!==-1&&!s.closet.includes(k)){
 let [name,cost]=stock[group][i]
-if(s.stars<cost||!confirm('Acheter « '+name+' » pour '+cost+' étoiles et le porter ?'))return
+if(cost===null||s.stars<cost||!confirm('Acheter « '+name+' » pour '+cost+' étoiles et le porter ?'))return
 s.stars-=cost;s.closet.push(k)}
 s.look[group]=i;trial=null;saveStore();drawRack()}
 
@@ -302,8 +351,8 @@ function header(){
 }
 function route(i){
  if(view==='play'&&i===1)return
- if(view==='play'&&qi<queue.length&&!confirm(mode25==='exam'?'Abandonner ce bilan ? Tes réponses ne seront pas enregistrées.':'Quitter la séance ? Tes étoiles sont conservées.'))return
- if(i===1){begin();return}
+ if(view==='play'&&qi<queue.length&&!confirm(mode25==='path'?'Faire une pause ? Tes réponses validées sont enregistrées.':mode25==='exam'?'Abandonner ce bilan ? Tes réponses ne seront pas enregistrées.':'Quitter la séance ? Tes étoiles sont conservées.'))return
+ if(i===1){let t=trailToday();if(t.prize)begin();else waypoint26(stage26(t));return}
  if(i!==4)demo25=false;stopAudioTimers();trial=null;player()
  view=['home','play','shop','stats','adult'][i];document.body.dataset.view=view
  ;[scrSetup,scrSuivi,scrExo,scrRes,$('lobby'),$('dresser'),$('stats')].forEach(el=>el.style.display='none')
@@ -330,12 +379,299 @@ p('M0 272Q150 305 313 296Q477 264 620 288Q854 330 1000 253V300H0Z','#8cd679')+
 [560,894,758].map((x,i)=>e(x,45+25*i,36,10,'#ffffffaa')+e(x-6,40+25*i,17,14,'#ffffffaa')).join('')+star(660,65,16,sun)+star(875,119,12,sun)+'</svg>'
 }
 function listLines(){return [$('liste').value,...grades.indexOf(niveauSel.value)>1?[$('verbes').value]:[]].join('\n').split('\n').map(l=>l.trim()).filter(Boolean)}
+const trailTitles=['L’oreille fine','Le puzzle des mots','Le détective','La mémoire éclair','Le grand défi','Coffre du jour']
+const trailGoals=['Écoute et retrouve les sons.','Remets les lettres dans le bon ordre.','Repère la bonne réponse.','Observe, cache et écris de mémoire.','Utilise ce que tu as appris.','Ouvre ton coffre pour découvrir ton cadeau.']
+const stops=[[146,110],[308,200],[148,288],[304,377],[144,465],[291,550]]
+const road='M146 110C370 107 376 198 308 200S67 217 148 288S361 278 304 377S80 364 144 465S304 448 291 550'
+const minutes=[5,10,15],paceNames=['Express','Classique','Intensif']
+function pine(x,y,k,dark){
+ const a=dark?'#16836c':'#43a96d',b=dark?'#0c695e':'#279162'
+ return '<g transform="translate('+x+' '+y+') scale('+k+')">'+e(0,0,24,6,'#175f5433')+p('M-4 -5V-33H5V-5Z','#926043')+p('M0 -94Q-9 -89 -23 -55L-15 -54Q-20 -48 -30 -31L-20 -30L-34 -11Q0 -3 34 -11L20 -30L30 -31L15 -54L23 -55Q9 -89 0 -94',a)+p('M0 -94L23 -55L15 -54L30 -31L20 -30L34 -11Q19 -7 0 -7L9 -28L0 -29L6 -52L0 -52Z',b)+p('M-15 -60L-5 -80M-21 -36L-14 -47','none','#a0e486',3)+'</g>'
+}
+function meadow(){
+ const brook='M416 91Q336 148 410 221T371 373Q303 448 461 490'
+ let art='<svg class="terrain" viewBox="0 0 460 610" aria-hidden="true"><defs><linearGradient id="lawn" x2="0" y2="1"><stop stop-color="#ceefa5"/><stop offset="1" stop-color="#8bd693"/></linearGradient></defs><rect width="460" height="610" fill="url(#lawn)"/>'+
+ p('M0 0H460V92Q300 75 213 87T0 99Z','#a0e3f7')+
+ e(356,39,26,26,'#ffec93')+e(356,39,21,21,'#ffd05a')+
+ [47,260,413].map((x,i)=>e(x,28+i*8,27,6,'#efffff')+e(x+3,23+i*8,14,10,'#efffff')).join('')+
+ p('M0 74L45 31L82 57L134 13L205 69L262 39L344 83L400 46L460 75V97H0Z','#7dc0c1')+
+ p('M98 44L134 13L174 45L145 37L133 44L122 35Z','#f4ffff')+
+ p('M0 73Q90 50 193 84Q288 46 460 71V98Q258 70 0 109Z','#64b991')+
+ p(brook,'none','#71c290',40)+p(brook,'none','#e3f9bc',33)+p(brook,'none','#63cef0',26)+p('M390 139Q382 153 392 176M423 261Q438 291 416 318M367 406L369 419','none','#cefcff',4)+
+ p(road,'none','#80bf78',36).replace('<path','<path id="walk29"')+p(road,'none','#ffedb9',32)+p(road,'none','#ffd68b',24)+p(road,'none','#fff4c9',3).replace('<path','<path stroke-dasharray="6 10"')
+ for(let j=0;j<90;j++){
+ let x=(j*173)%460,y=100+(j*67)%505
+ if(x>350&&y<490)continue
+ art+=j%4? p('M'+x+' '+y+'l-3 -5m4 5l4 -6','none','#64b973',2):e(x,y,5,4,'#fffceb')+e(x,y,2,2,'#ffbf35')
+ }
+ art+='<g transform="translate(355 366) rotate(25)">'+[0,1,2,3,4,5].map(i=>'<rect x="'+(i*9)+'" y="-13" width="9" height="26" rx="2" fill="#ecaa62" stroke="#996039" stroke-width="1.5"/>').join('')+p('M0 10H54M0 -11H54','none','#ac6939',3)+'</g>'
+ art+= [[11,127,1],[54,107,.61],[89,95,.41],[430,108,.8],[458,154,1],[16,298,1.3],[52,318,.85],[83,302,.53],[456,368,1.2],[430,379,.65],[6,475,.7],[39,490,.9],[18,562,1],[63,557,.55],[410,552,.8],[453,564,1.16],[385,585,.62],[7,632,1.16],[90,630,.87],[417,650,1.3]].map(([x,y,k],i)=>pine(x,y,k,i%2)).join('')
+ for(const [x,y] of [[56,139],[49,329],[398,515],[64,510],[345,257],[365,593]]){
+ art+=e(x,y,11,3,'#388d5a50')+e(x,y-5,4,6,'#fff3d4')+p('M'+(x-10)+' '+(y-7)+'q10 -22 20 0q-10 4 -20 0','#ff6746')+e(x-3,y-11,2,2,'white')
+ }
+ return art+'</svg>'
+}
+function chest(open=false){
+ return svg('0 0 100 85',e(50,76,45,7,'#12574d40')+p('M9 33H91L87 73H13Z','#ac5325','#79381b',4)+p('M9 43H91L90 55H10Z','#e68032')+'<g transform="'+(open?'translate(0 -10)':'translate(0 0)')+'">'+p('M7 39V26Q7 11 22 11H78Q93 11 93 26V39Z','#ee8740','#823a18',4)+p('M14 24Q15 16 24 16H76Q85 16 86 24Z','#ffba5e')+'</g>'+p('M21 14H29V72H21ZM71 14H79V72H71Z','#ffcf32','#aa5c16',2)+p('M7 34H93V43H7Z','#ffde4f','#ad581e',2)+star(50,43,17,'#fff697','#c57c12')+(open?star(50,12,12,'#fff17a','#f7a516'):''))
+}
+function badge26(i){
+ return svg('0 0 40 40',[
+ p('M8 17C8 0 34 1 32 17Q31 22 25 25Q22 26 21 31C20 37 10 37 10 29M15 17C15 9 26 10 25 17Q24 20 19 22','none','white',4),
+ p('M6 9H15C9 -1 30 -1 24 9H33V18C44 11 44 31 33 25V34H23C29 24 9 24 15 34H6V25C17 30 17 13 6 18Z','white'),
+ e(16,16,11,11,'none','white',5)+p('M25 25L35 35','none','white',6),
+ p('M23 2L5 24H17L14 38L35 14H22Z','white'),
+ star(20,21,18,'#fff5b4','white'),
+ p('M8 16H32V34H8ZM13 16V12C13 0 27 0 27 12V16','none','white',4)+e(20,25,3,4,'white'),
+ p('M6 20L16 30L34 10','none','white',6)][i])
+}
+function stage26(t){return t.steps.findIndex(m=>m.done<m.q.length)<0?5:t.steps.findIndex(m=>m.done<m.q.length)}
+function waypoint26(i){
+ let t=trailToday();if(i!==stage26(t)){home();return}
+ if(i!==stage26(t))return
+ if(i===5)openChest30(t);else playStep30(t,i)
+}
+function map26(){
+ const t=trailToday(),i=stage26(t),m=t.steps[i],claimed=!!t.prize
+ const taken=t.steps.reduce((n,x)=>n+x.done,0),total=t.steps.reduce((n,x)=>n+x.q.length,0)
+ const nodes=stops.map(([x,y],j)=>{
+ const done=j<i||claimed,next=j===i&&!claimed,title=t.steps[j]?.title||(claimed?'Coffre ouvert':trailTitles[j])
+ return '<button style="left:'+x/4.6+'%;top:'+y/6.1+'%" class="pin26 '+(j%2?'west ':'')+(done?'won26':next?'now26':'locked26')+'" '+(next?'onclick="waypoint26('+j+')"':'disabled')+' aria-label="'+esc(title)+(done?' terminé':next?' commencer':' verrouillé')+'"><b>'+(j===5?chest(claimed):badge26(done?6:next?j:5))+'</b><span>'+esc(title)+'</span></button>'
+ }).join('')
+ let pos=stops[i],percent=Math.round(100*taken/Math.max(1,total))
+ return '<div class="journey"><div class="forest">'+meadow()+nodes+'<div class="fox26" style="left:'+(pos[0]+(i%2?70:-70))/4.6+'%;top:'+(pos[1]-14)/6.1+'%">'+bird()+'</div></div>'+
+ '<section class="guide26"><div class="intro26"><span class="tag26">'+(t.demo?'Découverte':esc(t.name))+' · '+esc(t.grade)+'</span><h1>Mon parcours du jour</h1><div class="pace26">'+minutes.map((n,j)=>'<button aria-pressed="'+(j===t.pace)+'" onclick="pace26('+j+')" '+(taken?'disabled':'')+'>'+paceNames[j]+'<small>≈ '+n+' min</small></button>').join('')+'</div></div>'+
+ '<div class="task26"><div id="missionResult" role="status"></div><div class="row between"><strong>'+progress30(t)+'</strong><small>'+(t.errors.length?'':taken+' / '+total+' défis')+'</small></div><div class="track"><div style="width:'+percent+'%"></div></div><h2>'+(claimed?'Bravo, parcours terminé !':esc(m?.title||trailTitles[i]))+'</h2><p>'+(claimed?'Coffre ouvert · +'+Number(t.prize.bonus)+' ⭐. À demain !':esc(m?.goal||trailGoals[i]))+'</p>'+
+ (claimed?recap30(t)+'<button class="primary" onclick="route(2)">Voir mon vestiaire</button>':'<button class="primary start" onclick="waypoint26('+i+')">'+ico('play')+(i===5?'Ouvrir mon coffre':t.errors.length?'Vérifier ma liste':m.done?'Reprendre':i?'Continuer':'Commencer')+'</button>')+'</div>'+
+ (taken&&!claimed&&i<5&&t.sig!==snapshot29()?'<div class="swap29">Le parcours commencé garde son contenu. <button onclick="reset29()">Recommencer avec mes changements</button></div>':'')+trophy30(t)+'<div class="more26"><button class="light" onclick="begin()">Séance libre</button><button class="light" onclick="route(4)">Mes réglages</button></div></section></div>'
+}
+let pathActive=null,planCache=new WeakMap()
+const slots27=[['syllabe','graphie','chasse'],['lettresSyl','lettres'],['famille','phrase','chasse','terminaison'],['flash'],['mystere','terminaison','phrase']]
+const goals27={syllabe:'Retrouve les syllabes que tu entends.',graphie:'Repère une autre façon d’écrire le son.',chasse:'Écoute, puis choisis la bonne orthographe.',lettresSyl:'Reconstitue les syllabes.',lettres:'Remets les lettres dans le bon ordre.',famille:'Cherche les mots de la même famille.',phrase:'Complète les phrases.',terminaison:'Conjugue les verbes de ta liste.',flash:'Observe, cache, puis écris de mémoire.',mystere:'Écris les mots que tu entends.'}
+function generate27(pace){
+ const b=book(),grade=niveauSel.value,demo=!listLines().length,verbs=grades.indexOf(grade)>=2&&!demo?getVerbes(b.verbes):[]
+ const data=parseInput(demo?example().join('\n'):b.liste,demo?false:b.splitWords)
+ const opts={niveau:grade}
+ for(const key of Object.keys(NIV_DEFAULTS[grade]))opts[key]=demo?NIV_DEFAULTS[grade][key]:$('ex-'+key).checked
+ const t={day:dayNumber(),pace,demo,grade,name:demo?'La forêt de Pixel':b.name,id:b.id,steps:[],errors:data.errors.slice()}
+ if(!opts.famille&&data.families.length)t.errors.push('Active « Mots de la même famille » dans les exercices.')
+ let qty=[2,3,5][pace]
+ for(const v of verbs){
+ if(!known(conjKey(v))){t.errors.push('Verbe à vérifier · '+v);continue}
+ const people=shuffle(b.tensConj==='passe'&&ETRE_AUX.has(conjKey(v))?[2,5]:[0,1,2,3,4,5])
+ for(const z of people.slice(0,Math.min(6,Math.ceil(qty*3/verbs.length)))){
+ const a=conjSentence(v,b.tensConj,z,null,Math.random()<.5)
+ if(a)data.items.push({...a,kind:'conj'})
+ }}
+ let pool=buildQueue(data.items,data.families,opts)
+ const absent=data.items.filter(x=>!pool.some(ex=>ex.item===x))
+ if(absent.length)t.errors.push('Active une activité compatible, par exemple la dictée flash, pour '+absent.map(x=>x.text).slice(0,3).join(', ')+'.')
+ if(!pool.length)t.errors.push('Ajoute une liste ou active des exercices dans l’espace adulte.')
+ if(t.errors.length){
+ for(let i=0;i<5;i++)t.steps.push({title:trailTitles[i],goal:'Ta liste a besoin d’une petite vérification.',q:[null],done:0})
+ return t
+ }
+ qty=Math.min(qty,Math.max(1,Math.ceil(pool.length/4)))
+ const index30=new Map(pool.map((x,j)=>[x,j]));const used=new Map(),seen=new Map()
+ const available=slots27.map(types=>pool.filter(x=>types.includes(x.type)))
+ for(let i=0;i<5;i++){
+ let options=available[i].length?available[i]:pool
+ if(!available[i].length){
+ const spare=pool.filter(x=>!used.has(x)&&!available.slice(i+1).some(bucket=>bucket.includes(x)))
+ if(spare.length)options=spare
+ }
+ const q=[]
+ for(let j=0;j<Math.min(qty,options.length);j++){
+ const cost=x=> (used.get(x)||0)*20+(seen.get(x.item.text)||0)*4+(q.some(y=>y.item.text===x.item.text)?15:0)+rank29(x,t)
+ const ex=shuffle(options.filter(x=>!q.some(y=>y.seed30===index30.get(x)))).reduce((a,c)=>cost(c)<cost(a)?c:a)
+ let a=copyData(ex);a.seed30=index30.get(ex)
+ if(a.options)a.options=shuffle(a.options)
+ if(a.pieces)a.pieces=rearrange(a.pieces)
+ q.push(a);used.set(ex,(used.get(ex)||0)+1);seen.set(ex.item.text,(seen.get(ex.item.text)||0)+1)
+ }
+ const types=new Set(q.map(x=>x.type))
+ let name=available[i].length?trailTitles[i]:['Premier pas','Le passage secret','Sur la piste','Le sprint','Le grand défi'][i]
+ let goal=types.size===1?goals27[q[0].type]:available[i].length?['Écoute et choisis la bonne réponse.',trailGoals[1],'Trouve les bonnes réponses.',trailGoals[3],'Relève les derniers défis de ta liste.'][i]:'Entraîne-toi avec les exercices de ta liste.'
+ t.steps.push({title:name,goal,q,done:0,correct:0})
+ }
+ return t
+}
+
+function trailToday(){
+ const p=currentP(),pace=[0,1,2].includes(p.pace)?p.pace:1
+ if(p.trail?.day===dayNumber()&&(p.trail.steps.some(m=>m.done)||p.trail.sig===snapshot29()))return p.trail
+ if(p.trail){delete p.trail;planCache.delete(p)}
+
+ const key=JSON.stringify([dayNumber(),pace,book(),prefs(),p.history.length])
+ if(planCache.get(p)?.key!==key)planCache.set(p,{key,t:generate27(pace)})
+ return planCache.get(p).t
+}
+function pace26(j){
+ if(currentP().trail?.day===dayNumber()&&currentP().trail.steps.some(m=>m.done))return;delete currentP().trail
+ currentP().pace=j;saveStore();home()
+}
+function playStep30(t,i){
+ if(t.errors.length){dialog25('Vérifie ta liste','<p>'+esc(t.errors.join(' '))+'</p><button class="btn-main" onclick="$(\'panel25\').close();route(4)">Espace adulte</button>');return}
+ if(i!==stage26(t)||t.day!==dayNumber())return
+ t.sig??=snapshot29()
+ if(!t.steps[i].prepared)adapt29(t,i)
+ currentP().trail=t;saveStore()
+ const m=t.steps[i]
+ pathActive={t,i,m}
+ launch25('path',copyData(m.q.slice(m.done)),m.title+' · '+t.name,t.demo?'':t.id)
+ demo25=t.demo
+}
+function stepCorrect27(ex,ok){
+ const {m}=pathActive
+ if(!ok)(m.errors??=[]).push(copyData(m.q[m.done]))
+ m.done++
+ if(ok)m.correct++
+ else (m.misses??=[]).push(missLabel(ex))
+ if(m.done===m.q.length){
+ const h=currentP().history
+ h.push({title:sessionTitle,date:new Date().toLocaleDateString('fr-FR'),score:m.correct,total:m.q.length,missed:[...new Set(m.misses||[])]})
+ if(h.length>50)h.shift()
+ }
+}
+function stepEnd27(){
+ const {t,m,i}=pathActive
+ route(0);move29()
+ if(t.day!==dayNumber())return
+ confetti(22)
+ if(typeof requestAnimationFrame==='function'){
+ const node=document.getElementById('missionResult')
+ if(node)node.innerHTML='<strong>Mission terminée · '+m.correct+'/'+m.q.length+' · +'+m.correct+' ⭐</strong>'+(m.misses?.length?'<div>À revoir · '+[...new Set(m.misses)].map(esc).join(', ')+'</div>':'')
+ return
+ }
+ dialog25('Mission terminée !','<div class="celebrate28">'+bird()+'<h2>'+esc(m.title)+'</h2><p>'+m.correct+' / '+m.q.length+' · +'+m.correct+' ⭐</p>'+(m.misses?.length?'<p>À revoir · '+[...new Set(m.misses)].map(esc).join(', ')+'</p>':'<p>Tout juste, bravo !</p>')+'<button class="primary" onclick="$(\'panel25\').close();waypoint26('+(i+1)+')">'+(i===4?'Ouvrir mon coffre':'Mission suivante')+'</button><button class="light" onclick="$(\'panel25\').close()">Voir la carte</button></div>')
+}
+
+const treasures28=[]
+function rare28(g,label,art){
+ const i=stock[g].length
+ treasures28.push({key:g+''+i,g,i,label})
+ stock[g].push([label,null]);items[g].push(art)
+}
+rare28(0,'Bonnet champignon',p('M23 70C21 30 68 5 102 6Q161 7 178 63Q183 80 152 77Q97 66 44 79Q20 83 23 70','#ec414e','#a2293d')+e(97,25,18,14,cream)+pair(e(50,49,12,10,cream))+e(123,53,10,9,cream)+band('#fff1bd','#b86333'))
+rare28(3,'Boussole dorée',p('M60 139Q100 206 140 139','none','#722b25',7)+e(100,176,21,21,sun,'#b36324')+e(100,176,16,16,'#fffada','#673638')+p('M111 164L104 181L95 172Z','#ff4357')+p('M89 188L104 181L95 172Z','#147b99'))
+rare28(1,'Cape de la nuit',shirt('#5345ac','#382c73')+p('M58 148L100 161L143 147L149 199L111 184L100 162L88 185L52 197Z','#28286b','#c694fc')+star(100,162,11,'#ffd56a')+pair(star(68,176,6,cream))+pair(e(83,166,2,2,sun)))
+rare28(2,'Lunettes de la forêt',p('M93 105Q100 99 107 105','none','#155b54',6)+pair(e(70,105,22,18,'#7cffe72b','#136152',5)+p('M53 93Q29 88 34 71Q51 72 53 93M52 93Q41 71 60 71Q68 83 52 93','#9ad94c','#296d42')))
+function openChest30(t){
+ const profile=currentP()
+ if(t!==profile.trail||stage26(t)!==5||t.prize||t.day!==dayNumber()||profile.chestDay===t.day)return
+ if(storageOK){
+ try{
+ const latest=JSON.parse(localStorage.getItem(STORE_KEY)||'{}')
+ const other=store.currentEleve?latest.eleves?.[store.currentEleve]:latest.guest
+ if(other?.chestDay===t.day){dialog25('Coffre déjà ouvert','Recharge la page pour retrouver ton cadeau.');return}
+ }catch{}
+ }
+ const n=(profile.chests||0)+1,loot=treasures28.find(x=>!s.closet.includes(x.key))
+ const reward=loot&&(n===1||n%3===0)?loot:null
+ const bonus=[5,8,12][t.pace]
+ profile.chests=n;profile.chestDay=t.day
+ t.prize={bonus,item:reward?.key||''}
+ s.stars+=bonus
+ if(reward)s.closet.push(reward.key)
+ saveStore();header();home()
+ const extra=reward?'<div class="item28">'+svg(vectors[reward.g],items[reward.g][reward.i])+'</div><strong>'+reward.label+'</strong><p>Une exclusivité du coffre !</p><button class="primary" onclick="wear28()">Porter mon cadeau</button>':'<p>Tu as réussi à terminer les cinq missions !</p><button class="primary" onclick="$(\'panel25\').close();route(2)">Visiter le vestiaire</button>'
+ dialog25('Le coffre de Pixel','<div class="celebrate28"><div class="prize28">'+chest(true)+'</div><h2>+'+bonus+' étoiles</h2>'+extra+'<button class="light" onclick="$(\'panel25\').close()">Retour à la carte</button></div>')
+ confetti(45)
+}
+function wear28(){
+ const reward=treasures28.find(x=>x.key===currentP().trail?.prize?.item)
+ if(!reward||!s.closet.includes(reward.key))return
+ s.look[reward.g]=reward.i;group=reward.g;saveStore();$('panel25').close();route(2)
+}
+function rank29(ex,t){
+ if(t.demo||!prefs().adaptive)return 0
+ const p=currentP(),key=exoKey(ex),m=p.mastery||{}
+ if(isMastered(key,m))return 45
+ if(p.hard?.includes(ex.item.text)||isWeak(key,m))return -7
+ return 0
+}
+function snapshot29(){return JSON.stringify([book(),prefs()])}
+function reset29(){
+ const p=currentP(),t=p.trail
+ if(!t||t.prize||stage26(t)===5)return
+ if(t.steps.some(m=>m.done)&&!confirm('Recommencer avec la liste et les réglages actuels ? La progression sur la carte sera remise à zéro. Les étoiles gagnées sont conservées.'))return
+ delete p.trail;planCache.delete(p);saveStore();home()
+}
+function adapt29(t,i){
+ if(!i||t.demo||!prefs().adaptive||t.steps[i].done)return
+ const q=t.steps[i].q
+ q.sort((a,b)=>rank29(a,t)-rank29(b,t))
+ if(i===4){
+ const past=t.steps.slice(0,4).flatMap(x=>x.errors||[])
+ const retry=past.filter(x=>!q.some(y=>y.type===x.type&&y.item.text===x.item.text))
+ if(retry.length){
+ const ex=copyData(retry.at(-1))
+ if(ex.options)ex.options=shuffle(ex.options)
+ if(ex.pieces)ex.pieces=rearrange(ex.pieces)
+ q.push(ex)
+ t.steps[i].goal='Retrouve aussi un défi qui t’a donné du mal.'
+ }
+ }
+ t.steps[i].prepared=true
+}
+function move29(){
+ if(typeof requestAnimationFrame!=='function'||!pathActive||mode25!=='path'||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
+ const {t,i}=pathActive
+ if(t!==currentP().trail||stage26(t)!==i+1||!t.steps[i].done)return
+ const line=document.getElementById('walk29'),fox=document.querySelector('.fox26')
+ if(!line||!fox||!line.getTotalLength)return
+ const span=line.getTotalLength()
+ function near(index){
+ let best=Infinity,at=0
+ for(let j=0;j<=300;j++){
+ const pos=line.getPointAtLength(span*j/300)
+ const d=Math.hypot(pos.x-stops[index][0],pos.y-stops[index][1])
+ if(d<best){at=span*j/300;best=d}
+ }
+ return at
+ }
+ const a=near(i),b=near(i+1),start=performance.now()
+ function frame(time){
+ if(!fox.isConnected)return
+ const u=Math.min(1,Math.max(0,(time-start)/950)),v=u*u*(3-2*u),pos=line.getPointAtLength(a+(b-a)*v)
+ fox.style.left=(pos.x+(i%2?70:-70)*(1-2*v))/4.6+'%'
+ fox.style.top=(pos.y-14-10*Math.abs(Math.sin(v*Math.PI*4)))/6.1+'%'
+ if(u<1)requestAnimationFrame(frame)
+ else{fox.style.left=(stops[i+1][0]+(i%2?-70:70))/4.6+'%';fox.style.top=(stops[i+1][1]-14)/6.1+'%'}
+ }
+ frame(start)
+}
+function validate29(p){
+ const t=p.trail
+ if(!t)return
+ const valid=Array.isArray(t.errors)&&t.errors.length===0&&t.day===dayNumber()&&typeof t.name==='string'&&[0,1,2].includes(t.pace)&&Array.isArray(t.steps)&&t.steps.length===5&&t.steps.every(m=>m&&Number.isInteger(m.correct)&&m.correct>=0&&m.correct<=m.done&&Number.isInteger(m.done)&&m.done>=0&&Array.isArray(m.q)&&m.q.length>0&&m.done<=m.q.length&&m.q.every(x=>x&&Object.hasOwn(goals27,x.type)&&typeof x.item?.text==='string'))
+ if(!valid)delete p.trail
+}
+function trophy30(t){
+ const count=Number(currentP().chests)||0
+ const rare=treasures28.find(x=>!s.closet.includes(x.key))
+ const wait=!count?1:3-count%3
+ const extra=rare?(wait===1?'Un accessoire exclusif dans ce coffre !':'Prochain accessoire dans '+wait+' coffres.'):'Collection complète !'
+ return '<div class="trophy30">'+chest(!!t.prize)+'<div><b>'+(t.prize?'Coffres ouverts · '+count:'Coffre du jour · +'+[5,8,12][t.pace]+' ⭐')+'</b><small>'+(t.prize&&t.prize.item?'Cadeau · '+(treasures28.find(x=>x.key===t.prize.item)?.label||'Surprise'):extra)+'</small></div></div>'
+}
+function recap30(t){
+ const n=t.steps.reduce((sum,m)=>sum+m.correct,0),all=t.steps.reduce((sum,m)=>sum+m.q.length,0)
+ const errs=[...new Set(t.steps.flatMap(m=>m.misses||[]))]
+ return '<p>Ton parcours · '+n+' / '+all+' bonnes réponses.</p>'+(errs.length?'<p>À revoir · '+errs.slice(0,4).map(esc).join(', ')+(errs.length>4?'…':'')+'</p>':'')
+}
+function progress30(t){
+ if(t.errors.length)return 'Liste à vérifier'
+ if(t.prize)return 'Parcours terminé'
+ const i=stage26(t)
+ if(i===5)return '5 missions terminées'
+ return 'Mission '+(i+1)+' sur 5'
+}
+
 function home(){
 refreshEleveSel()
 let lines=listLines(),names=Object.keys(store.eleves)
 $('lobby').innerHTML='<div class="between row greeting"><b>Bonjour'+(store.currentEleve?', '+esc(store.currentEleve):'')+' !</b><div class="row">'+(names.length?'<select aria-label="Changer de profil" id="switcher" onchange="switcherChange(this.value)">'+$('eleve').innerHTML+'</select>':'<button class="light" onclick="route(4);$(\'newEleveBtn\').click()">'+ico('user')+' Mon profil</button>')+'</div></div>'+
-'<section class="banner">'+landscape()+'<button class="buddy" aria-label="Habiller Pixel" onclick="route(2)">'+bird()+'</button><div class="pill">'+ico('book')+niveauSel.value+' · Niveau '+(1+Math.floor(s.xp/25))+'</div><h1>Ma dictée du jour</h1><p>'+ (lines.length?'Prêt à retrouver les mots de ta liste ?':'Découvre les mots de la forêt avec Pixel !')+'</p><button class="primary start" onclick="begin()">'+ico('play')+(lines.length?'Commencer':'Essayer une séance')+'</button></section>'+
-modes25()+'<div class="dashboard"><div><div class="card"><h2><span class="book">'+ico('book')+'</span>'+(lines.length?esc(book().name):'Liste découverte')+'<button class="light" onclick="shelf(true)">'+ico('book')+'Changer'+'</button></h2><div class="words">'+(lines.length?lines:example()).slice(0,8).map(x=>'<span>'+esc(/\s|>/.test(x)?x.replaceAll('*',''):wordItemFromLine(x.replaceAll('*','')).text)+'</span>').join('')+(lines.length>8?'<span>+ '+(lines.length-8)+'</span>':'')+'</div><p>'+(lines.length?'Choisis une autre dictée avec « Changer ».':'Ajoute tes propres mots dans l’espace adulte.')+'</p></div><button class="card mascotCard" onclick="route(2)">'+bird()+'<div><h2>Habille Pixel</h2><small>'+s.closet.length+' articles dans ton vestiaire</small></div><b>›</b></button></div><div>'+week()+'<div class="card"><h2>'+gold+' Niveau '+(1+Math.floor(s.xp/25))+'<small>'+s.xp%25+' / 25</small></h2>'+xpbar()+'<p>Encore '+(25-s.xp%25)+' bonnes réponses pour changer de niveau.</p></div></div></div>'
+map26()+
+modes25()+'<div class="dashboard"><div><div class="card"><h2><span class="book">'+ico('book')+'</span>'+(lines.length?esc(book().name):'Liste découverte')+'<button class="light" onclick="shelf(true)">'+ico('book')+'Changer'+'</button></h2><div class="words">'+(lines.length?lines:example()).slice(0,8).map(x=>'<span>'+esc(/\s|>/.test(x)?x.replaceAll('*',''):wordItemFromLine(x.replaceAll('*','')).text)+'</span>').join('')+(lines.length>8?'<span>+ '+(lines.length-8)+'</span>':'')+'</div><p>'+(lines.length?'« Changer » sélectionne une autre liste pour la séance libre et le bilan.':'Ajoute tes propres mots dans l’espace adulte.')+'</p></div><button class="card mascotCard" onclick="route(2)">'+bird()+'<div><h2>Habille Pixel</h2><small>'+s.closet.length+' articles dans ton vestiaire</small></div><b>›</b></button></div><div>'+week()+'<div class="card"><h2>'+gold+' Niveau '+(1+Math.floor(s.xp/25))+'<small>'+s.xp%25+' / 25</small></h2>'+xpbar()+'<p>Encore '+(25-s.xp%25)+' bonnes réponses pour changer de niveau.</p></div></div></div>'
 }
 function switcherChange(v){$('eleve').value=v;$('eleve').dispatchEvent(new Event('change'));route(0)}
 function editList(){route(4);$('liste').focus();$('liste').scrollIntoView({block:'center'})}
@@ -428,7 +764,7 @@ function prepare25(exam,teacher=false){
 function launch25(mode,q,title,id=''){
  $('panel25').close()
  demo25=false;mode25=mode;sessionTitle=title;sessionList=id
- queue=mode==='exam'?q:capQueue(q)
+ queue=mode==='exam'||mode==='path'?q:capQueue(q)
  sessionWords=[...new Set(queue.map(x=>x.item.text))]
  qi=score=streak=0;missedItems=[]
  for(const el of [scrSetup,scrSuivi,scrRes,$('lobby'),$('dresser'),$('stats')])el.style.display='none'
@@ -504,7 +840,7 @@ function escapeRegExp(s){ return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 function pickPraise(){ return PRAISE[Math.floor(Math.random()*PRAISE.length)]; }
 
 /* Confettis joyeux */
-function confetti(n){
+function confetti(n){if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
   try{
     const colors=['#FFB84C','#FF8FB1','#9B6BDF','#4FB3E8','#2FB49C','#FFD166','#FF6B7A'];
     for(let i=0;i<n;i++){
@@ -562,7 +898,9 @@ function pickData(obj,defaults){
 }
 function initP(p,legacy={}){
  if(!p||typeof p!=='object'||Array.isArray(p))throw Error('profil')
+ validate29(p)
  p.history??=[]
+ if(!Number.isSafeInteger(p.chests)||p.chests<0)p.chests=0
  if(!Array.isArray(p.history)||p.hard&&(!Array.isArray(p.hard)||p.hard.some(x=>typeof x!=='string')))throw Error('historique')
  p.prefs=pickData(p.prefs||legacy,defaultPrefs)
  if(!grades.includes(p.prefs.niveau))p.prefs.niveau='CP'
@@ -580,7 +918,7 @@ function migrate(d){
  if(!Object.keys(d.eleves).length||d.guest)d.guest=initP(d.guest||{},d)
  if(!Object.hasOwn(d.eleves,d.currentEleve||''))d.currentEleve=Object.keys(d.eleves)[0]||''
  for(let k of [...Object.keys(defaultPrefs),'liste','verbes','splitWords','tensConj'])delete d[k]
- d.version='2.5'
+ d.version='3.0'
  return d
 }
 function currentP(){return store.currentEleve?store.eleves[store.currentEleve]:store.guest}
@@ -1942,10 +2280,17 @@ function recordSession(){
 
 function updateProgress(){
   const ex=queue[qi];
+  if(mode25==='path'){
+  const {m,i}=pathActive
+  progress.innerHTML=bird()+'<span>Mission '+(i+1)+' · '+Math.min(m.q.length,m.done+Number(!answered))+'/'+m.q.length+'</span><div class="track"><div style="width:'+100*m.done/m.q.length+'%"></div></div><b class="award">'+m.correct+' ⭐</b>';return
+  }
   if(mode25==='exam'){progress.innerHTML=bird()+'<span>Bilan · '+(qi+1)+' / '+queue.length+'</span><div class="track"><div style="width:'+100*qi/queue.length+'%"></div></div>';return}
   progress.innerHTML=bird()+'<span>Défi '+(qi+1)+' / '+queue.length+'</span><div class="track"><div style="width:'+100*(qi+Number(answered))/queue.length+'%"></div></div><b class="award">'+(answered&&streak?'+1 ⭐':score+' ⭐')+'</b>';
 }
-function showExercise(){$('soundAlert').textContent='';view='play';answered=false;player();header();scrollTo(0,0);
+function showExercise(){
+ $('quitBtn').textContent=mode25==='path'?'← Pause':'← Arrêter la séance'
+ nextBtn.textContent=mode25==='path'&&qi===queue.length-1?'Finir la mission':'Suivant ▸'
+ $('soundAlert').textContent='';view='play';answered=false;player();header();scrollTo(0,0);
   nextBtn.classList.add('hidden');
   stopAudioTimers();
   const ex = queue[qi];
@@ -1967,20 +2312,20 @@ function finishExercise(correct, ex){
  if(answered||view!=='play'||ex!==queue[qi])return
  answered=true;player()
  if(correct){s.xp++;s.stars++;s.today++}
- saveStore();header()
+ header()
  exoZone.querySelectorAll('.answer-strip button').forEach(el=>el.disabled=true)
  
   if(correct){ score++; streak++; } else { streak=0; missedItems.push(ex); }
-  if(!demo25){remember25(ex,correct);bumpMastery(ex,correct)}saveStore();
+  if(!demo25){remember25(ex,correct);bumpMastery(ex,correct)}if(mode25==='path')stepCorrect27(ex,correct);planCache.delete(currentP());saveStore();
   nextBtn.classList.remove('hidden');
   updateProgress();
 }
 nextBtn.addEventListener('click', ()=>{
-  stopAudioTimers();
+  if(view!=='play'||!answered)return;stopAudioTimers();
   qi++;
   if(qi>=queue.length){ showResults(); } else { showExercise(); }
 });
-function showResults(){view='results';header();$('resultPet').innerHTML=bird();scrollTo(0,0);
+function showResults(){if(mode25==='path'){stepEnd27();return}view='results';header();$('resultPet').innerHTML=bird();scrollTo(0,0);
   stopAudioTimers();
   scrExo.style.display='none'; scrRes.style.display='block';
   document.getElementById('scoreBig').textContent = `${score} / ${queue.length}`;
@@ -2350,6 +2695,7 @@ function rateLabel(){const rateSel=document.getElementById("rateSel"); document.
 })();
 route(0)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){player();header();if(view==='home')home()}})
+setInterval(()=>{if(view==='home'&&s.day!==dayNumber()){player();header();home()}},30000)
 </script>
 </body>
 </html>

@@ -2,6 +2,33 @@
 
 [Retour au guide d’utilisation](README.md) · [Ouvrir l’application](https://cdenner-jerez-collab.github.io/dictee-maligne/)
 
+## 3.0 — Le parcours quotidien de Pixel · 30 décembre 2026
+
+La version 3.0 réunit les étapes de développement 2.6 à 2.9. Une seule mise à jour suffit depuis la 2.5.
+
+### Carte et missions
+
+- Nouvel accueil avec une forêt illustrée, cinq missions successives et un coffre.
+- Progression de Pixel sur le sentier et affichage des objectifs, des défis validés et du bilan.
+- Formats Express, Classique et Intensif. Le nombre de défis s’adapte aux exercices disponibles.
+- Sélection des activités selon la liste, le niveau et les réglages du profil. Priorité aux difficultés si la révision intelligente est activée.
+- Reprise d’un défi difficile en fin de parcours lorsque cela est possible.
+
+### Progression et récompenses
+
+- Reprise à la prochaine réponse à fournir, y compris après un changement de profil ou un rechargement.
+- Nouvelle carte chaque jour. Une seule ouverture du coffre par jour et par profil.
+- Bonus de 5, 8 ou 12 étoiles et quatre accessoires exclusifs à collectionner.
+- Animations tenant compte de la préférence de réduction des mouvements.
+
+### Compatibilité et contrôles
+
+- Profils, listes, acquis, étoiles et vestiaire de la 2.5 conservés. Les séances libres, le bilan et la révision de plusieurs listes restent accessibles.
+- Tests automatisés des cinq niveaux, des trois formats, de la reprise, des changements de journée et de l’attribution des cadeaux.
+- Parcours vérifié en navigateur jusqu’à l’équipement du premier cadeau. Contrôles de mise en page à 320 et 390 pixels. La synthèse vocale reste à vérifier sur l’appareil utilisé.
+
+---
+
 Les étapes 2.3 et 2.4 sont incluses dans la livraison 2.5 du 30 décembre 2026.
 
 ## 2.5 — Modes de révision et dictée bilan

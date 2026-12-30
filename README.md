@@ -1,22 +1,54 @@
 # 🦊 Dictée Maligne · Le terrier de Pixel
 
-**Du CP au CM2 • Version 2.5 • Créée par Chloé Denner-Jerez**
+**Du CP au CM2 • Version 3.0 • Créée par Chloé Denner-Jerez**
 
 Préparez une dictée à partir des mots de la classe. L’élève écoute, reconstitue et écrit les mots, puis retrouve ses progrès et habille Pixel avec les étoiles gagnées. L’application fonctionne dans un navigateur, en classe ou à la maison, sans création de compte en ligne.
 
 [Ouvrir Dictée Maligne](https://cdenner-jerez-collab.github.io/dictee-maligne/) · [Voir les nouveautés](CHANGELOG.md)
 
-## Passer de la version 2.2 à la version 2.5
+## Installer la version 3.0
 
-Avant de mettre le site à jour, ouvrez **Espace adulte → Sauvegardes → Exporter** et conservez le fichier JSON. Sur le même site et dans le même navigateur, la migration se fait à la première ouverture. Chaque profil reçoit une copie indépendante de la liste et des réglages précédents. Les résultats, les acquis, les étoiles et les tenues sont conservés. Une copie de précaution des anciennes données peut aussi rester dans le stockage local du navigateur.
+Avant de mettre le site à jour, ouvrez **Espace adulte → Sauvegardes → Exporter** et conservez le fichier JSON. Sur le même site et dans le même navigateur, la migration se fait à la première ouverture. Les bibliothèques et réglages par profil de la version 2.5 sont repris. Pour une ancienne sauvegarde 2.2, chaque profil reçoit une copie indépendante de la liste et des réglages précédents. Les résultats, les acquis, les étoiles et les tenues sont conservés. Une copie de précaution des anciennes données peut aussi rester dans le stockage local du navigateur.
 
 Pour changer de site ou d’appareil, importez le fichier JSON dans **Sauvegardes**. Cette action remplace toutes les données du navigateur de destination. Pour ajouter une seule liste, utilisez plutôt **Bibliothèque → Importer une liste**.
+
+## Suivre Pixel dans la forêt
+
+Choisissez un profil, puis un format sur la carte. Touchez l’étape orange ou **Commencer**. Sans liste, un parcours découverte permet de tester les missions. Le nombre de défis est indiqué avant le départ.
+
+| Format quotidien | Durée indicative | Défis prévus au maximum | Étoiles du coffre |
+|---|---:|---:|---:|
+| Express | 5 min | 10 | 5 |
+| Classique | 10 min | 15 | 8 |
+| Intensif | 15 min | 25 | 12 |
+
+Il n’y a pas de chronomètre. Une liste courte peut réduire le nombre de défis. Une seconde chance peut s’ajouter au grand défi. Ces formats sont indépendants de la longueur des séances libres.
+
+### Les cinq missions
+
+1. **L’oreille fine** entraîne l’écoute et la reconnaissance.
+2. **Le puzzle des mots** propose des lettres ou des syllabes à assembler.
+3. **Le détective** mobilise l’orthographe, les familles de mots ou les verbes.
+4. **La mémoire éclair** fait mémoriser puis écrire une forme.
+5. **Le grand défi** réunit les dernières questions et peut reprendre une difficulté du jour.
+
+Les missions s’adaptent au niveau, à la liste et aux activités disponibles. Quand une activité manque, une mission de remplacement peut prendre sa place. Si une entrée ne permet aucun défi, utilisez **Vérifier ma liste**. Pour travailler toutes les entrées d’une longue liste, choisissez une séance libre complète.
+
+Avec la révision intelligente, le parcours privilégie les difficultés et espace les acquis. Un mot maîtrisé peut réapparaître sur la carte lorsque peu de choix sont disponibles. La séance libre conserve son propre filtrage des acquis.
+
+### Faire une pause et ouvrir le coffre
+
+Chaque réponse validée est enregistrée. Après une pause ou un changement de profil, reprenez au prochain défi sur le même navigateur et à la même adresse. Une réponse en cours de saisie n’est pas enregistrée. Les erreurs ne bloquent pas le passage à l’étape suivante.
+
+La première réponse fixe le format. Si vous modifiez la liste ou les réglages, un bouton permet de recommencer le parcours avec les changements. Les étoiles gagnées sont conservées. La carte se renouvelle chaque jour selon la date locale. Pensez à ouvrir le coffre avant la fin de la journée.
+
+Le coffre s’ouvre une fois par profil et par jour après les cinq missions. Il offre un accessoire au premier coffre, puis aux 3ᵉ, 6ᵉ et 9ᵉ coffres, dans la limite de la collection disponible. Les jours n’ont pas besoin d’être consécutifs. Le bonnet champignon, la boussole dorée, la cape de la nuit et les lunettes de la forêt sont réservés aux coffres. Le bonus de connexion reste indépendant.
 
 ## Préparer une première séance
 
 1. Dans **Espace adulte**, sélectionnez un profil ou cliquez sur **Nouvel élève**.
 2. Choisissez le niveau avant de personnaliser les exercices. Un changement de niveau rétablit la sélection par défaut.
-3. Choisissez une séance **express** (10 défis maximum), **courte** (15 défis maximum), **normale** (30 maximum) ou **complète** (tous les défis retenus).
+3. Pour une séance libre, choisissez une séance **express** (10 défis maximum), **courte** (15 défis maximum), **normale** (30 maximum) ou **complète** (tous les défis retenus).
 4. Copiez cette liste pour un premier essai. Laissez le découpage des lignes en mots séparés désactivé.
 
 ```text
@@ -44,11 +76,11 @@ Dans **Espace adulte → Mes dictées**, donnez un titre à la liste courante. L
 - **Exporter la liste** crée un JSON sans les profils ni les scores. **Importer une liste** ajoute une copie indépendante au profil actif.
 - Sur l’accueil, **Changer** donne accès aux listes non archivées. Les réglages de l’adulte restent accessibles sans code. Les profils ne constituent pas des comptes sécurisés.
 
-## Choisir une séance sur l’accueil
+## Autres séances accessibles depuis l’accueil
 
 | Mode | Fonctionnement |
 |---|---|
-| Ma dictée du jour | Lance la liste active avec les exercices du profil et sa révision intelligente. Si elle est vide, une séance découverte est proposée. |
+| Séance libre | Lance la liste active avec les exercices du profil et sa révision intelligente. Si elle est vide, une séance découverte est proposée. |
 | Mes mots difficiles | Dicte les mots et les phrases à retravailler, toutes listes confondues. Une réponse écrite exacte sans aide retire l’entrée de cette file. Cette reprise est distincte de la maîtrise sur deux jours. |
 | Je révise | Mélange les listes cochées et inclut les acquis. Les familles sont incluses et les entrées sans exercice compatible sont proposées en dictée audio. |
 | Dictée bilan | Dicte chaque entrée distincte de la liste active, sans limitation de longueur. La correction et les étoiles apparaissent à la fin. Abandonner avant la fin annule ce bilan. |
