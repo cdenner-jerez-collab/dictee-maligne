@@ -2,6 +2,15 @@
 
 [Retour au guide d’utilisation](README.md) · [Ouvrir l’application](https://cdenner-jerez-collab.github.io/dictee-maligne/)
 
+## 3.3 — Dictée blanche et relecture · 30 décembre 2026
+
+- Le bouton Dictée blanche remplace Dictée bilan sur l’accueil. La préparation à cinq jours utilise le même exercice.
+- Possibilité de passer une question, de réécouter et de modifier sa copie avant la remise. Grille de relecture adaptée du CP au CM2.
+- Correction différée avec différences en couleur et indications sur les erreurs simples. Distinction entre réponses exactes, tolérées et erronées.
+- Reprise ciblée de toutes les réponses non exactes et conservation des rappels espacés.
+- Bonus quotidiens de participation, progression et sans-faute. Badge personnel visible dans Progrès.
+- En lecture par un adulte, la voix automatique reste silencieuse au début de chaque question. La réécoute demeure disponible.
+
 ## 3.2 — Répétition espacée et préparation de la dictée · 30 décembre 2026
 
 - Six statuts par élève, avec les prochaines échéances dans Progrès et Suivi.

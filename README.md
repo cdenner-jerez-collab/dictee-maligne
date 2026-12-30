@@ -1,14 +1,14 @@
 # 🦊 Dictée Maligne · Le terrier de Pixel
 
-**Du CP au CM2 • Version 3.2 • Créée par Chloé Denner-Jerez**
+**Du CP au CM2 • Version 3.3 • Créée par Chloé Denner-Jerez**
 
 Préparez une dictée à partir des mots de la classe. L’élève écoute, reconstitue et écrit les mots, puis retrouve ses progrès et habille Pixel avec les étoiles gagnées. L’application fonctionne dans un navigateur, en classe ou à la maison, sans création de compte en ligne.
 
 [Ouvrir Dictée Maligne](https://cdenner-jerez-collab.github.io/dictee-maligne/) · [Voir les nouveautés](CHANGELOG.md)
 
-## Installer la version 3.2
+## Installer la version 3.3
 
-Avant de mettre le site à jour, ouvrez **Espace adulte → Sauvegardes → Exporter** et conservez le fichier JSON. Sur le même site et dans le même navigateur, la migration se fait à la première ouverture. Les bibliothèques, les réglages et les tenues des versions 2.5, 3.0 et 3.1 sont repris. Pour une ancienne sauvegarde 2.2, chaque profil reçoit une copie indépendante de la liste et des réglages précédents. Les résultats, les acquis, les étoiles et les tenues sont conservés. Une copie de précaution des anciennes données peut aussi rester dans le stockage local du navigateur.
+Avant de mettre le site à jour, ouvrez **Espace adulte → Sauvegardes → Exporter** et conservez le fichier JSON. Sur le même site et dans le même navigateur, la migration se fait à la première ouverture. Les bibliothèques, les réglages et les tenues des versions 2.5, 3.0, 3.1 et 3.2 sont repris. Pour une ancienne sauvegarde 2.2, chaque profil reçoit une copie indépendante de la liste et des réglages précédents. Les résultats, les acquis, les étoiles et les tenues sont conservés. Une copie de précaution des anciennes données peut aussi rester dans le stockage local du navigateur.
 
 Pour changer de site ou d’appareil, importez le fichier JSON dans **Sauvegardes**. Cette action remplace toutes les données du navigateur de destination. Pour ajouter une seule liste, utilisez plutôt **Bibliothèque → Importer une liste**.
 
@@ -83,9 +83,24 @@ Dans **Espace adulte → Mes dictées**, donnez un titre à la liste courante. L
 | Séance libre | Lance la liste active avec les exercices du profil et sa révision intelligente. Si elle est vide, une séance découverte est proposée. |
 | Mes mots difficiles | Dicte les mots et les phrases à retravailler, toutes listes confondues. Une réponse écrite exacte sans aide retire l’entrée de cette file. Cette reprise est distincte de la maîtrise sur deux jours. |
 | Je révise | Mélange les listes cochées et inclut les acquis. Les familles sont incluses et les entrées sans exercice compatible sont proposées en dictée audio. |
-| Dictée bilan | Dicte chaque entrée distincte de la liste active, sans limitation de longueur. La correction et les étoiles apparaissent à la fin. Abandonner avant la fin annule ce bilan. |
+| Dictée blanche | Dicte chaque entrée distincte de la liste active, sans limitation de longueur. La correction et les étoiles apparaissent à la fin. Abandonner avant la fin annule ce bilan. |
 
-Pour le bilan, écrivez les phrases entières. Les familles fournissent la base et ses dérivés. À partir du CE2, chaque verbe génère une phrase. Les tolérances du profil s’appliquent. Les réponses et les modèles sont consultables dans **Espace adulte → Suivi** pour les séances récentes. **Rejouer les erreurs** propose une reprise avec correction immédiate.
+### Faire une dictée blanche
+
+1. Choisissez la liste, puis **Dictée blanche → Commencer la dictée**. La veille de la date prévue, la préparation sur cinq jours ouvre aussi cette activité. Chaque entrée distincte est dictée dans un ordre aléatoire. Les familles fournissent la base et ses dérivés. À partir du CE2, chaque verbe génère une phrase.
+2. Écrivez chaque mot ou phrase en entier. Réécoutez à vitesse normale ou lente. **Je passe pour le moment** laisse la ligne vide.
+3. Dans **Relire ma copie**, réécoutez chaque ligne et modifiez les réponses. Les cases de relecture sont facultatives. La grille varie selon le niveau et la présence de phrases.
+4. Cliquez sur **Rendre ma copie**. Une copie entièrement vide est refusée. Les lignes vides restantes comptent comme des erreurs après confirmation. Si vous quittez avant de rendre la copie, les réponses ne sont pas conservées.
+5. Le score inclut les réponses acceptées selon les réglages du profil. Le bilan distingue les réponses exactes, celles acceptées avec tolérance et les erreurs. Il souligne les différences par la couleur et indique des pistes de vérification. La comparaison porte sur les caractères et ne détermine pas la cause grammaticale d’une erreur.
+6. **Je retravaille…** relance toutes les réponses non exactes avec correction immédiate, même si une tolérance a accordé le point. Une erreur entraîne aussi un rappel le lendemain. Dans **Espace adulte → Suivi**, ouvrez le détail des réponses des séances récentes.
+
+Chaque réponse acceptée rapporte une étoile. Les trois bonus suivants sont cumulables et chacun est attribué au plus une fois par jour et par profil, toutes listes confondues.
+
+| Bonus | Étoiles | Condition |
+| --- | --- | --- |
+| Participation | 2 | Rendre une copie non vide. |
+| Progression | 3 | Obtenir davantage de réponses exactes que lors du dernier essai conservé sur la même liste avec les mêmes éléments, quel que soit leur ordre. |
+| Sans-faute | 5 | Réussir toutes les réponses sans recourir aux tolérances. Le badge reste visible dans **Progrès**. |
 
 Si la voix du navigateur est indisponible ou pour préciser les homophones, sélectionnez **Bilan lu par un adulte** dans l’espace adulte. Imprimez la fiche, puis choisissez **Lancer ce bilan** depuis cette même fenêtre pour conserver l’ordre. Dictez les signes de ponctuation attendus.
 
@@ -155,7 +170,7 @@ Dans **Progrès → Mes mots en mémoire**, ouvrez **Voir les mots et les procha
 
 Les validations viennent du mot mystère sans indice supplémentaire, de la phrase à trous saisie ou de l’écriture sous dictée, bilan compris. Un QCM ou une dictée flash ne valide jamais à lui seul la maîtrise. Une erreur remet les validations à zéro et programme une reprise le lendemain.
 
-Les délais choisis pour cette version sont de **1, 3, 7, 14 puis 30 jours** à partir de la dernière validation, selon le stade atteint. Une révision anticipée d’un mot maîtrisé ne fait pas sauter d’étape. Après une absence, les rappels en retard restent disponibles. Les séances respectent la longueur choisie, sauf la dictée bilan complète. S’il reste des rappels, relancez le bouton. Les dates suivent le calendrier de l’appareil. Aucun rappel externe n’est envoyé.
+Les délais choisis pour cette version sont de **1, 3, 7, 14 puis 30 jours** à partir de la dernière validation, selon le stade atteint. Une révision anticipée d’un mot maîtrisé ne fait pas sauter d’étape. Après une absence, les rappels en retard restent disponibles. Les séances respectent la longueur choisie, sauf la dictée blanche complète. S’il reste des rappels, relancez le bouton. Les dates suivent le calendrier de l’appareil. Aucun rappel externe n’est envoyé.
 
 L’option **Révision intelligente** adapte les priorités du parcours et écarte en séance libre les mots maîtrisés avant leur échéance. La désactiver ne supprime ni les acquis ni le bouton de rappel.
 
