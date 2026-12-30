@@ -2,6 +2,15 @@
 
 [Retour au guide d’utilisation](README.md) · [Ouvrir l’application](https://cdenner-jerez-collab.github.io/dictee-maligne/)
 
+## 3.1 — Nouvel An 2027 et Sports d’hiver · 30 décembre 2026
+
+- Passage de 27 à 67 pièces, avec 20 nouveautés par collection.
+- 32 pièces achetables pour un total de 1 962 étoiles et 8 nouvelles exclusivités. Les prix et gains existants sont conservés.
+- Cinquième emplacement pour les équipements, notamment les skis, les bâtons et les snowboards. Les tenues existantes reçoivent un emplacement vide à la mise à jour.
+- Essayage simultané de plusieurs pièces, tri par édition et par catégorie, compteurs de collection et filtre des articles possédés.
+- Choix individuel du prochain cadeau spécial parmi les exclusivités manquantes. La collection complète comprend 12 cadeaux, du premier au 33ᵉ coffre.
+- Vérification des achats, du solde, de l’absence de doublons et de la reprise des tenues de la version 3.0. Contrôle du vestiaire à 390 pixels de large.
+
 ## 3.0 — Le parcours quotidien de Pixel · 30 décembre 2026
 
 La version 3.0 réunit les étapes de développement 2.6 à 2.9. Une seule mise à jour suffit depuis la 2.5.

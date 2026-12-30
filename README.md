@@ -1,14 +1,14 @@
 # 🦊 Dictée Maligne · Le terrier de Pixel
 
-**Du CP au CM2 • Version 3.0 • Créée par Chloé Denner-Jerez**
+**Du CP au CM2 • Version 3.1 • Créée par Chloé Denner-Jerez**
 
 Préparez une dictée à partir des mots de la classe. L’élève écoute, reconstitue et écrit les mots, puis retrouve ses progrès et habille Pixel avec les étoiles gagnées. L’application fonctionne dans un navigateur, en classe ou à la maison, sans création de compte en ligne.
 
 [Ouvrir Dictée Maligne](https://cdenner-jerez-collab.github.io/dictee-maligne/) · [Voir les nouveautés](CHANGELOG.md)
 
-## Installer la version 3.0
+## Installer la version 3.1
 
-Avant de mettre le site à jour, ouvrez **Espace adulte → Sauvegardes → Exporter** et conservez le fichier JSON. Sur le même site et dans le même navigateur, la migration se fait à la première ouverture. Les bibliothèques et réglages par profil de la version 2.5 sont repris. Pour une ancienne sauvegarde 2.2, chaque profil reçoit une copie indépendante de la liste et des réglages précédents. Les résultats, les acquis, les étoiles et les tenues sont conservés. Une copie de précaution des anciennes données peut aussi rester dans le stockage local du navigateur.
+Avant de mettre le site à jour, ouvrez **Espace adulte → Sauvegardes → Exporter** et conservez le fichier JSON. Sur le même site et dans le même navigateur, la migration se fait à la première ouverture. Les bibliothèques, les réglages et les tenues des versions 2.5 et 3.0 sont repris. Pour une ancienne sauvegarde 2.2, chaque profil reçoit une copie indépendante de la liste et des réglages précédents. Les résultats, les acquis, les étoiles et les tenues sont conservés. Une copie de précaution des anciennes données peut aussi rester dans le stockage local du navigateur.
 
 Pour changer de site ou d’appareil, importez le fichier JSON dans **Sauvegardes**. Cette action remplace toutes les données du navigateur de destination. Pour ajouter une seule liste, utilisez plutôt **Bibliothèque → Importer une liste**.
 
@@ -42,7 +42,7 @@ Chaque réponse validée est enregistrée. Après une pause ou un changement de 
 
 La première réponse fixe le format. Si vous modifiez la liste ou les réglages, un bouton permet de recommencer le parcours avec les changements. Les étoiles gagnées sont conservées. La carte se renouvelle chaque jour selon la date locale. Pensez à ouvrir le coffre avant la fin de la journée.
 
-Le coffre s’ouvre une fois par profil et par jour après les cinq missions. Il offre un accessoire au premier coffre, puis aux 3ᵉ, 6ᵉ et 9ᵉ coffres, dans la limite de la collection disponible. Les jours n’ont pas besoin d’être consécutifs. Le bonnet champignon, la boussole dorée, la cape de la nuit et les lunettes de la forêt sont réservés aux coffres. Le bonus de connexion reste indépendant.
+Le coffre s’ouvre une fois par profil et par jour après les cinq missions. Il offre un accessoire au premier coffre, puis tous les trois coffres (3, 6, 9… jusqu’au 33ᵉ pour un profil neuf). Les jours n’ont pas besoin d’être consécutifs. Le bonnet champignon, la boussole dorée, la cape de la nuit et les lunettes de la forêt sont réservés aux coffres. Le bonus de connexion reste indépendant.
 
 ## Préparer une première séance
 
@@ -145,6 +145,16 @@ Avec **Révision intelligente**, les difficultés reviennent plus souvent et les
 L’élève retrouve ses séances dans **Progrès**. L’adulte peut consulter **Suivi** pour repérer les mots à retravailler et les cibles maîtrisées.
 
 ## Étoiles et vestiaire
+
+Le vestiaire contient **67 pièces**. Les collections **Nouvel An 2027** et **Sports d’hiver** proposent chacune 20 nouveautés. Elles restent disponibles sans date limite. **Classiques** regroupe les 27 pièces historiques.
+
+1. Sélectionnez une collection ou **Tout**, puis filtrez par catégorie. **Mes articles** limite l’affichage aux pièces que vous possédez dans cette sélection.
+2. Touchez plusieurs pièces pour les essayer ensemble. Pixel peut porter un chapeau, un vêtement, des lunettes, un accessoire et un équipement. Par exemple, essayez le casque de slalom, la combinaison de ski, le masque panoramique, les moufles ourson et les skis avec bâtons.
+3. **Ma tenue ↺** annule les essayages. **Acheter** déduit le prix en étoiles après confirmation et équipe uniquement la pièce sélectionnée. **Porter** et **Retirer** modifient gratuitement la tenue.
+4. Pour une exclusivité, touchez **Choisir ce cadeau**. Le souhait est propre à chaque profil et peut être modifié jusqu’au prochain coffre spécial. Sans choix, Pixel reçoit la première exclusivité manquante. Les cadeaux ne sont jamais attribués en double.
+
+Les huit nouvelles exclusivités sont le feu d’artifice, le manteau du bal, le collier stellaire, le ciel de minuit, le casque aurore, les cristaux de givre, la médaille flocon et le snowboard boréal.
+
 
 Les bonnes réponses rapportent des étoiles à dépenser dans le **Vestiaire** de Pixel. Le bonus de connexion est attribué une fois par jour et augmente avec la série de jours consécutifs.
 

@@ -92,6 +92,19 @@ label.book25 input{width:22px;height:22px;accent-color:#078e78;flex:none}
 @media(min-width:781px){.journey{gap:clamp(16px,3vw,42px)}.intro26 .tag26{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:min(40vw,390px)}}
 @media(max-width:780px){.guide26 h1{font-size:21px}.trophy30{width:100%;margin:2px 0 12px}.intro26{max-width:100%;grid-template-columns:max-content minmax(0,1fr)}.guide26 .task26 .start{font-size:17px;padding:11px 15px}.task26 h2{line-height:1.15}.pin26{touch-action:manipulation}.pin26 span{font-size:3.85cqw}.pace26 button{min-height:44px}.task26 .track{margin:6px 0}.greeting{flex-wrap:wrap}}
 @media(max-width:410px){.guide26 h1{font-size:18px}.tag26{font-size:12px}.more26 button{font-size:14px}.pin26 span{font-size:max(11px,3.8cqw)}}
+.col31 .mirror{border:2px solid #dfece7}.decor31{position:absolute;inset:0;pointer-events:none;overflow:hidden}.decor31 svg{width:100%;height:100%}
+.c1 .stage{background:radial-gradient(ellipse at center bottom,#8c52bd,#3c296b 65%,#211943)}.c2 .stage{background:linear-gradient(#83d4ff,#effaff)}
+.col31 .fit{width:96%;height:94%;bottom:3%}
+.next31{display:flex;align-items:center;padding:11px 14px;gap:10px;font-size:14px;background:#fff5da;color:#704311}.next31 svg{width:37px;flex-shrink:0}
+.sets31{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}.sets31 button{padding:10px 12px;border-radius:14px;background:#e8f1f0;font-size:15px;flex:auto;color:#31575b}.sets31 button[aria-pressed=true]{background:#08775f;color:white;box-shadow:0 3px #085847}
+.c1 .sets31 button[aria-pressed=true]{background:#583298;box-shadow:0 3px #35186f}.c2 .sets31 button[aria-pressed=true]{background:#1465b3;box-shadow:0 3px #0e478c}
+.filters31 select{width:auto;flex:1;min-width:0;margin:0;padding:9px}.sub31{font-size:14px;color:#456766;margin:14px 0 10px}.col31 .action h3{line-height:1.2;font-size:17px}.col31 .action small{font-weight:800}.col31 .action button{flex-shrink:0}
+.col31 .piece{overflow:hidden}.col31 .piece svg{background:#f2f8f6;border-radius:14px;padding:6px}
+.c1 .piece svg{background:#f5eefc}.c2 .piece svg{background:#e5f5ff}.col31 .chosen svg{background:white}
+.c1 .piece.chosen{border-color:#8551cf;box-shadow:0 3px #8551cf;background:#f6eeff}
+.col31 .piece b{line-height:1.15}.col31 .rack h2{margin-bottom:0}
+@media(max-width:720px){.col31 .stage{height:clamp(140px,22vh,210px)}.col31 .mirror{margin-bottom:10px}.next31{font-size:13px;padding:5px 9px}.next31 svg{width:29px}.sets31{display:grid;grid-template-columns:1fr 1fr}.sets31 button{font-size:14px;padding:8px}.col31 .action h3{font-size:15px;flex:1}.filters31 select{font-size:15px;width:50%}.col31 .piece svg{height:82px}.col31 .rack>.row:first-child{display:none}.sub31 small{font-size:13px}.col31 .action{min-height:50px;flex-wrap:nowrap}.col31 .action button{font-size:14px;padding:8px}.col31 .piece{scroll-margin:315px 0 100px}}
+.clearFit31{position:absolute;top:10px;right:10px;font-size:14px;color:#20465b;background:#fffe;padding:7px 10px;border-radius:20px}.col31 .stage small{font-weight:750}.col31 .action{background:white}
 </style></head><body>
 <header><div id="bar"></div></header>
 <div class="wrap"><div id="lobby"></div><div id="dresser"></div><div id="stats"></div>
@@ -255,7 +268,7 @@ dormir"></textarea>
 
 <dialog id="panel25" aria-labelledby="dialogTitle"><div class="row between"><h2 id="dialogTitle"></h2><button class="light" onclick="$('panel25').close()" aria-label="Fermer">✕</button></div><div id="dialogBody"></div></dialog>
 <input type="file" id="oneFile" accept=".json,application/json" hidden>
-<footer class="footer">Dictée Maligne 3.0 · Chloé Denner-Jerez</footer>
+<footer class="footer">Dictée Maligne 3.1 · Chloé Denner-Jerez</footer>
 
 <script>
 const groups=['Chapeaux','Vêtements','Lunettes','Accessoires']
@@ -298,10 +311,11 @@ p('M69 144L100 181L131 144','none','#ea415d',9)+e(100,184,19,19,sun,'#be6c17')+s
 pair(p('M53 168C-5 182 -9 83 38 122Q53 138 53 168Z','#a9f6fc','#49b2d8')+p('M52 166C-14 145 8 216 51 184Z','#d4c2ff','#9470dd')+star(23,146,8,cream))]]
 const svg=(v,x)=>'<svg viewBox="'+v+'" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+x+'</svg>'
 function bird(look=s.look){
-let [hat,dress,eyes,extra]=look.map((i,g)=>items[g][i]||'')
+let [hat,dress,eyes,extra,gear]=look.map((i,g)=>items[g][i]||'')
 let ginger='#ff8537',rust='#c24b20',choc='#512e32'
-return svg('0 0 210 232',
-e(106,220,86,9,'#27689e25')+(look[3]===5?extra:'')+
+const back=layers31[look[4]]==='back';gear=gear||''
+return svg(gear?'-20 -10 250 270':'0 0 210 232',
+e(106,220,86,9,'#27689e25')+(back?gear:'')+(look[3]===5?extra:'')+
 p('M125 204Q136 175 164 167T202 129Q228 228 125 204Z',ginger,rust)+p('M201 132Q204 154 173 166L189 170L181 178L197 176L204 187Q211 166 201 132',cream)+
 pair(e(70,212,24,11,choc))+
 e(100,164,54,54,ginger,rust)+e(100,171,44,41,cream)+dress+
@@ -311,14 +325,61 @@ p('M31 97Q36 43 100 43T169 97L181 111L169 113L176 123Q100 182 24 123L31 113L19 1
 p('M27 122Q41 81 82 110L100 123L118 110Q159 81 173 122Q100 180 27 122Z',cream)+
 pair(e(52,122,10,5,'#ffb8a2')+e(70,106,9,12,'#302336')+e(67,101,3.8,4,'white')+e(73,111,2,2,'#9ccde0')+p('M63 87L71 85','none',choc,3))+
 p('M89 119C89 112 111 112 111 119Q100 134 89 119Z',choc)+p('M89 129Q95 135 100 126Q105 135 111 129','none',choc,2.4)+
-eyes+hat+(look[3]===5?'':extra))}
-const vectors=['13 0 174 99','24 115 152 108','30 62 140 86','0 70 200 150']
+eyes+hat+(look[3]===5?'':extra)+(back?'':gear))}
+const vectors=['10 0 180 126','24 115 152 108','30 62 140 86','0 70 200 150']
+let season31=1,category31=-1,fitting31={}
+function clearFit31(){fitting31={};trial=null;drawRack()}
+function tile31(g,i){
+ let box=vectors[g],k=g+''+i
+ if(g===4&&layers31[i]==='feet')box=i===4?'-16 134 234 112':'-16 189 234 65'
+ if(g===4&&i===1)box='135 50 106 146'
+ if(g===3&&coll31.has(k))box='10 122 180 99'
+ return svg(box,items[g][i])
+}
+function next31(){return treasures28.find(x=>x.key===currentP().wish&&!s.closet.includes(x.key))||treasures28.find(x=>!s.closet.includes(x.key))}
+function wish31(g,i){
+ let t=treasures28.find(x=>x.g===g&&x.i===i)
+ if(!t||s.closet.includes(t.key))return
+ currentP().wish=t.key;saveStore();drawRack()
+}
+function choose31(c,g,own){
+ season31=c;category31=g;onlyMine=own;trial=null;drawRack()
+}
 function shop(){
-let look=[...s.look],selected=trial??s.look[group];look[group]=selected
-let key=group+''+selected,own=selected===-1||s.closet.includes(key),[name,price]=stock[group][selected]||['Sans article',0],wear=selected===s.look[group],need=price-s.stars
-return '<div class="ward"><section class="mirror"><div class="stage"><div class="fit">'+bird(look)+'</div><small>'+(wear?'Ma tenue':'Essayage')+'</small></div><div class="action"><h3>'+name+'</h3>'+(wear?selected===-1?'<small>Choisis un article</small>':'<button class="light" onclick="dressUp(-1)">Retirer</button>':own?'<button class="primary" onclick="dressUp('+selected+')">Porter</button>':price===null?'<small>Exclusivité du coffre</small>':need>0?'<small>Encore '+need+' ⭐</small>':'<button class="primary" onclick="dressUp('+selected+')">Acheter • '+price+' ⭐</button>')+'</div></section><section class="rack"><h2>Le vestiaire de Pixel</h2><div class="row between"><small>'+s.closet.length+' / '+stock.flat().length+' articles</small><button class="light" onclick="onlyMine=!onlyMine;trial=null;drawRack()">'+(onlyMine?'Tout afficher':'Mes articles')+'</button></div><div class="tabs">'+groups.map((x,g)=>'<button class="'+(g===group?'on':'')+'" onclick="group='+g+';trial=null;drawRack()">'+x+'</button>').join('')+'</div><div class="shelf">'+stock[group].map(([x,c],i)=>{
-let mine=s.closet.includes(group+''+i);if(onlyMine&&!mine)return ''
-return '<button class="piece '+(i===selected?'chosen':'')+'" onclick="trial='+i+';drawRack()">'+svg(vectors[group],items[group][i])+'<b>'+x+'</b><small>'+(i===s.look[group]?'✓ Sur Pixel':mine?'Dans mon sac':c===null?'Coffre du jour':c+' ⭐')+'</small></button>'}).join('')+'</div><p>Essaie les articles en les touchant. Les achats sont définitifs et tu peux porter tes articles autant de fois que tu veux.</p></section></div>'}
+ const list=stock.flatMap((rows,g)=>rows.map(([name,price],i)=>{
+ const key=g+''+i
+ return {name,price,g,i,key,owned:s.closet.includes(key),c:coll31.get(key)||0}
+ }))
+ const sets=[year31,snow31,'Classiques','Tout']
+ const scoped=list.filter(x=>season31===3||x.c===season31)
+ const filtered=scoped.filter(x=>(category31<0||x.g===category31)&&(!onlyMine||x.owned))
+ const active=filtered.find(x=>x.g===group&&x.i===trial)||filtered.find(x=>x.g===group&&s.look[group]===x.i&&fitting31[group]===undefined)
+ if(active){group=active.g;trial=active.i}
+ const pick=active?.i??-1,look=[...s.look]
+ for(const [g,i] of Object.entries(fitting31))look[g]=i
+ if(active)look[group]=pick
+ const name=active?.name||(Object.keys(fitting31).length?'Choisis un article':'Ma tenue'),price=active?.price
+ const worn=active&&s.look[group]===pick
+ const wish=next31(),pending=active&&wish?.key===active.key
+ const count=currentP().chests||0,wait=count?3-count%3:1
+ let action=''
+ if(worn)action='<button class="light" onclick="dressUp(-1)">Retirer</button>'
+ else if(active?.owned)action='<button class="primary" onclick="dressUp('+pick+')">Porter</button>'
+ else if(active&&price===null)action=pending?'<small>✓ Cadeau choisi</small>':'<button class="primary" onclick="wish31('+group+','+pick+')">Choisir ce cadeau</button>'
+ else if(active)action=s.stars>=price?'<button class="primary" onclick="dressUp('+pick+')">Acheter · '+price+' ⭐</button>':'<small>Encore '+(price-s.stars)+' ⭐</small>'
+ const trying=look.some((x,g)=>x!==s.look[g]);const title=trying?'Essayage':'Ma tenue'
+ const backdrop=season31===1?Array.from({length:10},(_,i)=>burst31((i*71)%348,24+(i*61)%215,[mint31,amber31,rose31][i%3],.48+i%4*.24)).join(''):season31===2?p('M0 208L74 109L112 168L180 99L231 185L276 118L360 200V300H0Z','#9cd1ed')+p('M0 217Q125 198 201 231T360 211V300H0Z','white')+Array.from({length:15},(_,j)=>snowflake31(j*91%359,20+j*67%192,4+j%5)).join(''):''
+ const msg=wish?'<div class="next31">'+chest(false)+'<span>Dans '+wait+' coffre'+(wait===1?'':'s')+' · <b>'+esc(wish.label)+'</b></span></div>':'<div class="next31">Bravo, tous les cadeaux sont à toi !</div>'
+ const n=scoped.filter(x=>x.owned).length
+ const pieces=filtered.map(x=>'<button class="piece '+(x===active?'chosen':'')+'" aria-pressed="'+(x===active)+'" onclick="try31('+x.g+','+x.i+',this)">'+tile31(x.g,x.i)+'<b>'+x.name+'</b><small>'+(s.look[x.g]===x.i?'✓ Sur Pixel':x.owned?'Dans mon sac':x.price===null?wish?.key===x.key?'★ Cadeau choisi':'Coffre du jour':x.price+' ⭐')+'</small></button>').join('')
+ return '<div class="ward col31 c'+season31+'"><section class="mirror"><div class="stage"><div class="decor31">'+svg('0 0 360 285',backdrop).replace('<svg ','<svg preserveAspectRatio="none" ')+'</div><div class="fit">'+bird(look)+'</div><small>'+title+'</small>'+(trying?'<button class="clearFit31" onclick="clearFit31()">Ma tenue ↺</button>':'')+'</div><div class="action"><h3>'+name+'</h3>'+action+'</div>'+msg+'</section><section class="rack"><div class="row between"><h2>Le vestiaire de Pixel</h2><strong>'+s.closet.length+' / '+list.length+'</strong></div><div class="sets31">'+[1,2,0,3].map(c=>'<button aria-pressed="'+(season31===c)+'" onclick="choose31('+c+',-1,onlyMine)">'+sets[[2,0,1,3][c]]+'</button>').join('')+'</div><div class="row between filters31"><select aria-label="Type d’article" onchange="choose31(season31,Number(this.value),onlyMine)">'+['Tous les articles',...groups].map((x,i)=>'<option value="'+(i-1)+'" '+(i-1===category31?'selected':'')+'>'+x+'</option>').join('')+'</select><button class="light" onclick="choose31(season31,category31,!onlyMine)">'+(onlyMine?'Voir la boutique':'Mes articles')+'</button></div><div class="row between sub31"><small>'+n+' / '+scoped.length+' dans cette collection</small><span>'+filtered.length+' article'+(filtered.length===1?'':'s')+'</span></div><div class="shelf">'+(pieces||'<div style="grid-column:1/-1;padding:20px">Aucun article ici pour le moment. <button class="light" onclick="choose31(3,-1,false)">Tout voir</button></div>')+'</div><p>Touche plusieurs articles pour essayer une tenue complète. « Ma tenue » rétablit les pièces portées. Les achats utilisent uniquement les étoiles du jeu. Pour les exclusivités, choisis le cadeau de ton prochain coffre spécial. Tu peux changer d’avis avant de l’ouvrir.</p></section></div>'
+}
+function try31(g,i,el){
+ const y=el?.getBoundingClientRect().top
+ group=g;trial=i;fitting31[g]=i;drawRack()
+ const target=$('dresser').querySelector('.piece.chosen')
+ if(target){target.focus({preventScroll:true});if(y!=null)window.scrollBy(0,target.getBoundingClientRect().top-y)}
+}
 function drawRack(){header();$('dresser').innerHTML=shop()}
 function dressUp(i){
 let k=group+''+i
@@ -326,7 +387,7 @@ if(i!==-1&&!s.closet.includes(k)){
 let [name,cost]=stock[group][i]
 if(cost===null||s.stars<cost||!confirm('Acheter « '+name+' » pour '+cost+' étoiles et le porter ?'))return
 s.stars-=cost;s.closet.push(k)}
-s.look[group]=i;trial=null;saveStore();drawRack()}
+s.look[group]=i;delete fitting31[group];trial=null;saveStore();drawRack()}
 
 const $=id=>document.getElementById(id)
 let s,view='home',answered=false
@@ -335,8 +396,9 @@ const dayNumber=()=>{let d=new Date();return Date.UTC(d.getFullYear(),d.getMonth
 function player(){
  if(!Object.hasOwn(store.eleves,store.currentEleve||''))store.currentEleve=Object.keys(store.eleves)[0]||''
  let profile=store.currentEleve?store.eleves[store.currentEleve]:(store.guest??={history:[]})
- if(profile.pixel&&(!Array.isArray(profile.pixel.look)||profile.pixel.look.length!==4||!Array.isArray(profile.pixel.closet)||!profile.pixel.look.every((x,g)=>Number.isInteger(x)&&x>=-1&&x<stock[g].length)||!['xp','stars','day','run'].every(k=>Number.isSafeInteger(profile.pixel[k])&&profile.pixel[k]>=0)))delete profile.pixel
- s=profile.pixel??={stars:0,xp:0,run:0,day:0,look:[-1,2,-1,-1],closet:['00','10','12','20','30']}
+ if(Array.isArray(profile.pixel?.look)&&profile.pixel.look.length===4)profile.pixel.look.push(-1)
+ if(profile.pixel&&(!Array.isArray(profile.pixel.look)||profile.pixel.look.length!==5||!Array.isArray(profile.pixel.closet)||!profile.pixel.look.every((x,g)=>Number.isInteger(x)&&x>=-1&&x<stock[g].length)||!['xp','stars','day','run'].every(k=>Number.isSafeInteger(profile.pixel[k])&&profile.pixel[k]>=0)))delete profile.pixel
+ s=profile.pixel??={stars:0,xp:0,run:0,day:0,look:[-1,2,-1,-1,-1],closet:['00','10','12','20','30']}
  if(s.day!==dayNumber()){
  s.run=s.day+1===dayNumber()?s.run+1:1;s.day=dayNumber();s.today=0;s.stars+=bonuses[Math.min(4,s.run-1)];saveStore()
  }
@@ -353,7 +415,7 @@ function route(i){
  if(view==='play'&&i===1)return
  if(view==='play'&&qi<queue.length&&!confirm(mode25==='path'?'Faire une pause ? Tes réponses validées sont enregistrées.':mode25==='exam'?'Abandonner ce bilan ? Tes réponses ne seront pas enregistrées.':'Quitter la séance ? Tes étoiles sont conservées.'))return
  if(i===1){let t=trailToday();if(t.prize)begin();else waypoint26(stage26(t));return}
- if(i!==4)demo25=false;stopAudioTimers();trial=null;player()
+ if(i!==4)demo25=false;stopAudioTimers();trial=null;fitting31={};player()
  view=['home','play','shop','stats','adult'][i];document.body.dataset.view=view
  ;[scrSetup,scrSuivi,scrExo,scrRes,$('lobby'),$('dresser'),$('stats')].forEach(el=>el.style.display='none')
  header()
@@ -555,6 +617,70 @@ rare28(0,'Bonnet champignon',p('M23 70C21 30 68 5 102 6Q161 7 178 63Q183 80 152 
 rare28(3,'Boussole dorée',p('M60 139Q100 206 140 139','none','#722b25',7)+e(100,176,21,21,sun,'#b36324')+e(100,176,16,16,'#fffada','#673638')+p('M111 164L104 181L95 172Z','#ff4357')+p('M89 188L104 181L95 172Z','#147b99'))
 rare28(1,'Cape de la nuit',shirt('#5345ac','#382c73')+p('M58 148L100 161L143 147L149 199L111 184L100 162L88 185L52 197Z','#28286b','#c694fc')+star(100,162,11,'#ffd56a')+pair(star(68,176,6,cream))+pair(e(83,166,2,2,sun)))
 rare28(2,'Lunettes de la forêt',p('M93 105Q100 99 107 105','none','#155b54',6)+pair(e(70,105,22,18,'#7cffe72b','#136152',5)+p('M53 93Q29 88 34 71Q51 72 53 93M52 93Q41 71 60 71Q68 83 52 93','#9ad94c','#296d42')))
+groups.push('Équipement');stock.push([]);items.push([]);vectors.push('-20 -10 250 270')
+const coll31=new Map(),layers31=[],year31='Nouvel An 2027',snow31='Sports d’hiver'
+function add31(c,g,name,price,art,layer='front'){
+ const i=stock[g].length,k=g+''+i
+ if(price===null)rare28(g,name,art)
+ else{stock[g].push([name,price]);items[g].push(art)}
+ coll31.set(k,c)
+ if(g===4)layers31[i]=layer
+}
+function party(g,n,c,a,l){add31(1,g,n,c,a,l)}
+function winter(g,n,c,a,l){add31(2,g,n,c,a,l)}
+const ink31='#24214c',vio31='#6442ba',mint31='#39ebce',rose31='#f94580',amber31='#ffbe28',blue31='#1854a9'
+function rect31(x,y,w,h,r,f,s='none',d=3){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+d+'"/>'}
+function txt31(x,y,t,k,c){return '<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-family="Arial,sans-serif" font-weight="900" font-size="'+k+'">'+t+'</text>'}
+function at31(x,y,art,a=0,k=1){return '<g transform="translate('+x+' '+y+') rotate('+a+') scale('+k+')">'+art+'</g>'}
+function spark31(x,y,r,c){return at31(x,y,p('M0 -10L2 -2L8 0L2 2L0 10L-2 2L-8 0L-2 -2Z',c),0,r/10)}
+function burst31(x,y,c,r=1){return at31(x,y,Array.from({length:10},(_,i)=>at31(0,0,p('M0 -6V-14','none',i%2?c:'#ffce42',3)+e(0,-20,1.8,1.8,i%2?rose31:c),36*i)).join('')+star(0,0,6,'#fffada'),0,r)}
+function snowflake31(x,y,r,c=cream){return at31(x,y,Array.from({length:6},(_,i)=>at31(0,0,p('M0 0V-13M-4 -9L0 -5L4 -9','none',c,2.4),60*i)).join(''),0,r/13)}
+const front31=pair(p('M53 181L77 190','none',cream,4))+p('M100 150V206','none',ink31,3)+rect31(96,158,8,11,3,cream,ink31,2)
+const ribbon31=pair(p('M100 158L71 146Q65 156 71 170Z',rose31,ink31))+e(100,158,7,7,amber31,ink31)
+party(0,'Haut-de-forme 2027',65,p('M57 15Q100 4 143 15L136 73H64Z',ink31,'#151430')+p('M64 19L67 41','none','#7066a6',6)+rect31(59,38,82,28,5,amber31,'#b36819')+txt31(100,59,'2027',24,ink31)+e(100,72,72,11,ink31,'#151430')+spark31(137,19,14,amber31))
+party(0,'Chapeau confettis',24,p('M60 66L100 6L140 66Z',rose31,'#a32364')+p('M73 46L115 30L123 42L64 63Z','#ffde57')+pair(e(87,53,4,4,cream))+e(100,11,10,10,'#ffd748','#d47b22')+rect31(53,61,94,15,7,mint31,'#147675'))
+party(0,'Diadème de minuit',95,p('M36 76Q100 39 164 76','none',ink31,12)+p('M36 76Q100 39 164 76','none',amber31,7)+pair(p('M63 61L49 29','none',ink31,4)+star(49,26,20,amber31,'#b86518'))+e(100,42,24,24,cream,ink31,5)+p('M90 28L100 42V23','none',ink31,4)+e(100,42,4,4,rose31))
+party(0,'Feu d’artifice',null,band(vio31,ink31)+pair(p('M67 60L49 34','none',ink31,4)+burst31(49,35,mint31,.95))+burst31(100,29,rose31,1.3)+star(100,64,13,amber31))
+party(1,'Smoking de gala',80,shirt(ink31,'#141431')+p('M73 140L100 197L127 140Z',cream)+pair(p('M61 145L80 168L72 170L100 198L74 142Z','#514488','#17143d',2))+ribbon31+e(100,178,3,3,ink31)+p('M121 178L139 175','none',amber31,4))
+party(1,'Robe à paillettes',105,p('M68 137H132L128 162L163 202Q100 225 37 202L72 162Z','#c72d75','#83235e')+p('M72 165Q100 174 128 165','none','#ffd352',8)+[58,79,100,121,142].map((x,i)=>spark31(x,195-i%2*10,10,'#fff098')).join('')+p('M46 202Q100 216 154 202','none','#ff89b7',5))
+party(1,'Sweat 2027',36,shirt('#6837ba',ink31)+p('M53 192Q100 205 147 192','none',mint31,8)+txt31(100,183,'2027',27,'#fff9a6')+pair(star(64,160,6,cream)))
+party(1,'Manteau du bal',null,shirt('#f4b827','#ad6016')+pair(p('M65 141L94 158L83 210L42 202Z','#9d1838','#640f3d')+p('M63 148L86 160L56 187','none','#d63453',6)+star(65,186,8,amber31))+pair(p('M62 149L91 159L81 208','none',cream,9))+e(100,163,9,9,'#20d7c2',ink31))
+party(2,'Lunettes 2027',45,p('M33 106H166','none',ink31,7)+pair(e(70,105,19,18,'#38265b','#ffcf33',5))+txt31(70,112,'20',20,cream)+txt31(130,112,'27',20,cream)+pair(star(46,88,10,amber31,ink31)))
+party(2,'Masque du bal',70,p('M31 77Q60 97 100 93Q140 97 169 77Q161 134 114 121L100 111L86 121Q39 134 31 77Z',vio31,ink31)+pair(e(70,106,16,10,ink31,amber31)+spark31(66,104,6,cream)+star(46,93,7,rose31))+e(100,102,5,6,mint31))
+party(2,'Monture papillon',50,p('M93 105H107','none','#9b2861',5)+pair(p('M94 111Q93 85 43 83Q28 95 53 111Q51 138 84 120Z','#f8529033','#c42f75',5)+spark31(53,92,10,cream)+e(44,88,5,5,amber31)))
+party(2,'Miroirs disco',88,p('M90 105H110','none',ink31,5)+pair(e(70,106,21,21,'#2d225d',ink31,5)+[-1,0,1].map((n,j)=>[-1,0,1].map((m,i)=>rect31(57+9*n+9,93+9*m+9,8,8,1,[mint31,'#9182e9',rose31,'#fff194'][(j*3+i)%4])).join('')).join('')+spark31(56,91,9,cream)))
+party(3,'Nœud doré',20,pair(p('M100 159Q53 126 67 177Q79 181 100 159Z',amber31,'#be5d12')+p('M93 161L76 156','none','#fff693',4))+star(100,160,13,'#fff29a','#cb761c'))
+party(3,'Écharpe de fête',52,p('M48 143L64 132L154 192L142 207Z',rose31,'#8e1e62')+at31(102,176,txt31(0,6,'2027',18,'#fff5b4'),34)+star(140,193,10,amber31,ink31))
+party(3,'Montre de minuit',72,p('M59 139Q96 218 143 139','none','#b67729',5)+e(100,183,20,20,cream,'#c2740e',6)+p('M100 169V183L89 179','none',ink31,4)+e(100,183,3,3,rose31))
+party(3,'Collier stellaire',null,pair(p('M52 142Q66 167 100 176','none',ink31,5)+e(69,159,6,6,mint31,ink31)+e(83,168,5,5,rose31,ink31))+star(100,181,20,amber31,'#ac5b18')+star(100,181,9,cream))
+party(4,'Ballons de minuit',90,p('M23 90Q1 153 38 183M182 81Q211 135 166 188','none','#7951b1',3)+pair(e(21,61,28,37,rose31,'#aa225a')+p('M9 49Q11 36 23 35','none','#ffb4c9',5))+e(188,82,26,33,amber31,'#bc6513')+txt31(20,71,'20',23,cream)+txt31(188,91,'27',23,ink31),'back')
+party(4,'Baguette magique',35,p('M165 182L195 112','none',ink31,7)+star(194,109,21,amber31,'#b8611c')+spark31(194,109,9,cream)+spark31(176,82,11,'#ffe33d')+spark31(209,76,8,rose31))
+party(4,'Pluie de confettis',60,Array.from({length:24},(_,j)=>at31(j%2?175+j*7%40:18-j*3%25,8+j*41%204,rect31(-3,-7,7,14,2,[rose31,amber31,mint31,vio31,'#3b83ec'][j%5]),j*59)).join(''),'back')
+party(4,'Ciel de minuit',null,burst31(12,40,rose31,1.55)+burst31(190,36,mint31,1.6)+burst31(201,144,rose31,1.1)+burst31(5,146,amber31,1.1)+pair(spark31(8,99,13,cream)),'back')
+winter(0,'Casque de slalom',46,p('M32 79Q27 12 100 11Q173 12 168 79L151 91L148 68Q100 56 52 68L49 91Z',blue31,ink31)+p('M45 51Q88 27 153 50L152 57Q95 41 45 60Z',mint31)+pair(p('M70 33L78 25','none',ink31,5))+txt31(100,58,'07',18,'white'))
+winter(0,'Bonnet alpin',25,p('M41 69Q46 20 100 21Q154 20 159 69Z','#f84e50','#982746')+p('M47 48L58 42L71 53L85 42L99 53L113 42L127 53L142 42L153 48','none',cream,5)+band('#ffe9cc','#ab3652')+e(100,17,14,14,cream,'#ceaf99')+snowflake31(100,65,10,red))
+winter(0,'Chapka du grand nord',88,p('M33 76Q21 15 100 15Q179 15 167 76L178 107L159 115L143 68H57L41 115L22 107Z','#9a543b','#542d32')+rect31(36,41,128,34,16,'#ffe7c0','#744933')+pair(e(32,106,13,16,'#ffedcb','#744933'))+star(100,57,14,'#dc464a'))
+winter(0,'Casque aurore',null,p('M31 70Q39 9 100 12Q161 9 169 70L153 78Q100 56 47 78Z',ink31,'#151337')+p('M43 49L72 25L91 41L116 21L147 43L109 32L82 57L68 41Z',mint31)+p('M42 63Q97 44 158 63','none','#b073ff',6)+pair(p('M38 61L20 37L43 44Z','#aa92ff',ink31)))
+winter(1,'Doudoune glacier',54,shirt('#42cbef','#134478')+[158,173,189].map(y=>p('M50 '+y+'Q100 '+(y+15)+' 150 '+y,'none','#1685bb',5)).join('')+front31+snowflake31(123,171,10))
+winter(1,'Combinaison de ski',92,shirt('#f44552','#862744')+pair(p('M51 160L82 193L100 175V163L81 178L54 148Z',cream)+p('M52 186L75 202L53 198Z',navy))+front31+rect31(81,154,38,25,4,cream,ink31)+txt31(100,174,'27',20,navy))
+winter(1,'Sweat de snowboard',82,shirt('#a7ed39','#25482e')+p('M55 150Q100 180 145 150V166Q100 185 55 162Z',ink31)+p('M72 180H128L136 196Q100 207 64 196Z','#65a937','#25482e')+pair(p('M87 148V171','none',cream,4))+p('M98 154L91 167H101L96 177L112 161H103L108 154Z',amber31))
+winter(1,'Pull du chalet',38,shirt('#d94a47','#822836')+p('M50 187L65 196L80 187L95 196L110 187L125 196L140 187L147 192','none',cream,5)+snowflake31(100,168,16)+pair(snowflake31(69,169,9)))
+winter(2,'Masque panoramique',58,rect31(29,91,142,18,4,ink31)+p('M39 87Q100 79 161 87Q170 130 121 124L100 114L79 124Q30 130 39 87Z','#164877','#112d53',6)+p('M44 97Q99 86 156 97L150 113L123 120L100 109L74 120L46 110Z','#31dded')+p('M55 108L69 94M66 113L84 93','none',cream,4))
+winter(2,'Visière du couchant',76,p('M37 90Q100 76 163 90L154 117L121 124L100 112L79 124L46 117Z','#fb6186','#6b276a',6)+p('M45 94Q100 83 155 94L152 102L100 96L48 105Z','#ffba41')+pair(p('M51 112L66 104L81 115Z',vio31))+spark31(139,95,11,cream))
+winter(2,'Lunettes de glacier',32,p('M32 97H168','none','#713c28',7)+pair(e(69,106,23,20,'#20425a','#623527',6)+e(69,106,19,17,'#193351','#edbc63')+p('M57 108L70 96M66 113L80 100','none','#61c5eb',5)))
+winter(2,'Cristaux de givre',null,p('M91 102H109','none',blue31,5)+pair(p('M45 103L57 85H84L95 104L83 124H57Z','#7aedff55','#3456af',5)+snowflake31(52,90,13,cream)+spark31(83,116,7,'#509cff')))
+winter(3,'Écharpe tricotée',22,p('M52 141L41 203L62 206L78 150Z',vio31,ink31)+p('M46 190L64 193M48 179L68 183','none',mint31,5)+p('M46 141Q100 164 154 141L151 160Q100 186 49 160Z',vio31,ink31)+p('M53 151Q100 171 147 151','none',mint31,5))
+winter(3,'Moufles ourson',48,pair(e(36,182,15,19,'#b36b3f','#67351f')+e(49,178,7,10,'#b36b3f','#67351f')+e(36,186,8,7,'#ffe7bc')+[29,36,43].map(x=>e(x,176,3,3,cream)).join('')+rect31(23,160,29,10,5,cream,'#865039',2)))
+winter(3,'Forfait des cimes',30,p('M54 140L115 178L150 139','none','#194788',5)+at31(117,182,rect31(-19,-20,38,40,5,cream,navy)+rect31(-16,-17,32,12,2,blue31)+txt31(0,-7,'SKI',11,cream)+p('M-16 13L-4 -1L1 5L8 0L16 13Z','#47bfdc'),-9))
+winter(3,'Médaille flocon',null,pair(p('M59 137L100 184','none',blue31,12)+p('M59 137L100 184','none',cream,4))+e(100,184,22,22,amber31,'#b8670a')+e(100,184,16,16,'#0763a1','#fff699')+snowflake31(100,184,13))
+function ski31(x,a,c){return at31(x,220,p('M-14 -7H39Q47 -7 48 -16Q64 -12 54 1Q50 7 39 7H-14Q-22 0 -14 -7Z',c,ink31)+p('M23 -1H38','none',cream,4)+rect31(-10,-6,21,11,4,navy),a)}
+const pole31=pair(p('M28 166L-1 231','none',ink31,4)+p('M36 150L27 171','none','#db3d48',9)+p('M-6 216L14 224','none',ink31,5))
+winter(4,'Skis et bâtons',95,pole31+at31(200,0,'<g transform="scale(-1 1)">'+ski31(129,5,'#fe4936')+'</g>')+ski31(130,5,'#fe4936'),'feet')
+winter(4,'Snowboard éclair',115,at31(102,222,rect31(-106,-15,212,31,16,ink31,'#191533')+rect31(-102,-11,204,23,12,'#8051db')+pair31Board()+p('M-30 6L5 -12L-1 -3L30 -6L-7 12L0 3Z','#f3ff54'),-5),'feet')
+function pair31Board(){return [-1,1].map(n=>at31(n*71,0,p('M-14 -10L0 10L14 -10','none',mint31,6)+rect31(-7,-8,14,16,3,ink31),n*16)).join('')}
+winter(4,'Skis de randonnée',74,pair(at31(100,119,rect31(-10,-126,20,252,10,'#ed4c49',ink31)+rect31(-8,-105,16,23,2,cream)+rect31(-8,69,16,30,2,amber31)+snowflake31(0,-94,8,red),40)),'back')
+winter(4,'Snowboard boréal',null,at31(104,118,rect31(-25,-156,50,313,25,'#14225c',ink31)+p('M-22 -100L12 -128L-4 -101L24 -115L-22 -62Z',mint31)+snowflake31(0,-119,15)+p('M-22 81L21 48V80L-12 118H-21Z','#9f6bff')+snowflake31(0,116,16,mint31)+rect31(-21,-47,42,19,6,cream)+rect31(-21,31,42,19,6,cream),44),'back')
+
 function openChest30(t){
  const profile=currentP()
  if(t!==profile.trail||stage26(t)!==5||t.prize||t.day!==dayNumber()||profile.chestDay===t.day)return
@@ -565,7 +691,7 @@ function openChest30(t){
  if(other?.chestDay===t.day){dialog25('Coffre déjà ouvert','Recharge la page pour retrouver ton cadeau.');return}
  }catch{}
  }
- const n=(profile.chests||0)+1,loot=treasures28.find(x=>!s.closet.includes(x.key))
+ const n=(profile.chests||0)+1,loot=next31()
  const reward=loot&&(n===1||n%3===0)?loot:null
  const bonus=[5,8,12][t.pace]
  profile.chests=n;profile.chestDay=t.day
@@ -573,14 +699,14 @@ function openChest30(t){
  s.stars+=bonus
  if(reward)s.closet.push(reward.key)
  saveStore();header();home()
- const extra=reward?'<div class="item28">'+svg(vectors[reward.g],items[reward.g][reward.i])+'</div><strong>'+reward.label+'</strong><p>Une exclusivité du coffre !</p><button class="primary" onclick="wear28()">Porter mon cadeau</button>':'<p>Tu as réussi à terminer les cinq missions !</p><button class="primary" onclick="$(\'panel25\').close();route(2)">Visiter le vestiaire</button>'
+ const extra=reward?'<div class="item28">'+tile31(reward.g,reward.i)+'</div><strong>'+reward.label+'</strong><p>Une exclusivité du coffre !</p><button class="primary" onclick="wear28()">Porter mon cadeau</button>':'<p>Tu as réussi à terminer les cinq missions !</p><button class="primary" onclick="$(\'panel25\').close();route(2)">Visiter le vestiaire</button>'
  dialog25('Le coffre de Pixel','<div class="celebrate28"><div class="prize28">'+chest(true)+'</div><h2>+'+bonus+' étoiles</h2>'+extra+'<button class="light" onclick="$(\'panel25\').close()">Retour à la carte</button></div>')
  confetti(45)
 }
 function wear28(){
  const reward=treasures28.find(x=>x.key===currentP().trail?.prize?.item)
  if(!reward||!s.closet.includes(reward.key))return
- s.look[reward.g]=reward.i;group=reward.g;saveStore();$('panel25').close();route(2)
+ s.look[reward.g]=reward.i;group=reward.g;category31=group;season31=coll31.get(reward.key)||0;onlyMine=false;saveStore();$('panel25').close();route(2)
 }
 function rank29(ex,t){
  if(t.demo||!prefs().adaptive)return 0
@@ -648,7 +774,7 @@ function validate29(p){
 }
 function trophy30(t){
  const count=Number(currentP().chests)||0
- const rare=treasures28.find(x=>!s.closet.includes(x.key))
+ const rare=next31()
  const wait=!count?1:3-count%3
  const extra=rare?(wait===1?'Un accessoire exclusif dans ce coffre !':'Prochain accessoire dans '+wait+' coffres.'):'Collection complète !'
  return '<div class="trophy30">'+chest(!!t.prize)+'<div><b>'+(t.prize?'Coffres ouverts · '+count:'Coffre du jour · +'+[5,8,12][t.pace]+' ⭐')+'</b><small>'+(t.prize&&t.prize.item?'Cadeau · '+(treasures28.find(x=>x.key===t.prize.item)?.label||'Surprise'):extra)+'</small></div></div>'
@@ -671,7 +797,7 @@ refreshEleveSel()
 let lines=listLines(),names=Object.keys(store.eleves)
 $('lobby').innerHTML='<div class="between row greeting"><b>Bonjour'+(store.currentEleve?', '+esc(store.currentEleve):'')+' !</b><div class="row">'+(names.length?'<select aria-label="Changer de profil" id="switcher" onchange="switcherChange(this.value)">'+$('eleve').innerHTML+'</select>':'<button class="light" onclick="route(4);$(\'newEleveBtn\').click()">'+ico('user')+' Mon profil</button>')+'</div></div>'+
 map26()+
-modes25()+'<div class="dashboard"><div><div class="card"><h2><span class="book">'+ico('book')+'</span>'+(lines.length?esc(book().name):'Liste découverte')+'<button class="light" onclick="shelf(true)">'+ico('book')+'Changer'+'</button></h2><div class="words">'+(lines.length?lines:example()).slice(0,8).map(x=>'<span>'+esc(/\s|>/.test(x)?x.replaceAll('*',''):wordItemFromLine(x.replaceAll('*','')).text)+'</span>').join('')+(lines.length>8?'<span>+ '+(lines.length-8)+'</span>':'')+'</div><p>'+(lines.length?'« Changer » sélectionne une autre liste pour la séance libre et le bilan.':'Ajoute tes propres mots dans l’espace adulte.')+'</p></div><button class="card mascotCard" onclick="route(2)">'+bird()+'<div><h2>Habille Pixel</h2><small>'+s.closet.length+' articles dans ton vestiaire</small></div><b>›</b></button></div><div>'+week()+'<div class="card"><h2>'+gold+' Niveau '+(1+Math.floor(s.xp/25))+'<small>'+s.xp%25+' / 25</small></h2>'+xpbar()+'<p>Encore '+(25-s.xp%25)+' bonnes réponses pour changer de niveau.</p></div></div></div>'
+modes25()+'<div class="dashboard"><div><div class="card"><h2><span class="book">'+ico('book')+'</span>'+(lines.length?esc(book().name):'Liste découverte')+'<button class="light" onclick="shelf(true)">'+ico('book')+'Changer'+'</button></h2><div class="words">'+(lines.length?lines:example()).slice(0,8).map(x=>'<span>'+esc(/\s|>/.test(x)?x.replaceAll('*',''):wordItemFromLine(x.replaceAll('*','')).text)+'</span>').join('')+(lines.length>8?'<span>+ '+(lines.length-8)+'</span>':'')+'</div><p>'+(lines.length?'« Changer » sélectionne une autre liste pour la séance libre et le bilan.':'Ajoute tes propres mots dans l’espace adulte.')+'</p></div><button class="card mascotCard" onclick="route(2)">'+bird()+'<div><h2>Habille Pixel</h2><small>'+s.closet.length+' / '+stock.flat().length+' articles · Nouvel An et sports d’hiver</small></div><b>›</b></button></div><div>'+week()+'<div class="card"><h2>'+gold+' Niveau '+(1+Math.floor(s.xp/25))+'<small>'+s.xp%25+' / 25</small></h2>'+xpbar()+'<p>Encore '+(25-s.xp%25)+' bonnes réponses pour changer de niveau.</p></div></div></div>'
 }
 function switcherChange(v){$('eleve').value=v;$('eleve').dispatchEvent(new Event('change'));route(0)}
 function editList(){route(4);$('liste').focus();$('liste').scrollIntoView({block:'center'})}
@@ -918,7 +1044,7 @@ function migrate(d){
  if(!Object.keys(d.eleves).length||d.guest)d.guest=initP(d.guest||{},d)
  if(!Object.hasOwn(d.eleves,d.currentEleve||''))d.currentEleve=Object.keys(d.eleves)[0]||''
  for(let k of [...Object.keys(defaultPrefs),'liste','verbes','splitWords','tensConj'])delete d[k]
- d.version='3.0'
+ d.version='3.1'
  return d
 }
 function currentP(){return store.currentEleve?store.eleves[store.currentEleve]:store.guest}
@@ -930,6 +1056,7 @@ if(!store.version&&storageOK){
 }
 migrate(store)
 function syncProfile(){
+ group=0;fitting31={};season31=1;category31=-1;onlyMine=false;trial=null
  stopAudioTimers();delArmed=clearArmed=false
  $('delEleveBtn').textContent='🗑️ Supprimer';$('suiviClearBtn').textContent="Effacer l’historique de cet élève"
  $('setupStatus').textContent=$('ocrStatus').textContent=$('listenStatus').textContent=''
