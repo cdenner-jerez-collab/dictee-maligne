@@ -105,6 +105,25 @@ label.book25 input{width:22px;height:22px;accent-color:#078e78;flex:none}
 .col31 .piece b{line-height:1.15}.col31 .rack h2{margin-bottom:0}
 @media(max-width:720px){.col31 .stage{height:clamp(140px,22vh,210px)}.col31 .mirror{margin-bottom:10px}.next31{font-size:13px;padding:5px 9px}.next31 svg{width:29px}.sets31{display:grid;grid-template-columns:1fr 1fr}.sets31 button{font-size:14px;padding:8px}.col31 .action h3{font-size:15px;flex:1}.filters31 select{font-size:15px;width:50%}.col31 .piece svg{height:82px}.col31 .rack>.row:first-child{display:none}.sub31 small{font-size:13px}.col31 .action{min-height:50px;flex-wrap:nowrap}.col31 .action button{font-size:14px;padding:8px}.col31 .piece{scroll-margin:315px 0 100px}}
 .clearFit31{position:absolute;top:10px;right:10px;font-size:14px;color:#20465b;background:#fffe;padding:7px 10px;border-radius:20px}.col31 .stage small{font-weight:750}.col31 .action{background:white}
+#week32,.coach32,.states32{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#week32>div,.states32 span{flex:1 1 105px;background:#f1f5fe;color:#354971;border-radius:13px;padding:10px;font-size:14px}
+#week32 span,.memo32 small,.remind32 small{display:block;font-weight:600;font-size:13px;opacity:.86}
+#week32 .today32{background:#d9faee;outline:2px solid #35b38b}
+.coach32{margin:16px auto;max-width:920px;gap:14px}
+.remind32{flex:1 1 270px;display:flex;align-items:center;text-align:left;gap:12px;padding:14px 16px;color:#234871;border-radius:20px;background:#e1f3ff;border:2px solid #acd9fd;box-shadow:0 4px #acd9fd;font:inherit;font-weight:850;cursor:pointer}
+.remind32:hover{filter:brightness(.97)}
+.remind32 b,.remind32 strong{font-size:26px}
+.remind32 span,.line32 div{flex:1;min-width:0;overflow-wrap:anywhere}
+.remind32 svg{width:28px;height:28px}
+.prep32{background:#f2ecff;border-color:#d6c6fb;box-shadow:0 4px #d6c6fb;color:#523695}
+.memo32{margin:14px auto;max-width:100%;text-align:left}
+.memo32 p{font-size:15px;line-height:1.45}
+.states32 span{flex-basis:160px;font-weight:700}
+.states32 b{float:right}
+.memo32 summary{cursor:pointer;font-weight:800;padding:14px 0}
+.line32{display:flex;gap:10px;padding:12px 0;border-top:1px solid #dee5ef;font-size:14px;align-items:center}
+.line32 strong{width:110px;text-align:right;color:#3756ad}
+@media(max-width:550px){.line32{flex-wrap:wrap}.line32 div{flex-basis:100%}.line32 strong{margin-left:auto;width:auto}.states32 span{flex-basis:135px;font-size:13px}}
 </style></head><body>
 <header><div id="bar"></div></header>
 <div class="wrap"><div id="lobby"></div><div id="dresser"></div><div id="stats"></div>
@@ -149,6 +168,8 @@ label.book25 input{width:22px;height:22px;accent-color:#078e78;flex:none}
 
       </div><div class="card"><h2>Mes dictées</h2><div class="actions25"><button onclick="shelf()" id="shelfBtn">Bibliothèque</button><button onclick="newBook()">＋ Nouvelle liste</button></div>
 <label for="bookName">Titre de la dictée</label><input id="bookName" maxlength="60" oninput="renameBook(this)" onchange="this.value=book().name"><div class="help">Enregistrement automatique sur cet appareil.</div>
+<label for="deadline32">Date de la dictée (facultative)</label><input id="deadline32" type="date" onchange="dateChange32()">
+<div class="help">Choisis une date pour préparer cette liste en cinq jours. Chaque jour, retrouve ton activité sur l’accueil.</div><div id="week32"></div>
 <label for="liste">Liste à étudier (un mot ou une phrase par ligne)</label>
       <textarea id="liste" placeholder="chapeau
 tortue
@@ -223,7 +244,7 @@ dormir"></textarea>
       <div class="check-row"><input type="checkbox" id="ex-chasse" checked><div><div class="t">Chasse à l'erreur</div><div class="d">uniquement pour les mots dont les propositions ont été préparées</div></div></div>
       <div class="check-row"><input type="checkbox" id="ex-mystere" checked><div><div class="t">Mot mystère</div><div class="d">indices progressifs (nombre de lettres, première syllabe…) à découvrir avant d'écrire le mot</div></div></div>
       <div class="check-row"><input type="checkbox" id="ex-famille"><div><div class="t">Mots de la même famille</div><div class="d">nécessite une ligne « mot &gt; dérivé1, dérivé2 » dans la liste</div></div></div>
-      <div class="check-row"><input type="checkbox" id="adaptive" checked><div><div class="t">Révision intelligente 🧠</div><div class="d">Un mot est maîtrisé après deux jours distincts de réussite écrite exacte, sans indice supplémentaire, en mot mystère ou en phrase à trous saisie. Une erreur relance ce suivi. Les exercices de reconnaissance restent disponibles.</div></div></div>
+      <div class="check-row"><input type="checkbox" id="adaptive" checked><div><div class="t">Révision intelligente 🧠</div><div class="d">Donne la priorité aux mots à revoir et espace les mots maîtrisés. Les rappels du jour restent accessibles même si cette option est désactivée.</div></div></div>
     </details><div class="row"><button class="btn-main" id="startBtn">Commencer la séance ▸</button>
       <button class="btn-ghost" onclick="previewSheet()">Bilan lu par un adulte</button><button class="btn-ghost" id="suiviBtn" type="button">📊 Suivi</button>
     </div>
@@ -268,7 +289,7 @@ dormir"></textarea>
 
 <dialog id="panel25" aria-labelledby="dialogTitle"><div class="row between"><h2 id="dialogTitle"></h2><button class="light" onclick="$('panel25').close()" aria-label="Fermer">✕</button></div><div id="dialogBody"></div></dialog>
 <input type="file" id="oneFile" accept=".json,application/json" hidden>
-<footer class="footer">Dictée Maligne 3.1 · Chloé Denner-Jerez</footer>
+<footer class="footer">Dictée Maligne 3.2 · Chloé Denner-Jerez</footer>
 
 <script>
 const groups=['Chapeaux','Vêtements','Lunettes','Accessoires']
@@ -708,12 +729,189 @@ function wear28(){
  if(!reward||!s.closet.includes(reward.key))return
  s.look[reward.g]=reward.i;group=reward.g;category31=group;season31=coll31.get(reward.key)||0;onlyMine=false;saveStore();$('panel25').close();route(2)
 }
+const levels32=['Nouveau','À découvrir','En apprentissage','En consolidation','Maîtrisé','Expert']
+const dots32=['⚪','🔴','🟠','🟡','🟢','💎']
+const dayMs32=86400000
+function date32(n,long=false){
+ return new Date(n*dayMs32).toLocaleDateString('fr-FR',{weekday:long?'long':'short',month:long?'long':'short',day:'numeric',timeZone:'UTC'})
+}
+function deadline32(b){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(b.examDate||''))return null
+ const v=Date.parse(b.examDate+'T00:00:00Z')/dayMs32
+ return Number.isInteger(v)?v:null
+}
+function row32(k,p=currentP()){return Object.hasOwn(p.mastery||{},k)?p.mastery[k]:null}
+function state32(row){
+ if(!row)return 0
+ if(row.days?.length>=2)return row.expert?5:4
+ if(row.days?.length)return 3
+ if(row.guided||(!row.lastMiss&&row.ok))return 2
+ return row.ko?1:0
+}
+function due32(row){
+ if(!row)return null
+ if(Number.isInteger(row.next))return row.next
+ const last=row.days?.at(-1)
+ return last!=null?last+(row.days.length>=2?3:1):dayNumber()
+}
+function memoryKey32(ex){
+ const a=ex.item
+ if(a.kind==='conj')return low(a.text)
+ if(a.kind==='phrase'&&['flash','oral25'].includes(ex.type))return low(a.text)
+ return low(a.target||a.text)
+}
+function autonomous32(ex){
+ return ex.type==='oral25'||ex.type==='mystere'||(ex.type==='phrase'&&ex.typed)
+}
+function bumpMastery(ex,ok){
+ const p=player(),m=p.mastery??={},k=memoryKey32(ex),d=dayNumber()
+ let row=row32(k,p)
+ if(!row){row={ok:0,ko:0,days:[]};Object.defineProperty(m,k,{value:row,enumerable:true,writable:true,configurable:true})}
+ row.days??=[]
+ const previous=row.lastSeen??row.days.at(-1),due=due32(row)
+ row.lastSeen=d
+ if(ex.item.kind==='conj'){row.inf=ex.item.inf;row.tense=ex.item.tense;row.text=ex.item.text}
+ if(!ok){
+ row.ko++;row.days=[];row.lastMiss=d;row.next=d+1;row.expert=false;row.guided=false;row.stage=0;return
+ }
+ row.ok++
+ const independent=autonomous32(ex)&&ex.exact===true&&!ex.helped
+ if(!independent){
+ row.guided=true
+ if(autonomous32(ex)&&row.days.at(-1)!==d){
+ row.days=[];row.stage=0;row.expert=false;row.next=d+1
+ }else if(!row.days.length)row.next=d+1
+ return
+ }
+ if(row.lastMiss===d||row.days.at(-1)===d){row.guided=true;return}
+ if(row.days.length>=2&&due>d)return
+ let stage=row.stage??Math.min(2,row.days.length)
+ if(stage>=2&&previous!=null&&d-previous>=7)row.expert=true
+ row.days=[...row.days,d].slice(-2)
+ row.stage=row.expert?Math.min(5,Math.max(4,stage+1)):Math.min(3,stage+1)
+ row.guided=false
+ row.next=d+[0,1,3,7,14,30][row.stage]
+}
+function isMastered(k,m){return state32(m[k])>=4}
+function isWeak(k,m){return [1,2].includes(state32(m[k]))}
+function entries32(books=currentP().books){
+ const p=currentP(),by=new Map(),d=dayNumber()
+ for(const b of books){
+ if(b.archived)continue
+ const add=(text,context=null)=>{
+ const k=low(text),r=row32(k,p),st=state32(r),due=due32(r)
+ if(by.has(k)){if(context)by.get(k).context=context;return}
+ by.set(k,{k,text,st,due,context,ready:due!==null&&due<=d,source:b.name})
+ }
+ const data=parseInput(b.liste,b.splitWords)
+ for(const a of data.items){
+ add(a.text)
+ if(a.kind==='phrase')add(a.target,a)
+ }
+ for(const f of data.families)for(const w of [f.base,...f.derived])add(w)
+ if(grades.indexOf(p.prefs.niveau)>1&&b.verbes){
+ const verbs=new Set(getVerbes(b.verbes))
+ for(const r of Object.values(p.mastery||{}))if(r?.inf&&r.tense===b.tensConj&&verbs.has(r.inf)&&typeof r.text==='string')add(r.text)
+ }
+ }
+ return [...by.values()].sort((a,b)=>(a.due??Infinity)-(b.due??Infinity)||a.st-b.st||a.text.localeCompare(b.text,'fr'))
+}
+function review32(x){
+ if(x.context){
+ const a=x.context
+ return {type:'phrase',item:a,target:a.target,typed:true,blanked:a.text.slice(0,a.start)+'_____'+a.text.slice(a.start+a.target.length)}
+ }
+ return {type:'oral25',item:{kind:'word',text:x.text}}
+}
+function reviewDue32(){
+ const q=entries32().filter(x=>x.ready).map(review32)
+ if(!q.length){dialog25('Rappels à jour','Bravo ! Aucun rappel en attente.');return}
+ launch25('spaced',q,'Rappels du jour')
+}
+function adaptQueue(q){
+ const kept=q.filter(ex=>{
+ const row=row32(memoryKey32(ex))
+ return !row||state32(row)<4||due32(row)<=dayNumber()
+ })
+ if(!kept.length)return null
+ const boosted=kept.filter(ex=>isWeak(memoryKey32(ex),currentP().mastery||{})&&ex.type!=='flash')
+ return interleave(kept.concat(boosted.map(ex=>copyData(ex)))).sort((a,b)=>rank29(a,{})-rank29(b,{}))
+}
 function rank29(ex,t){
  if(t.demo||!prefs().adaptive)return 0
- const p=currentP(),key=exoKey(ex),m=p.mastery||{}
- if(isMastered(key,m))return 45
- if(p.hard?.includes(ex.item.text)||isWeak(key,m))return -7
- return 0
+ const p=currentP(),key=memoryKey32(ex),row=row32(key),st=state32(row)
+ if(!row)return 0
+ if(due32(row)<=dayNumber())return autonomous32(ex)?-26:-10
+ if(st>=4)return 55
+ if(st===3)return 16
+ if(p.hard?.includes(ex.item.text)||st===1)return ['syllabe','lettres','lettresSyl','flash'].includes(ex.type)?-9:-4
+ return st===2&&autonomous32(ex)?-6:0
+}
+const week32=['Révision express','Dictée blanche','Rappel de mémoire','Construction des mots','Découverte']
+const tasks32=['Revois jusqu’à cinq mots fragiles avant ta dictée.','Écris toute la liste sans indice. Reprends tes erreurs après le bilan.','Écoute, puis écris sans regarder le modèle.','Reconstruis les mots et complète les phrases.','Observe les mots avant de les écrire.']
+function phase32(b=book()){
+ const n=deadline32(b)
+ return n===null?null:n-dayNumber()
+}
+function dateChange32(){
+ book().examDate=$('deadline32').value
+ saveStore();planCache.delete(currentP());calendar32()
+}
+function calendar32(){
+ const n=deadline32(book())
+ $('week32').innerHTML=n===null?'':week32.map((x,i)=>'<div class="'+(i===phase32()?'today32':'')+'"><span>'+date32(n-i)+'</span><b>'+x+'</b></div>').reverse().join('')
+}
+function coach32(){
+ const entries=entries32(),count=entries.filter(x=>x.ready).length,phase=phase32(),show=phase!==null&&phase>=0&&phase<=4
+ if(!count&&!show)return ''
+ const reminder=count?'<button class="remind32" onclick="reviewDue32()"><b>↻</b><span>Mes rappels du jour<small>'+count+' élément'+(count===1?'':'s')+' à revoir · toutes mes listes actives</small></span><strong>›</strong></button>':''
+ return '<div class="coach32">'+reminder+(show?'<button class="remind32 prep32" onclick="previewPlan32()"><b>'+ico('book')+'</b><span>'+week32[phase]+'<small>'+esc(book().name)+' · '+(phase?'dictée dans '+phase+' jour'+(phase>1?'s':''):'dictée aujourd’hui')+'</small></span><strong>›</strong></button>':'')+'</div>'
+}
+function previewPlan32(){
+ const n=phase32()
+ if(n===null||n<0||n>4)return
+ dialog25(week32[n],'<p>'+tasks32[n]+'</p><button class="primary" onclick="practice32()">Commencer</button><p role="status" id="err25"></p>')
+}
+function practice32(){
+ const n=phase32(),b=book(),data=parseInput(b.liste,b.splitWords)
+ if(n===null||n<0||n>4)return
+ if(n===1){prepare25(true);return}
+ const fail=x=>$('err25').textContent=x
+ if(data.errors.length)return fail(data.errors.join(' '))
+ const items=data.items.slice()
+ for(let f of data.families)for(let text of [f.base,...f.derived])items.push(wordItemFromLine('='+text))
+ if(grades.indexOf(prefs().niveau)>1){
+ const conj=conjItemsFor()
+ if(conj.errs.length)return fail('Vérifie les verbes dans l’espace adulte.')
+ items.push(...conj.items)
+ }
+ const unique=[...new Map(items.map(a=>[a.text,a])).values()]
+ if(!unique.length)return fail('Ajoute une liste dans l’espace adulte.')
+ let q=shuffle(unique).map(a=>{
+ if(n===4)return genFlashExo(a)
+ if(n===3){
+ if(a.kind==='word'&&new Set(a.text).size>1)return genLettresExo(a,prefs().niveau)
+ if(a.kind==='conj')return genTerminaisonExo(a)||genFlashExo(a)
+ if(a.kind==='phrase')return genPhraseExo(a)
+ return genFlashExo(a)
+ }
+ return {type:'oral25',item:a}
+ })
+ if(n===0){
+ const existing=new Set(q.map(memoryKey32))
+ for(const x of entries32([b]))if(!existing.has(x.k)&&x.st>0&&x.st<4)q.push(review32(x))
+ const priority=x=>{const r=row32(memoryKey32(x));return [4,0,1,3,5,6][state32(r)]}
+ q=q.filter(x=>state32(row32(memoryKey32(x)))<4).sort((a,b)=>priority(a)-priority(b)).slice(0,5)
+ if(!q.length){$('dialogBody').innerHTML='<p>Bravo ! Rien de fragile à revoir dans cette liste.</p><button class="primary" onclick="$(\'panel25\').close()">Terminer</button>';return}
+ }
+ launch25('plan',q,week32[n]+' · '+b.name,b.id)
+}
+function dashboard32(){
+ const entries=entries32(),today=dayNumber(),due=entries.filter(x=>x.ready).length
+ if(!entries.length)return '<p>Ajoute des mots dans une liste pour suivre leur mémorisation.</p>'
+ const counts=levels32.map((name,i)=>'<span>'+dots32[i]+' '+name+' <b>'+entries.filter(x=>x.st===i).length+'</b></span>').join('')
+ const line=x=>'<div class="line32"><div><b>'+esc(x.text)+'</b><small>'+esc(x.source)+'</small></div><span>'+dots32[x.st]+' '+levels32[x.st]+'</span><strong>'+(x.due==null?'À commencer':x.ready?'À revoir':x.due===today+1?'Demain':date32(x.due))+'</strong></div>'
+ return '<section class="card memo32"><h2>Mes mots en mémoire</h2><p>'+entries.length+' élément'+(entries.length===1?'':'s')+' · '+due+' à revoir aujourd’hui</p><div class="states32">'+counts+'</div>'+(due?'<button class="primary" onclick="reviewDue32()">Faire mes rappels</button>':'')+'<details><summary>Voir les mots et les prochains rappels</summary>'+entries.map(line).join('')+'</details><p>Deux jours de réussite à l’écrit sans aide donnent le statut Maîtrisé. Pour devenir Expert, réussis un rappel après au moins sept jours sans travailler cet élément.</p></section>'
 }
 function snapshot29(){return JSON.stringify([book(),prefs()])}
 function reset29(){
@@ -796,7 +994,7 @@ function home(){
 refreshEleveSel()
 let lines=listLines(),names=Object.keys(store.eleves)
 $('lobby').innerHTML='<div class="between row greeting"><b>Bonjour'+(store.currentEleve?', '+esc(store.currentEleve):'')+' !</b><div class="row">'+(names.length?'<select aria-label="Changer de profil" id="switcher" onchange="switcherChange(this.value)">'+$('eleve').innerHTML+'</select>':'<button class="light" onclick="route(4);$(\'newEleveBtn\').click()">'+ico('user')+' Mon profil</button>')+'</div></div>'+
-map26()+
+coach32()+map26()+
 modes25()+'<div class="dashboard"><div><div class="card"><h2><span class="book">'+ico('book')+'</span>'+(lines.length?esc(book().name):'Liste découverte')+'<button class="light" onclick="shelf(true)">'+ico('book')+'Changer'+'</button></h2><div class="words">'+(lines.length?lines:example()).slice(0,8).map(x=>'<span>'+esc(/\s|>/.test(x)?x.replaceAll('*',''):wordItemFromLine(x.replaceAll('*','')).text)+'</span>').join('')+(lines.length>8?'<span>+ '+(lines.length-8)+'</span>':'')+'</div><p>'+(lines.length?'« Changer » sélectionne une autre liste pour la séance libre et le bilan.':'Ajoute tes propres mots dans l’espace adulte.')+'</p></div><button class="card mascotCard" onclick="route(2)">'+bird()+'<div><h2>Habille Pixel</h2><small>'+s.closet.length+' / '+stock.flat().length+' articles · Nouvel An et sports d’hiver</small></div><b>›</b></button></div><div>'+week()+'<div class="card"><h2>'+gold+' Niveau '+(1+Math.floor(s.xp/25))+'<small>'+s.xp%25+' / 25</small></h2>'+xpbar()+'<p>Encore '+(25-s.xp%25)+' bonnes réponses pour changer de niveau.</p></div></div></div>'
 }
 function switcherChange(v){$('eleve').value=v;$('eleve').dispatchEvent(new Event('change'));route(0)}
@@ -827,7 +1025,7 @@ function remember25(ex,ok){
  if(demo25)return
  const p=currentP(),hard=difficult(p),w=ex.item.text
  if(!ok&&!hard.includes(w))hard.push(w)
- if(ok&&ex.exact&&!ex.helped){const target=ex.type==='mystere'?ex.word:ex.type==='phrase'?ex.item.target:w;p.hard=hard.filter(x=>x!==target)}
+ if(ok&&ex.exact&&!ex.helped&&autonomous32(ex)){const target=ex.type==='mystere'?ex.word:ex.type==='phrase'?ex.item.target:w;p.hard=hard.filter(x=>x!==target)}
 }
 function modes25(){
  const n=difficult().length
@@ -942,7 +1140,7 @@ function printSheet(){
 
 function stats(){
 let profile=player(),h=profile.history||[]
-$('stats').innerHTML='<h1>Mes progrès</h1><div class="dashboard"><div class="card"><h2>Mes séances</h2>'+ (h.length?h.slice(-10).reverse().map(v=>'<div class="record"><b>'+esc(v.date)+(v.title?' · '+esc(v.title):'')+' · '+Number(v.score)+' / '+Number(v.total)+'</b><p>'+(v.missed.length?'À revoir · '+v.missed.map(esc).join(', '):'Sans faute !')+'</p></div>').join(''):'<p>Termine une séance pour voir tes résultats.</p>')+'<button class="primary" onclick="begin()">Jouer</button></div><div>'+week()+'<div class="card"><h2>Niveau '+(1+Math.floor(s.xp/25))+'</h2>'+xpbar()+'<p>'+s.xp+' bonnes réponses en tout. Une étoile par réussite et un niveau tous les 25 succès.</p></div></div></div>'
+$('stats').innerHTML='<h1>Mes progrès</h1>'+dashboard32()+'<div class="dashboard"><div class="card"><h2>Mes séances</h2>'+ (h.length?h.slice(-10).reverse().map(v=>'<div class="record"><b>'+esc(v.date)+(v.title?' · '+esc(v.title):'')+' · '+Number(v.score)+' / '+Number(v.total)+'</b><p>'+(v.missed.length?'À revoir · '+v.missed.map(esc).join(', '):'Sans faute !')+'</p></div>').join(''):'<p>Termine une séance pour voir tes résultats.</p>')+'<button class="primary" onclick="begin()">Jouer</button></div><div>'+week()+'<div class="card"><h2>Niveau '+(1+Math.floor(s.xp/25))+'</h2>'+xpbar()+'<p>'+s.xp+' bonnes réponses en tout. Une étoile par réussite et un niveau tous les 25 succès.</p></div></div></div>'
 }
 
 const VOWELS = "aeiouyàâäéèêëïîôöùûüœ";
@@ -1015,7 +1213,7 @@ let store = {};
 try{ store = storageOK ? (JSON.parse(localStorage.getItem(STORE_KEY)) || {}) : {}; }catch(e){ store = {}; }
 function uid25(){return Date.now().toString(36)+Math.random().toString(36).slice(2)}
 const defaultPrefs={niveau:'CP',sessLen:'30',adaptive:true,voiceName:'',rate:0.9,opts:{},rules:{},hints:'normal'}
-const defaultList={name:'Ma première dictée',liste:'',verbes:'',splitWords:false,tensConj:'present',archived:false}
+const defaultList={examDate:'',name:'Ma première dictée',liste:'',verbes:'',splitWords:false,tensConj:'present',archived:false}
 const copyData=x=>JSON.parse(JSON.stringify(x))
 function pickData(obj,defaults){
  let result=copyData(defaults)
@@ -1044,7 +1242,7 @@ function migrate(d){
  if(!Object.keys(d.eleves).length||d.guest)d.guest=initP(d.guest||{},d)
  if(!Object.hasOwn(d.eleves,d.currentEleve||''))d.currentEleve=Object.keys(d.eleves)[0]||''
  for(let k of [...Object.keys(defaultPrefs),'liste','verbes','splitWords','tensConj'])delete d[k]
- d.version='3.1'
+ d.version='3.2'
  return d
 }
 function currentP(){return store.currentEleve?store.eleves[store.currentEleve]:store.guest}
@@ -1072,7 +1270,7 @@ function restore(){
  $('liste').value=b.liste;$('verbes').value=b.verbes;$('tensConj').value=b.tensConj
  $('splitWords').checked=b.splitWords;$('adaptive').checked=p.adaptive;$('hints25').value=p.hints
  $('rateSel').value=p.rate;rateLabel()
- $('bookName').value=b.name
+ $('bookName').value=b.name;$('deadline32').value=b.examDate||'';calendar32()
  $('shelfBtn').textContent='Bibliothèque · '+currentP().books.length
 }
 function hintChange(){prefs().hints=$('hints25').value;saveStore()}
@@ -2282,24 +2480,6 @@ function missLabel(ex){
  return ex.type==='flash'?ex.item.text:ex.item.target||ex.item.text
 }
 function masteryOf(){return player().mastery||{}}
-function bumpMastery(ex,ok){
- let m=player().mastery??={},k=exoKey(ex),row=Object.hasOwn(m,k)?m[k]:{ok:0,ko:0}
- if(!Object.hasOwn(m,k))Object.defineProperty(m,k,{enumerable:true,writable:true,value:row})
- row.days??=[]
- if(!ok){row.ko++;row.days=[];row.lastMiss=dayNumber();return}
- row.ok++
- if((ex.type==='mystere'||ex.typed)&&!ex.helped&&ex.exact&&row.lastMiss!==dayNumber()&&!row.days.includes(dayNumber()))row.days=[...row.days,dayNumber()].slice(-2)
-}
-function isMastered(k,m){return m[k]?.days?.length>=2}
-function isWeak(k,m){return !isMastered(k,m)&&m[k]?.ko>0}
-function adaptQueue(q){
- const m=masteryOf()
- let kept=q.filter(ex=>!isMastered(exoKey(ex),m))
- if(!kept.length)return null
- let boosted=kept.filter(ex=>isWeak(exoKey(ex),m)&&ex.type!=='flash')
- return interleave([...kept,...boosted.map(ex=>({...ex}))])
-}
-
 /* ---------- Moteur de séance ---------- */
 let queue=[], qi=0, score=0, missedItems=[], streak=0, flashTimer=null, flashInterval=null, sessionWords=[];
 const scrSetup=document.getElementById('screen-setup'), scrExo=document.getElementById('screen-exercise'), scrRes=document.getElementById('screen-results'), scrSuivi=document.getElementById('screen-suivi');
@@ -2389,14 +2569,9 @@ function showSuivi(){
     el.history.forEach(h=>h.missed.forEach(w=>counts[w]=(counts[w]||0)+1));
     const worst=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8);
     const statsHtml = worst.length? '<label>Mots les plus souvent ratés</label><div class="tiles">'+worst.map(([w,c])=>`<span class="tile">${esc(w)} ×${c}</span>`).join('')+'</div>' : '';
-    const mas = el.mastery||{};
-    const masteredK = Object.keys(mas).filter(k=>isMastered(k,mas));
-    const weakK = Object.keys(mas).filter(k=>isWeak(k,mas));
-    const masHtml = (masteredK.length? '<label>Mots maîtrisés (plus proposés 🧠)</label><div class="tiles">'+masteredK.slice(0,12).map(k=>`<span class="tile">${esc(k)}</span>`).join('')+'</div>' : '') +
-      (weakK.length? '<label>En difficulté (proposés plus souvent)</label><div class="tiles">'+weakK.slice(0,12).map(k=>`<span class="tile">${esc(k)}</span>`).join('')+'</div>' : '');
-    detail = `<label style="margin-top:18px;">Détail — ${esc(name)}</label>${rows}${statsHtml}${masHtml}`;
+    detail = `<label style="margin-top:18px;">Détail — ${esc(name)}</label>${rows}${statsHtml}`;
   }
-  zone.innerHTML = `<label style="margin-top:0;">Vue classe</label>${classRows}${detail}`;
+  zone.innerHTML = dashboard32()+`<label style="margin-top:0;">Vue classe</label>${classRows}${detail}`;
 }
 function recordSession(){
   const e=player();e.history??=[];

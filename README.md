@@ -1,14 +1,14 @@
 # 🦊 Dictée Maligne · Le terrier de Pixel
 
-**Du CP au CM2 • Version 3.1 • Créée par Chloé Denner-Jerez**
+**Du CP au CM2 • Version 3.2 • Créée par Chloé Denner-Jerez**
 
 Préparez une dictée à partir des mots de la classe. L’élève écoute, reconstitue et écrit les mots, puis retrouve ses progrès et habille Pixel avec les étoiles gagnées. L’application fonctionne dans un navigateur, en classe ou à la maison, sans création de compte en ligne.
 
 [Ouvrir Dictée Maligne](https://cdenner-jerez-collab.github.io/dictee-maligne/) · [Voir les nouveautés](CHANGELOG.md)
 
-## Installer la version 3.1
+## Installer la version 3.2
 
-Avant de mettre le site à jour, ouvrez **Espace adulte → Sauvegardes → Exporter** et conservez le fichier JSON. Sur le même site et dans le même navigateur, la migration se fait à la première ouverture. Les bibliothèques, les réglages et les tenues des versions 2.5 et 3.0 sont repris. Pour une ancienne sauvegarde 2.2, chaque profil reçoit une copie indépendante de la liste et des réglages précédents. Les résultats, les acquis, les étoiles et les tenues sont conservés. Une copie de précaution des anciennes données peut aussi rester dans le stockage local du navigateur.
+Avant de mettre le site à jour, ouvrez **Espace adulte → Sauvegardes → Exporter** et conservez le fichier JSON. Sur le même site et dans le même navigateur, la migration se fait à la première ouverture. Les bibliothèques, les réglages et les tenues des versions 2.5, 3.0 et 3.1 sont repris. Pour une ancienne sauvegarde 2.2, chaque profil reçoit une copie indépendante de la liste et des réglages précédents. Les résultats, les acquis, les étoiles et les tenues sont conservés. Une copie de précaution des anciennes données peut aussi rester dans le stockage local du navigateur.
 
 Pour changer de site ou d’appareil, importez le fichier JSON dans **Sauvegardes**. Cette action remplace toutes les données du navigateur de destination. Pour ajouter une seule liste, utilisez plutôt **Bibliothèque → Importer une liste**.
 
@@ -138,7 +138,40 @@ Par défaut, l’application vérifie la casse, les accents et la ponctuation. D
 
 **Une réponse acceptée avec tolérance peut rapporter un point sans valider la maîtrise.** L’application affiche alors la forme attendue.
 
-Avec **Révision intelligente**, les difficultés reviennent plus souvent et les cibles maîtrisées sont écartées. La maîtrise demande deux réussites écrites exactes, sans indice supplémentaire, sur deux jours distincts, en **Mot mystère** ou en **Phrase à trous** avec saisie. Un choix dans un QCM ne compte pas pour ces deux validations.
+## Espacer les révisions
+
+Sur l’accueil, **Mes rappels du jour** apparaît quand au moins un élément arrive à échéance. Le bouton regroupe les listes non archivées de l’élève et dédoublonne les entrées identiques. Une phrase entière et le mot à retrouver dans cette phrase sont évalués séparément. Les formes conjuguées apparaissent au fil du travail sur les verbes du temps sélectionné, à partir du CE2. Le mode découverte sans liste ne modifie pas les acquis.
+
+Dans **Progrès → Mes mots en mémoire**, ouvrez **Voir les mots et les prochains rappels**. Le même tableau est accessible dans **Suivi** pour l’élève sélectionné.
+
+| Statut | Ce que l’élève a réussi |
+| --- | --- |
+| ⚪ Nouveau | Aucune tentative enregistrée. |
+| 🔴 À découvrir | Une erreur appelle une reprise. |
+| 🟠 En apprentissage | L’élève a réussi avec un modèle, un choix, une aide ou une tolérance, ou s’est corrigé le jour même. |
+| 🟡 En consolidation | Une première réussite exacte à l’écrit sans aide. |
+| 🟢 Maîtrisé | Deux réussites exactes à l’écrit sans aide sur deux jours distincts. |
+| 💎 Expert | Après la maîtrise, un rappel réussi sans aide après au moins sept jours sans tentative sur cet élément. |
+
+Les validations viennent du mot mystère sans indice supplémentaire, de la phrase à trous saisie ou de l’écriture sous dictée, bilan compris. Un QCM ou une dictée flash ne valide jamais à lui seul la maîtrise. Une erreur remet les validations à zéro et programme une reprise le lendemain.
+
+Les délais choisis pour cette version sont de **1, 3, 7, 14 puis 30 jours** à partir de la dernière validation, selon le stade atteint. Une révision anticipée d’un mot maîtrisé ne fait pas sauter d’étape. Après une absence, les rappels en retard restent disponibles. Les séances respectent la longueur choisie, sauf la dictée bilan complète. S’il reste des rappels, relancez le bouton. Les dates suivent le calendrier de l’appareil. Aucun rappel externe n’est envoyé.
+
+L’option **Révision intelligente** adapte les priorités du parcours et écarte en séance libre les mots maîtrisés avant leur échéance. La désactiver ne supprime ni les acquis ni le bouton de rappel.
+
+## Préparer une dictée sur cinq jours
+
+Dans **Espace adulte**, choisissez la liste, puis renseignez **Date de la dictée** sous son titre. L’accueil propose une activité pour la liste sélectionnée. Pour une dictée le vendredi, voici le programme.
+
+| Jour | Activité |
+| --- | --- |
+| Lundi | Observer le modèle, le cacher et écrire de mémoire. |
+| Mardi | Reconstruire les mots ou compléter les phrases et les formes verbales. |
+| Mercredi | Écouter et écrire sans modèle. |
+| Jeudi | Faire la dictée blanche complète, puis reprendre les erreurs depuis le bilan. |
+| Vendredi | Revoir en priorité les difficultés, dans la limite de cinq éléments non maîtrisés. |
+
+Il s’agit de cinq jours calendaires, week-end compris. L’activité suit la date même si un jour a été manqué. Effacez la date pour retirer cette préparation. Le parcours de Pixel et les rappels restent disponibles.
 
 > **Exemple** — Lundi, Léa écrit « chapeau » correctement deux fois. Cela compte pour une journée. Mardi, elle se trompe puis se corrige. L’erreur remet le compteur à zéro et mardi ne compte pas. Deux réussites exactes sans aide mercredi et vendredi permettent de valider le mot.
 

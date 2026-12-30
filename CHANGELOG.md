@@ -2,6 +2,15 @@
 
 [Retour au guide d’utilisation](README.md) · [Ouvrir l’application](https://cdenner-jerez-collab.github.io/dictee-maligne/)
 
+## 3.2 — Répétition espacée et préparation de la dictée · 30 décembre 2026
+
+- Six statuts par élève, avec les prochaines échéances dans Progrès et Suivi.
+- Rappels des listes non archivées, y compris après plusieurs jours d’absence.
+- Prise en compte de l’écriture autonome en dictée et en bilan. Les choix guidés et la dictée flash ne valident pas la maîtrise.
+- Retour le lendemain après une erreur. Les réussites répétées le même jour ne comptent qu’une fois au maximum.
+- Date facultative par liste et cinq activités de préparation, de la découverte à la révision express.
+- Reprise des validations enregistrées en 3.1. Si aucune date exploitable n’existe pour un élément déjà travaillé, il est proposé dès maintenant.
+
 ## 3.1 — Nouvel An 2027 et Sports d’hiver · 30 décembre 2026
 
 - Passage de 27 à 67 pièces, avec 20 nouveautés par collection.
