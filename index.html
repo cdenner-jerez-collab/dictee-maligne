@@ -84,6 +84,14 @@ finir
 aller
 dormir"></textarea>
         <div class="help">Chaque verbe est conjugué au temps choisi et inséré dans une phrase d'entraînement, avec un complément adapté lorsqu’il est disponible. Les verbes irréguliers courants sont reconnus — vérifiez l'aperçu ci-dessous.</div>
+        <details id="verbShelf" style="border:2px solid #d5e9e5;border-radius:16px;padding:12px;background:#f6fcfb;margin:12px 0">
+          <summary style="cursor:pointer;font-weight:800;color:#116855">Choisir dans le répertoire · <span id="verbCount"></span> verbes</summary>
+          <label for="verbFind">Rechercher un infinitif</label>
+          <input id="verbFind" type="search" autocapitalize="off" autocomplete="off" placeholder="Ex. apercevoir, écrire…" style="width:100%;padding:12px;border:2px solid #b5d8d1;border-radius:12px;font:inherit;font-size:16px">
+          <div class="help" id="verbInfo" aria-live="polite"></div>
+          <div id="verbMatches" style="max-height:230px;overflow:auto;display:flex;flex-wrap:wrap;gap:7px;padding:5px 3px 9px"></div>
+        </details>
+
         <label for="tensConj">Temps de conjugaison travaillé</label>
         <select id="tensConj">
           <option value="present">Présent</option>
@@ -708,7 +716,7 @@ function genTerminaisonExo(item){
   const correct=item.target;
   let stem=forms[0];
   forms.forEach(f=>{ while(!f.startsWith(stem)) stem=stem.slice(0,-1); });
-  let useStem = stem.length>=3 && forms.some(f=>f.slice(stem.length)!==correct.slice(stem.length));
+  let useStem = stem.length>=3 && forms.every(f=>f.length>stem.length) && forms.some(f=>f.slice(stem.length)!==correct.slice(stem.length));
   const pool=[...new Set(useStem? forms.map(f=>f.slice(stem.length)) : forms)].filter(o=>o!==correct && o!==correct.slice(stem.length));
   if(pool.length<2) useStem=false;
   const opts=useStem? forms.map(f=>f.slice(stem.length)) : forms;
@@ -836,6 +844,598 @@ for(const [v,base,prefix] of [['apprendre','prendre','ap'],['comprendre','prendr
 IRREG.vivre.f='vivr';IRREG.naitre.f='naîtr'
 const changes={acheter:'achèt',lever:'lèv',préférer:'préfèr',espérer:'espèr',répéter:'répèt',nettoyer:'nettoi',essayer:'essai',payer:'pai'}
 function known(key){return Object.hasOwn(IRREG,key)||verbs1.has(key)||verbs2.has(key)||verbs3.has(key)}
+const moreComplements={}
+function registerVerb(v,p,f,pp,comp){
+ IRREG[conjKey(v)]={p,f,pp}
+ moreComplements[conjKey(v)]=comp
+}
+for(const line of `apercevoir aperçois aperçois aperçoit apercevons apercevez aperçoivent apercevr aperçu un renard
+décevoir déçois déçois déçoit décevons décevez déçoivent décevr déçu le public
+concevoir conçois conçois conçoit concevons concevez conçoivent concevr conçu un robot
+percevoir perçois perçois perçoit percevons percevez perçoivent percevr perçu un bruit
+acquérir acquiers acquiers acquiert acquérons acquérez acquièrent acquerr acquis une nouvelle compétence
+croire crois crois croit croyons croyez croient croir cru cette histoire
+craindre crains crains craint craignons craignez craignent craindr craint le froid
+peindre peins peins peint peignons peignez peignent peindr peint un paysage
+joindre joins joins joint joignons joignez joignent joindr joint une photo au message
+éteindre éteins éteins éteint éteignons éteignez éteignent éteindr éteint la lumière
+atteindre atteins atteins atteint atteignons atteignez atteignent atteindr atteint le sommet
+conduire conduis conduis conduit conduisons conduisez conduisent conduir conduit un tracteur
+cuire cuis cuis cuit cuisons cuisez cuisent cuir cuit du pain
+battre bats bats bat battons battez battent battr battu un record
+vaincre vaincs vaincs vainc vainquons vainquez vainquent vaincr vaincu la peur du noir
+plaire plais plais plaît plaisons plaisez plaisent plair plu au public
+taire tais tais tait taisons taisez taisent tair tu la vérité
+cueillir cueille cueilles cueille cueillons cueillez cueillent cueiller cueilli des fleurs
+fuir fuis fuis fuit fuyons fuyez fuient fuir fui le danger
+asseoir assieds assieds assied asseyons asseyez asseyent assiér assis la poupée
+mentir mens mens ment mentons mentez mentent mentir menti à Lucas
+bouillir bous bous bout bouillons bouillez bouillent bouillir bouilli d’impatience
+valoir vaux vaux vaut valons valez valent vaudr valu mieux que cela
+résoudre résous résous résout résolvons résolvez résolvent résoudr résolu un problème
+paraître parais parais paraît paraissons paraissez paraissent paraîtr paru en forme
+disparaître disparais disparais disparaît disparaissons disparaissez disparaissent disparaîtr disparu dans le brouillard
+apparaître apparais apparais apparaît apparaissons apparaissez apparaissent apparaîtr apparu sur scène
+soustraire soustrais soustrais soustrait soustrayons soustrayez soustraient soustrair soustrait trois unités
+coudre couds couds coud cousons cousez cousent coudr cousu un bouton
+moudre mouds mouds moud moulons moulez moulent moudr moulu du café
+revoir revois revois revoit revoyons revoyez revoient reverr revu un ami
+prévoir prévois prévois prévoit prévoyons prévoyez prévoient prévoir prévu une sortie
+interdire interdis interdis interdit interdisons interdisez interdisent interdir interdit le passage
+suffire suffis suffis suffit suffisons suffisez suffisent suffir suffi à la tâche
+rompre romps romps rompt rompons rompez rompent rompr rompu le silence
+exclure exclus exclus exclut excluons excluez excluent exclur exclu une hypothèse
+inclure inclus inclus inclut incluons incluez incluent inclur inclus une photo
+conclure conclus conclus conclut concluons concluez concluent conclur conclu une histoire
+élire élis élis élit élisons élisez élisent élir élu un délégué`.split('\n')){
+ const [v,...row]=line.split(' ')
+ registerVerb(v,row.slice(0,6),row[6],row[7],row.slice(8).join(' '))
+}
+for(const line of `joindre re le groupe
+peindre re la porte
+peindre dé un personnage
+construire re la cabane
+conduire pro un son
+conduire repro un dessin
+conduire ré la vitesse
+conduire tra un texte
+conduire intro un personnage
+conduire dé la réponse
+construire dé la tour
+prendre sur un ami
+prendre entre un voyage
+prendre réap une chanson
+mettre re un prix
+mettre trans un message
+mettre ad une erreur
+mettre com une faute
+mettre é un son
+mettre sou une idée
+mettre o un détail
+battre com le dragon
+battre dé du projet
+rompre inter la partie
+venir pré un ami
+venir inter en classe
+venir par au sommet
+venir sur à l’improviste
+tenir ob une médaille
+tenir re un poème
+tenir sou un ami
+tenir main la porte ouverte
+tenir appar à une équipe
+tenir entre le jardin
+tenir con la foule
+tenir dé un record
+courir par la forêt
+courir se un animal
+courir ac au signal
+ouvrir c le livre
+ouvrir rec la boîte
+ouvrir entr la fenêtre
+ouvrir souff de la chaleur
+cueillir ac un ami
+cueillir re de l’eau
+sentir res de la joie
+sentir pres un danger
+dormir en le bébé
+partir re en voyage
+sortir res du tunnel
+lire re la phrase
+écrire réé la phrase
+écrire dé une image
+écrire ins un prénom
+écrire trans une chanson
+connaître re la mélodie
+vivre re un souvenir
+vivre sur à la tempête
+suivre pour le chemin
+dire re la consigne
+envoyer r la balle
+appeler r un ami
+jeter re une proposition
+jeter pro un film
+faire re le calcul
+faire dé un nœud
+faire satis le public`.split('\n')){
+ const [base,pre,...comp]=line.split(' '),model=IRREG[conjKey(base)]
+ const trim=pre==="souff"?3:base==='construire'&&pre==='re'?0:{conduire:3,construire:4,écrire:1,ouvrir:0}[base]||0
+ const join=x=>pre+x.slice(trim)
+ registerVerb(join(base),model.p.map(join),join(model.f),join(model.pp),comp.join(' '))
+}
+for(const line of `accepter une invitation
+accompagner Léa
+accrocher un tableau
+accuser le coup
+admirer la mer
+adorer les fraises
+adresser une lettre à Sami
+afficher une photo
+ajouter une pincée de sel
+allumer la lampe
+amener un ami
+amuser la classe
+annoncer une nouvelle
+approcher de la forêt
+apprécier le spectacle
+arrêter le ballon
+arroser le jardin
+attacher un ruban
+attaquer le château
+attirer les oiseaux
+augmenter le son
+avaler une pomme
+baisser la tête
+balancer les bras
+balayer la cour
+barrer un mot
+bavarder avec Léa
+bercer le bébé
+bloquer la roue
+brosser le poney
+brûler du bois
+casser une branche
+caresser le chat
+changer de direction
+charger le camion
+chasser les mouches
+chausser des bottes
+chauffer de l’eau
+chuchoter à voix basse
+classer les livres
+cligner des yeux
+commander une pizza
+comparer deux nombres
+compléter la phrase
+composer une chanson
+conserver une photo
+consoler un ami
+continuer le voyage
+contrôler le résultat
+corriger la dictée
+coucher le bébé
+couler un bateau en papier
+créer un jeu
+creuser un trou
+croiser un ami
+cueillir des fleurs
+décider de jouer
+décorer la salle
+découper une étoile
+déjeuner à la cantine
+démarrer la course
+déplacer une chaise
+déposer le sac
+détester le bruit
+deviner la réponse
+dîner chez Zoé
+diriger la chorale
+distribuer les cahiers
+diviser par deux
+doubler la mise
+échanger des cartes
+éclairer le chemin
+économiser de l’eau
+écraser une noix
+élever des poules
+embrasser Mamie
+emmener le chien
+empêcher une chute
+employer un mot
+emprunter un livre
+encourager les joueurs
+enlever un manteau
+enseigner le français
+entourer la réponse
+épeler un prénom
+éteindre la lumière
+éviter la flaque
+expliquer la règle
+explorer une grotte
+fabriquer une maquette
+féliciter Inès
+fêter un anniversaire
+filmer le défilé
+flotter sur le dos
+former une équipe
+frapper à la porte
+frotter la table
+geler de froid
+glisser sur la neige
+gonfler un ballon
+gratter la terre
+guider le groupe
+habiller la poupée
+hésiter un instant
+indiquer un chemin
+installer une tente
+inviter un ami
+jardiner avec Paul
+juger la course
+lâcher la corde
+louer un vélo
+manquer le bus
+mélanger la pâte
+mener la danse
+mesurer le segment
+montrer une image
+multiplier par dix
+noter la date
+organiser une fête
+oser parler
+oublier la clé
+pêcher un poisson
+pédaler très vite
+peigner la poupée
+peser la farine
+photographier un papillon
+piquer une tomate avec une fourchette
+pointer une étoile du doigt
+poster une lettre
+pousser la porte
+prêter un livre
+prier en silence
+proposer un jeu
+protéger la nature
+quitter la classe
+ramasser les feuilles
+ramener le chien
+rapporter une balle
+rappeler un ami
+rater le bus
+réaliser un dessin
+rechercher un indice
+recommencer la partie
+reculer de deux pas
+refuser une invitation
+regagner la rive
+rejoindre le groupe
+remercier un ami
+remplacer une pile
+rencontrer une amie
+rentrer à la maison
+réparer le vélo
+repasser une chemise
+reposer le livre
+respirer doucement
+ressembler à Léa
+retrouver le chemin
+réviser une leçon
+réveiller le chat
+risquer de tomber
+saluer les voisins
+sauver un oiseau
+sécher le linge
+sembler en forme
+semer des graines
+séparer les mots
+serrer un lacet
+siffler un air
+signer le cahier
+sonner à la porte
+souffler les bougies
+souligner le verbe
+soulever une pierre
+surveiller la cuisson
+taper dans les mains
+terminer la course
+tirer la corde
+tomber dans la neige
+traverser la rue
+trembler de froid
+tromper le gardien
+utiliser une règle
+vérifier le calcul
+verser du lait
+voler en avion
+voter en classe
+abandonner la partie
+abîmer une feuille
+abriter un chat
+acheter du pain
+additionner trois nombres
+adopter un chien
+affronter le vent
+agiter un drapeau
+aligner les bâtons
+améliorer la recette
+animer un atelier
+apporter le dessert
+arranger un bouquet
+assembler les pièces
+assister au spectacle
+assurer la sécurité
+avertir le voisin
+baigner le bébé
+bâtir une cabane
+blesser un adversaire
+briller sur scène
+briser la glace
+camper au bord du lac
+célébrer la victoire
+cesser de courir
+chercher la sortie
+cocher une case
+collectionner des timbres
+communiquer par gestes
+conseiller un livre
+consulter le dictionnaire
+contourner le lac
+cuisiner une soupe
+danser la valse
+déchirer le papier
+décoller une étiquette
+découvrir un trésor
+défiler dans la rue
+déguster une tarte
+délivrer un message
+déménager en ville
+démonter un jouet
+dépasser le camion
+dépenser un euro
+dessiner un chat
+développer une idée
+distinguer les couleurs
+échouer de peu
+éclater de rire
+écouter la pluie
+effacer le tableau
+égarer une clé
+emballer un cadeau
+enfermer le trésor
+enregistrer un son
+entraîner une équipe
+escalader un mur
+espérer une victoire
+estimer une distance
+étaler la pâte
+étonner la classe
+examiner une plante
+exister en rêve
+exprimer une idée
+fermer la fenêtre
+filer à toute vitesse
+fixer une étagère
+foncer vers le but
+freiner à temps
+fréquenter la bibliothèque
+gagner une médaille
+garer le vélo
+gérer le temps
+gronder le chien
+grouper les objets
+ignorer la réponse
+imprimer la fiche
+imiter un oiseau
+informer les parents
+interroger un témoin
+inventer une histoire
+laisser une trace
+limiter les déchets
+lutter contre le vent
+marquer un but
+marcher dans la forêt
+mémoriser une poésie
+murmurer un prénom
+nager sous l’eau
+naviguer en mer
+observer la lune
+occuper une place
+ordonner les nombres
+participer à la fête
+patiner sur la glace
+penser à demain
+percer un trou
+placer un point
+plier le papier
+plonger dans le lac
+pratiquer le judo
+présenter un projet
+profiter des vacances
+promener le chien
+prononcer un mot
+rassembler les crayons
+récolter des pommes
+récupérer le ballon
+redessiner la carte
+refermer le coffre
+régler le réveil
+remonter la pente
+renverser un verre
+réserver une place
+respecter les règles
+rester ici
+retirer une carte
+retourner au village
+rêver de voyages
+rouler à vélo
+secouer une branche
+souhaiter bonne chance à Léo
+stationner près du parc
+supporter une équipe
+téléphoner à Mamie
+tester le jeu
+transformer la phrase
+transporter un colis
+trouver une solution
+visiter un musée
+vider le sac
+voyager en train
+aborder le sujet
+accorder le verbe
+accumuler des points
+achever le dessin
+adapter la recette
+appliquer une règle
+associer deux images
+avancer un pion
+blaguer avec les copains
+calculer une somme
+cacher le trésor
+colorer le tissu
+compter les étoiles
+confier un secret
+confirmer une réponse
+déclarer la course ouverte
+délacer une chaussure
+démêler les fils
+détruire un mur
+dicter une phrase
+discuter avec Zoé
+échauffer les muscles
+élaborer un plan
+emménager en ville
+entamer un livre
+équiper le bateau
+fouiller le sac
+garder un secret
+grimper à un arbre
+importer une photo
+jouer aux cartes
+lancer le dé
+manipuler les cubes
+manger une poire
+mimer une scène
+parler anglais
+planter un arbre
+porter un sac
+poser une question
+préparer le dîner
+publier un article
+ranger la chambre
+réciter un poème
+regarder le ciel
+relever un défi
+répéter la consigne
+sauter à la corde
+soustraire trois unités
+trier les déchets
+accomplir une mission
+agrandir la carte
+aplatir la pâte
+approfondir une idée
+arrondir le résultat
+atterrir en douceur
+blanchir un mur
+bondir de joie
+choisir une couleur
+désobéir à un ordre
+éblouir le public
+éclaircir un mystère
+élargir le chemin
+enrichir le vocabulaire
+envahir le terrain
+établir une liste
+finir la course
+franchir un obstacle
+garantir la qualité
+grandir vite
+guérir rapidement
+investir du temps
+maîtriser la règle
+munir le vélo de freins
+noircir une page
+nourrir les oiseaux
+obéir à la consigne
+partager un repas
+punir le voleur
+raccourcir une phrase
+rafraîchir la pièce
+ralentir dans le virage
+réagir au signal
+réfléchir en silence
+remplir un verre
+réunir les pièces
+réussir le défi
+rougir de joie
+saisir la balle
+salir le tapis
+sautiller de joie
+unir les forces du groupe
+vieillir doucement
+adoucir la sauce
+affaiblir la défense
+agir avec prudence
+alourdir le sac
+anéantir le sortilège
+applaudir les artistes
+assombrir le ciel du dessin
+bannir les déchets en plastique
+bénir la maison
+définir un mot
+démolir un mur
+désunir le groupe
+divertir la classe
+épaissir la sauce
+étourdir le public
+fournir une réponse
+gravir la montagne
+grossir le trait
+jaunir le papier
+maigrir un peu
+obscurcir la pièce
+rétablir le calme
+rugir comme un lion
+surgir de la forêt
+trahir un secret
+vernir la table
+défendre le château
+dépendre du temps
+détendre les bras
+étendre le linge
+prétendre tout savoir
+tendre la main
+suspendre une étoile
+confondre deux mots
+correspondre avec un ami
+répandre du sable
+fondre en larmes
+mordre une pomme
+tordre un fil
+tondre la pelouse
+interrompre la lecture
+rendre la monnaie
+abaisser le pont
+accélérer le rythme
+aérer la chambre
+analyser la phrase
+approuver le projet
+avouer une erreur
+déplier une carte
+épuiser les réserves
+évacuer la salle
+identifier le sujet
+remarquer un détail
+soulager un ami`.split('\n')){
+ const [v,...comp]=line.split(' ')
+ if(!known(v))(v.endsWith('er')?verbs1:v.endsWith('ir')?verbs2:verbs3).add(v)
+ moreComplements[v]??=comp.join(' ')
+}
+for(const v of ['rentrer','intervenir','parvenir','survenir','repartir','ressortir','apparaître'])ETRE_AUX.add(v)
+const futureChanges=new Set(['élever','employer','ramener','promener','acheter','lever','nettoyer','essayer','payer','amener','balayer','emmener','enlever','épeler','geler','mener','peser','semer','soulever','achever','relever'])
+Object.assign(changes,{accélérer:'accélèr',aérer:'aèr',élever:'élèv',employer:'emploi',ramener:'ramèn',promener:'promèn',récupérer:'récupèr',amener:'amèn',balayer:'balai',emmener:'emmèn',enlever:'enlèv',épeler:'épell',geler:'gèl',mener:'mèn',peser:'pès',semer:'sèm',soulever:'soulèv',achever:'achèv',relever:'relèv',compléter:'complèt',protéger:'protèg',sécher:'sèch',célébrer:'célèbr',gérer:'gèr',régler:'règl'})
+Object.assign(moreComplements,{vivre:'à la campagne',courir:'dans le parc',rire:'de bon cœur',naitre:'à Rennes',sourire:'à Léo',travailler:'en classe',étudier:'les étoiles',bouger:'les bras',crier:'de joie',tourner:'à gauche',goûter:'la soupe',pleurer:'de joie',skier:'en montagne',fleurir:'le balcon'})
+
 function presForms(key,inf){
  if(!known(key))return null
  if(IRREG[key])return IRREG[key].p
@@ -853,7 +1453,7 @@ function conjAt(inf,tense,i){
  let forms=presForms(k,k)
  if(tense==='present')return forms[i]
  if(tense==='futur'){
- let stem=ir?ir.f:k.endsWith('re')?k.slice(0,-1):['acheter','lever','nettoyer','essayer','payer'].includes(k)?changes[k]+'er':k
+ let stem=ir?ir.f:k.endsWith('re')?k.slice(0,-1):futureChanges.has(k)?changes[k]+'er':k
  return stem+EF[i]}
  if(tense==='imparfait'){
  let stem=k==='etre'?'ét':forms[3].slice(0,-3)
@@ -868,6 +1468,7 @@ const AUX_PRES=['ai','as','a','avons','avez','ont'],ETRE_PRES=['suis','es','est'
 const complements={
 etre:'à la maison',avoir:'un vélo',faire:'du vélo',dire:'bonjour',voir:'la mer',savoir:'nager',pouvoir:'jouer',vouloir:'partir',tenir:'un livre',prendre:'le train',mettre:'la table',ouvrir:'la fenêtre',boire:'du lait',ecrire:'une lettre',lire:'un livre',connaitre:'le chemin',devoir:'partir',recevoir:'une lettre',suivre:'le sentier',envoyer:'une carte',appeler:'un ami',jeter:'la balle',aller:'au parc',venir:'à pied',partir:'en voyage',sortir:'du jardin',descendre:'du bus',passer:'à table',devenir:'artiste',revenir:'à midi',retourner:'au parc',monter:'dans le train',entrer:'en classe',arriver:'à midi',rester:'à la maison',tomber:'dans la neige',mourir:'de rire',dormir:'sous la tente',apprendre:'une chanson',comprendre:'la consigne',reprendre:'le jeu',permettre:'à Léo de jouer',promettre:'de revenir',construire:'une cabane',offrir:'un livre',découvrir:'une île',servir:'le dîner',sentir:'le parfum des fleurs',attendre:'le bus',répondre:'à la question',perdre:'la partie',rendre:'le livre',entendre:'un bruit',vendre:'des pommes',
 aimer:'le chocolat',imaginer:'une histoire',dessiner:'une maison',fermer:'la porte',regarder:'la lune',écouter:'la radio',chercher:'un trésor',observer:'les oiseaux',partager:'un gâteau',laver:'la voiture',ranger:'la salle',préparer:'le repas',nommer:'les couleurs',réciter:'une poésie',aider:'un ami',effacer:'le tableau',placer:'les jetons',tracer:'un cercle',lancer:'la balle',habiter:'à Rennes',donner:'un exemple',demander:'le chemin',montrer:'un dessin',raconter:'une histoire',colorier:'une carte',copier:'la phrase',porter:'un sac',apporter:'le pain',emporter:'le goûter',visiter:'un musée',trouver:'une clé',acheter:'du pain',lever:'la main',nettoyer:'la table',préférer:'le bleu',espérer:'gagner',répéter:'la phrase',essayer:'un chapeau',payer:'le repas',laisser:'un mot',attraper:'la balle',toucher:'le mur',planter:'un arbre',inventer:'une histoire',garder:'le secret',oublier:'la clé',poser:'une question',couper:'le pain',cacher:'le trésor',souhaiter:'un bon voyage à Léo',plier:'une feuille',coller:'une image',finir:'le travail',choisir:'un livre',remplir:'le seau',bâtir:'une tour',punir:'le coupable',nourrir:'les oiseaux',fournir:'un effort',réunir:'les équipes',saisir:'la corde',salir:'le tapis',commencer:'le jeu',changer:'de place',compter:'les étoiles',jouer:'au ballon',chanter:'dans la cour',manger:'une pomme'}
+for(const [v,c] of Object.entries(moreComplements))complements[v]??=c
 function conjSentence(inf,tense,pers,word,feminine=false){
  inf=low(inf)
  let verb=conjAt(inf,tense,pers)
@@ -882,7 +1483,32 @@ function conjSentence(inf,tense,pers,word,feminine=false){
  let comp=k==='devenir'&&pers>=3?'artistes':complements[k]
  return {text:intro+verb+(comp?' '+comp:'')+'.',target:verb,start:intro.length,inf,tense,pers}
 }
-function getVerbes(){return [...new Set($('verbes').value.split(/[,;\n]/).map(low).filter(Boolean))]}
+const foldVerb=v=>low(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+const displayVerb=Object.fromEntries(Object.entries(CONJ_ACC).map(([v,k])=>[k,v]))
+const allVerbs=[...new Set([...Object.keys(IRREG),...verbs1,...verbs2,...verbs3])].map(k=>displayVerb[k]||k).sort((a,b)=>a.localeCompare(b,'fr'))
+const verbLookup=new Map(allVerbs.map(v=>[foldVerb(v),v]))
+$('verbCount').textContent=allVerbs.length
+function renderPicker(){
+ if(!$('verbShelf').open)return
+ const q=foldVerb($('verbFind').value),current=new Set(getVerbes())
+ const results=allVerbs.filter(v=>foldVerb(v).includes(q)).sort((a,b)=>Number(foldVerb(b).startsWith(q))-Number(foldVerb(a).startsWith(q)))
+ $('verbInfo').textContent=results.length?results.length+' résultat'+(results.length>1?'s':'')+' · Touchez un verbe pour l’ajouter ou le retirer.':'Aucun résultat. Vous pouvez saisir une phrase complète dans la liste.'
+ $('verbMatches').innerHTML=results.map(v=>'<button type="button" class="light" style="min-height:42px;width:auto;padding:8px 11px;font-size:15px;'+(current.has(v)?'background:#146854;color:white;':'')+'" aria-pressed="'+current.has(v)+'" data-verb="'+esc(v)+'">'+(current.has(v)?'✓ ':'')+esc(v)+'</button>').join('')
+}
+$('verbShelf').addEventListener('toggle',renderPicker)
+$('verbFind').addEventListener('input',()=>{$('verbMatches').scrollTop=0;renderPicker()})
+$('verbMatches').addEventListener('click',e=>{
+ let button=e.target.closest('button[data-verb]')
+ if(!button)return
+ const v=button.dataset.verb,list=new Set(getVerbes())
+ if(list.has(v))list.delete(v);else list.add(v)
+ const ta=$('verbes')
+ ta.value=[...list].join('\n')
+ ta.dispatchEvent(new Event('input',{bubbles:true}))
+ $('verbMatches').querySelector('[data-verb="'+v+'"]')?.focus({preventScroll:true})
+})
+
+function getVerbes(){return [...new Set($('verbes').value.split(/[,;\n]/).map(low).filter(Boolean).map(v=>verbLookup.get(foldVerb(v))||v))]}
 function conjItemsFor(){
  let tense=$('tensConj').value,out=[],errs=[]
  for(let inf of getVerbes()){
@@ -892,9 +1518,10 @@ function conjItemsFor(){
  return {items:out,errs}
 }
 function updateConjPreview(){
+ renderPicker()
  let zone=$('conjPreview'),tense=$('tensConj').value
  let examples=grades.indexOf(niveauSel.value)<2?[]:getVerbes().map(v=>conjSentence(v,tense,2)?.text||'À écrire en phrase complète · '+v)
- zone.textContent=examples.length?'Exemples au '+TENSES[tense]+' · '+examples.join(' / '):''
+ zone.textContent=examples.length?'Exemples '+(tense==='imparfait'?'à l’imparfait':'au '+TENSES[tense])+' · '+examples.join(' / '):''
 }
 
 /* ---------- Révision intelligente : maîtrise par élève ---------- */

@@ -2,6 +2,20 @@
 
 [Retour au guide d’utilisation](README.md) · [Ouvrir l’application](https://cdenner-jerez-collab.github.io/dictee-maligne/)
 
+## 2.2 — 30 décembre 2026
+
+### Répertoire de conjugaison
+
+- Passage de 165 à **650 infinitifs** du CE2 au CM2. Parmi les 485 ajouts figurent *apercevoir*, *percevoir*, *décevoir*, *concevoir*, *prévoir*, *acquérir*, *résoudre* et *peindre*.
+- Ajout d’un répertoire alphabétique dans l’espace adulte pour rechercher, ajouter ou retirer des verbes. La saisie manuelle reste disponible.
+- Reconnaissance des infinitifs saisis sans accents et regroupement des doublons, par exemple `ecrire` et `écrire`. La correction des réponses des élèves conserve ses propres réglages.
+- Ajout de compléments pour contextualiser les exercices. Exemple avec *apercevoir* au présent, « Nous apercevons un renard. »
+- Affichage de formes complètes lorsque le découpage du verbe produirait une terminaison vide.
+
+### Contrôles effectués
+
+Tests automatisés de génération sur les 650 verbes aux quatre temps, de sélection dans le répertoire et des 24 formes d’*apercevoir*. Le contrôle du fonctionnement ne remplace pas une relecture pédagogique de chaque phrase.
+
 ## 2.1 — 28 décembre 2026
 
 ### À vérifier après la mise à jour

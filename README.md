@@ -1,6 +1,6 @@
 # 🦊 Dictée Maligne · Le terrier de Pixel
 
-**Du CP au CM2 • Version 2.1 • Créée par Chloé Denner-Jerez**
+**Du CP au CM2 • Version 2.2 • Créée par Chloé Denner-Jerez**
 
 Préparez une dictée à partir des mots de la classe. L’élève écoute, reconstitue et écrit les mots, puis retrouve ses progrès et habille Pixel avec les étoiles gagnées. L’application fonctionne dans un navigateur, en classe ou à la maison, sans création de compte en ligne.
 
@@ -64,7 +64,11 @@ Si la **Chasse à l’erreur** est indisponible pour certains mots, activez auss
 
 ### Conjugaison
 
-Dans le champ dédié, saisissez un infinitif par ligne, par exemple `chanter`, `finir`, `être` ou `aller`. Choisissez le présent, l’imparfait, le futur ou le passé composé et vérifiez l’aperçu. Le générateur prend en charge **165 verbes**. Pour un verbe non reconnu, saisissez directement une phrase dans la liste, par exemple `Les enfants *dessinent* un arbre.`
+Du **CE2 au CM2**, ouvrez **Choisir dans le répertoire** dans l’espace adulte. Les **650 verbes** sont classés par ordre alphabétique. Saisissez quelques lettres, avec ou sans accents. Touchez un verbe pour l’ajouter, puis touchez-le à nouveau pour le retirer. Vous pouvez aussi coller vos infinitifs, un par ligne.
+
+Pour essayer, sélectionnez `apercevoir`, `recevoir` et `prévoir`. Choisissez le présent, l’imparfait, le futur ou le passé composé. L’aperçu montre un exemple à la troisième personne du singulier. Pendant la séance, l’application choisit une personne pour chaque verbe. Pour les verbes conjugués avec être au passé composé, elle choisit entre il, elle, ils et elles.
+
+Le répertoire propose une forme par personne et par temps. Certaines variantes correctes ne sont donc pas affichées. Si un infinitif manque, retirez-le du champ de conjugaison et écrivez une phrase dans la liste principale, par exemple `Les enfants *feuillettent* un album.`
 
 ## Corriger et suivre les progrès
 
