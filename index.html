@@ -21,13 +21,35 @@ nav{gap:4px}nav button,.meters button,.light,.primary,.btn-main,.btn-ghost,.btn-
 @media print{body>*:not(#printZone){display:none!important}#printZone{display:block;padding:20px;background:white;color:black}#printZone .pw{font-size:1.6rem;font-weight:bold;padding:8px 0;border-bottom:1px dashed #999}}
 @media(max-width:720px){.banner .start{max-width:57%}.stage{border-radius:0}.tabs button{padding:9px 5px}.words span{max-width:100%}.piece{margin-bottom:0}.dashboard .card h2{flex-wrap:wrap}.settings{min-height:40px}.nav-row button{min-height:44px}.action{padding:9px 12px 14px}}.stage small{z-index:1}.fit{width:80%;max-height:100%}.piece.chosen{border-color:#0a9473;box-shadow:0 3px #0a9473;background:#e6fbf3}.tabs .on{background:#08775e;color:white}.opt-btn.correct{box-shadow:0 4px #4fc897}.opt-btn.wrong{box-shadow:0 4px #ea91a2}
 @media(max-width:480px){.logo{display:block;text-align:left;line-height:1.04;flex:0 0 116px;white-space:nowrap;letter-spacing:-.8px}.logo em{display:block}.logo span{float:left}.banner h1{max-width:54%}.buddy{right:1.4%}.hills{transform:scaleX(1.17);transform-origin:70% 50%}.banner h1{text-wrap:balance}.meters{flex-shrink:0}}@media(max-width:360px){#bar{padding:0 7px}.logo{flex-basis:102px;font-size:16px}.logo span{width:35px}.meters button{padding:6px}.banner .start{padding:11px 8px}.banner h1{font-size:26px}}
+#panel25{width:min(510px,94vw);max-height:85dvh;border:0;padding:24px;color:#213e59;background:#fff;border-radius:26px;margin:auto;box-shadow:0 15px 70px #102e4c40;font:inherit;overscroll-behavior:contain}
+#panel25::backdrop{background:#17365585;backdrop-filter:blur(3px)}
+#panel25 h2{margin:0;flex:1}
+.book25,.modes25 button{border:2px solid #e0ebf4;background:#f8fbff;border-radius:16px;padding:12px;margin:12px 0;overflow-wrap:anywhere}
+label.book25{display:flex;align-items:center;gap:12px}
+label.book25 input{width:22px;height:22px;accent-color:#078e78;flex:none}
+.chosen25{background:#ecfcf5;border-color:#65cda8}
+.pick25,.modes25 button{text-align:left;width:100%;font-size:17px}
+.pick25{background:transparent;padding:4px;box-shadow:none}
+.actions25,.modes25{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.actions25 button{background:#e8f2fe;color:#175783;border-radius:12px;font-size:14px;padding:10px;flex:auto}
+.modes25{display:grid;grid-template-columns:repeat(3,1fr);margin:18px 0}
+.modes25 button{background:#fff;margin:0;box-shadow:0 3px #dce8f1;display:flex;align-items:center;gap:12px}
+.modes25 b{display:grid;place-items:center;background:#ffedc5;color:#ad5c00;border-radius:14px;font-size:24px;min-width:44px;height:44px}
+.modes25 button:nth-child(2) b{background:#e7e2ff;color:#7650da}
+.modes25 button:last-child b{background:#d6f7ed;color:#008264}
+.pick25 small,.modes25 small{display:block;color:#56718b;font-size:14px;margin-top:3px;font-weight:600}
+#bookName,#dictInput{width:100%;font-size:18px;padding:12px;border-radius:14px;border:2px solid #cfe0eb}
+#dialogBody{margin-top:15px}
+#dialogBody p{margin:12px 0}
+#missZone .book25{text-align:left}
+@media(max-width:720px){.modes25{grid-template-columns:1fr;gap:9px}.modes25 button{padding:9px 13px}.modes25 small{font-size:13px}.modes25 b{height:39px;min-width:39px}#panel25{padding:17px}}
 </style></head><body>
 <header><div id="bar"></div></header>
 <div class="wrap"><div id="lobby"></div><div id="dresser"></div><div id="stats"></div>
 <div class="storage-warn" id="storageWarn">⚠️ La sauvegarde n'est pas disponible dans cet aperçu (elle fonctionne une fois la page téléchargée et ouverte dans un navigateur). Vous pouvez utiliser l'application normalement, mais listes et scores ne seront pas conservés.</div>
 
   <div id="screen-setup"><h1>Espace adulte</h1>
-<p style="margin-bottom:18px">La liste et les réglages sont communs. Chaque élève garde son propre suivi et son vestiaire sur ce navigateur.</p>
+<p style="margin-bottom:18px">Chaque profil garde ses listes, ses réglages et ses progrès sur ce navigateur.</p>
     <div class="card">
       <label for="eleve">Élève</label>
       <div class="row">
@@ -55,15 +77,17 @@ nav{gap:4px}nav button,.meters button,.light,.primary,.btn-main,.btn-ghost,.btn-
         <option value="CM2">CM2</option>
       </select>
 
-      <label for="sessLen">Longueur de séance</label>
+      <label for="hints25">Indices du mot mystère</label><select id="hints25" onchange="hintChange()"><option value="normal">Progressifs</option><option value="plus">Renforcés · première lettre visible</option><option value="none">Sans indice</option></select><label for="sessLen">Longueur de séance</label>
       <select id="sessLen">
-        <option value="15">Courte — 15 exercices max</option>
+        <option value="10">Express — 10 exercices max</option><option value="15">Courte — 15 exercices max</option>
         <option value="30" selected>Normale — 30 exercices max</option>
         <option value="0">Complète — tous les exercices</option>
       </select>
-      <div class="help">Les séances de 15 et 30 défis respectent cette limite. Si la liste est plus longue, choisissez la séance complète pour tout travailler.</div>
+      <div class="help">La dictée bilan reprend toute la liste. Les autres modes respectent la durée choisie.</div>
 
-      </div><div class="card"><label for="liste">Liste à étudier (un mot ou une phrase par ligne)</label>
+      </div><div class="card"><h2>Mes dictées</h2><div class="actions25"><button onclick="shelf()" id="shelfBtn">Bibliothèque</button><button onclick="newBook()">＋ Nouvelle liste</button></div>
+<label for="bookName">Titre de la dictée</label><input id="bookName" maxlength="60" oninput="renameBook(this)" onchange="this.value=book().name"><div class="help">Enregistrement automatique sur cet appareil.</div>
+<label for="liste">Liste à étudier (un mot ou une phrase par ligne)</label>
       <textarea id="liste" placeholder="chapeau
 tortue
 Le chat dort sur le tapis.
@@ -139,7 +163,7 @@ dormir"></textarea>
       <div class="check-row"><input type="checkbox" id="ex-famille"><div><div class="t">Mots de la même famille</div><div class="d">nécessite une ligne « mot &gt; dérivé1, dérivé2 » dans la liste</div></div></div>
       <div class="check-row"><input type="checkbox" id="adaptive" checked><div><div class="t">Révision intelligente 🧠</div><div class="d">Un mot est maîtrisé après deux jours distincts de réussite écrite exacte, sans indice supplémentaire, en mot mystère ou en phrase à trous saisie. Une erreur relance ce suivi. Les exercices de reconnaissance restent disponibles.</div></div></div>
     </details><div class="row"><button class="btn-main" id="startBtn">Commencer la séance ▸</button>
-      <button class="btn-ghost" id="suiviBtn" type="button">📊 Suivi</button>
+      <button class="btn-ghost" onclick="previewSheet()">Bilan lu par un adulte</button><button class="btn-ghost" id="suiviBtn" type="button">📊 Suivi</button>
     </div>
     <div class="status" id="setupStatus"></div>
   </div>
@@ -180,6 +204,8 @@ dormir"></textarea>
 
 </div>
 
+<dialog id="panel25" aria-labelledby="dialogTitle"><div class="row between"><h2 id="dialogTitle"></h2><button class="light" onclick="$('panel25').close()" aria-label="Fermer">✕</button></div><div id="dialogBody"></div></dialog>
+<input type="file" id="oneFile" accept=".json,application/json" hidden>
 <footer class="footer">Réalisé par Chloé Denner-Jerez</footer>
 
 <script>
@@ -276,9 +302,9 @@ function header(){
 }
 function route(i){
  if(view==='play'&&i===1)return
- if(view==='play'&&qi<queue.length&&!confirm('Quitter la séance ? Tes étoiles sont conservées.'))return
+ if(view==='play'&&qi<queue.length&&!confirm(mode25==='exam'?'Abandonner ce bilan ? Tes réponses ne seront pas enregistrées.':'Quitter la séance ? Tes étoiles sont conservées.'))return
  if(i===1){begin();return}
- stopAudioTimers();trial=null;player()
+ if(i!==4)demo25=false;stopAudioTimers();trial=null;player()
  view=['home','play','shop','stats','adult'][i];document.body.dataset.view=view
  ;[scrSetup,scrSuivi,scrExo,scrRes,$('lobby'),$('dresser'),$('stats')].forEach(el=>el.style.display='none')
  header()
@@ -309,22 +335,152 @@ refreshEleveSel()
 let lines=listLines(),names=Object.keys(store.eleves)
 $('lobby').innerHTML='<div class="between row greeting"><b>Bonjour'+(store.currentEleve?', '+esc(store.currentEleve):'')+' !</b><div class="row">'+(names.length?'<select aria-label="Changer de profil" id="switcher" onchange="switcherChange(this.value)">'+$('eleve').innerHTML+'</select>':'<button class="light" onclick="route(4);$(\'newEleveBtn\').click()">'+ico('user')+' Mon profil</button>')+'</div></div>'+
 '<section class="banner">'+landscape()+'<button class="buddy" aria-label="Habiller Pixel" onclick="route(2)">'+bird()+'</button><div class="pill">'+ico('book')+niveauSel.value+' · Niveau '+(1+Math.floor(s.xp/25))+'</div><h1>Ma dictée du jour</h1><p>'+ (lines.length?'Prêt à retrouver les mots de ta liste ?':'Découvre les mots de la forêt avec Pixel !')+'</p><button class="primary start" onclick="begin()">'+ico('play')+(lines.length?'Commencer':'Essayer une séance')+'</button></section>'+
-'<div class="dashboard"><div><div class="card"><h2><span class="book">'+ico('book')+'</span>'+(lines.length?'Ma liste':'Liste découverte')+'<button class="light" onclick="editList()">'+ico('pen')+(lines.length?'Modifier':'Ma liste')+'</button></h2><div class="words">'+(lines.length?lines:example()).slice(0,8).map(x=>'<span>'+esc(/\s|>/.test(x)?x.replaceAll('*',''):wordItemFromLine(x.replaceAll('*','')).text)+'</span>').join('')+(lines.length>8?'<span>+ '+(lines.length-8)+'</span>':'')+'</div><p>'+(lines.length?'La séance utilise les réglages de l’espace adulte.':'Ajoute tes propres mots dans l’espace adulte.')+'</p></div><button class="card mascotCard" onclick="route(2)">'+bird()+'<div><h2>Habille Pixel</h2><small>'+s.closet.length+' articles dans ton vestiaire</small></div><b>›</b></button></div><div>'+week()+'<div class="card"><h2>'+gold+' Niveau '+(1+Math.floor(s.xp/25))+'<small>'+s.xp%25+' / 25</small></h2>'+xpbar()+'<p>Encore '+(25-s.xp%25)+' bonnes réponses pour changer de niveau.</p></div></div></div>'
+modes25()+'<div class="dashboard"><div><div class="card"><h2><span class="book">'+ico('book')+'</span>'+(lines.length?esc(book().name):'Liste découverte')+'<button class="light" onclick="shelf(true)">'+ico('book')+'Changer'+'</button></h2><div class="words">'+(lines.length?lines:example()).slice(0,8).map(x=>'<span>'+esc(/\s|>/.test(x)?x.replaceAll('*',''):wordItemFromLine(x.replaceAll('*','')).text)+'</span>').join('')+(lines.length>8?'<span>+ '+(lines.length-8)+'</span>':'')+'</div><p>'+(lines.length?'Choisis une autre dictée avec « Changer ».':'Ajoute tes propres mots dans l’espace adulte.')+'</p></div><button class="card mascotCard" onclick="route(2)">'+bird()+'<div><h2>Habille Pixel</h2><small>'+s.closet.length+' articles dans ton vestiaire</small></div><b>›</b></button></div><div>'+week()+'<div class="card"><h2>'+gold+' Niveau '+(1+Math.floor(s.xp/25))+'<small>'+s.xp%25+' / 25</small></h2>'+xpbar()+'<p>Encore '+(25-s.xp%25)+' bonnes réponses pour changer de niveau.</p></div></div></div>'
 }
 function switcherChange(v){$('eleve').value=v;$('eleve').dispatchEvent(new Event('change'));route(0)}
 function editList(){route(4);$('liste').focus();$('liste').scrollIntoView({block:'center'})}
 function example(){return ['cha-peau','re-nard','sa-pin','la-pin','bois']}
 function begin(){
+ demo25=!listLines().length
 route(4);let demo=!listLines().length,smart=$('adaptive').checked,prev=$('liste').value
 if(demo)$('adaptive').checked=false
 if(demo)$('liste').value=example().join('\n')
 $('setupStatus').textContent='';$('startBtn').click()
-if(demo){$('liste').value=prev;$('adaptive').checked=smart}
+if(demo){$('liste').value=prev;$('adaptive').checked=smart;if(view!=='play')demo25=false}
 if(view==='adult')$('setupStatus').scrollIntoView({block:'center'})
 }
+let mode25='normal',sessionTitle='',sessionList='',demo25=false
+function checked25(){return [...$('dialogBody').querySelectorAll('input:checked')].map(e=>Number(e.value))}
+function difficult(p=currentP()){
+ if(!p.hard){
+ p.hard=[]
+ for(const h of p.history)for(let text of h.missed){
+ text=String(text).replace(/ \([^()]*\)$/,'')
+ if(text&&!isMastered(low(text),p.mastery||{})&&!p.hard.includes(text))p.hard.push(text)
+ }
+ }
+ return p.hard
+}
+function remember25(ex,ok){
+ if(demo25)return
+ const p=currentP(),hard=difficult(p),w=ex.item.text
+ if(!ok&&!hard.includes(w))hard.push(w)
+ if(ok&&ex.exact&&!ex.helped){const target=ex.type==='mystere'?ex.word:ex.type==='phrase'?ex.item.target:w;p.hard=hard.filter(x=>x!==target)}
+}
+function modes25(){
+ const n=difficult().length
+ return '<div class="modes25"><button onclick="work25(1)"><b>↻</b><span>Mes mots difficiles<small>'+(n?n+' à revoir':'Aucune erreur à revoir')+'</small></span></button><button onclick="work25(2)"><b>＋</b><span>Je révise<small>Mélanger mes listes</small></span></button><button onclick="work25(3)"><b>✓</b><span>Dictée bilan<small>Correction à la fin</small></span></button></div>'
+}
+function work25(n){
+ let books=currentP().books
+ if(n===1){
+ if(!difficult().length){dialog25('Mes mots difficiles','Bravo ! Tu n’as aucune erreur à revoir pour le moment.');return}
+ launch25('hard',shuffle(difficult()).map(text=>({type:'oral25',item:{text,kind:'word'}})),'Mes mots difficiles')
+ }else if(n===2){
+ let choices=books.map((b,i)=>!b.archived&&(b.liste.trim()||b.verbes.trim())?'<label class="book25"><input type="checkbox" value="'+i+'" checked>'+esc(b.name)+'</label>':'').join('')
+ dialog25('Je révise','<p>Coche les listes à mélanger. Les mots déjà réussis reviennent aussi.</p>'+ (choices?choices+'<button class="btn-main" onclick="prepare25(false)">Lancer la révision</button>':'Ajoute une dictée dans l’espace adulte.')+'<p role="status" id="err25"></p>')
+ }else{
+ dialog25('Dictée bilan','<p><b>'+esc(book().name)+'</b></p><p>Écoute, puis écris chaque mot ou phrase en entier. Tu peux réécouter. Pas d’indice pendant la dictée.</p><p>Les réponses et les étoiles apparaîtront à la fin. Pense aux majuscules et au point des phrases.</p><button class="btn-main" onclick="prepare25(true)">Commencer le bilan</button><p role="status" id="err25"></p>')
+ }
+}
+function prepare25(exam,teacher=false){
+ const books=exam?[book()]:checked25().map(i=>currentP().books[i])
+ const fail=t=>$('err25').textContent=t
+ if(!books.length)return fail('Choisis au moins une liste.')
+ let items=[],families=[],verbsSeen=new Set()
+ for(const b of books){
+ let d=parseInput(b.liste,b.splitWords)
+ if(d.errors.length)return fail(b.name+' · '+d.errors.join(' '))
+ items.push(...d.items);families.push(...d.families)
+ if(grades.indexOf(niveauSel.value)>=2){
+ for(const inf of getVerbes(b.verbes)){
+ const k=inf+'-'+b.tensConj
+ if(verbsSeen.has(k))continue
+ verbsSeen.add(k)
+ const i=b.tensConj==='passe'&&ETRE_AUX.has(conjKey(inf))?shuffle([2,5])[0]:Math.floor(Math.random()*6)
+ const x=conjSentence(inf,b.tensConj,i,null,Math.random()<.5)
+ if(!x)return fail('Vérifie ce verbe dans l’espace adulte · '+inf)
+ items.push({...x,kind:'conj'})
+ }}
+ }
+ let q=[]
+ if(exam){
+ for(const f of families)for(const text of [f.base,...f.derived])items.push({text,kind:'word'})
+ const distinct=[...new Map(items.map(x=>[x.text,x])).values()]
+ q=shuffle(distinct).map(item=>({type:'oral25',item}))
+ }else{
+ const opts={niveau:niveauSel.value,famille:true}
+ for(const k of Object.keys(NIV_DEFAULTS[opts.niveau]))if(k!=='famille')opts[k]=$('ex-'+k).checked
+ const unique=[...new Map(items.map(x=>[JSON.stringify([x.text,x.start,x.kind]),x])).values()]
+ q=buildQueue(unique,families,opts)
+ for(const it of unique)if(!q.some(x=>x.item===it))q.push({type:'oral25',item:it})
+ q=interleave(q)
+ }
+ if(!q.length)return fail('Cette sélection est vide pour ton niveau. Vérifie les listes dans l’espace adulte.')
+ if(teacher){
+ teacherSheet=q
+ dialog25('Lecture par un adulte','<p>Lisez les éléments dans cet ordre. Précisez le sens des homophones et dictez la ponctuation. Gardez cette fiche hors de la vue de l’enfant.</p><ol>'+q.map(x=>'<li>'+esc(x.item.text)+'</li>').join('')+'<div class="actions25"><button onclick="printSheet()">Imprimer la fiche</button></div><button class="btn-main" id="startRead">Lancer ce bilan</button>')
+ $('startRead').onclick=()=>launch25('exam',q,'Bilan · '+book().name,book().id)
+ return
+ }
+ launch25(exam?'exam':'mix',q,(exam?'Bilan · ':'Révision · ')+books.map(b=>b.name).join(' + '),books.length===1?books[0].id:'')
+}
+function launch25(mode,q,title,id=''){
+ $('panel25').close()
+ demo25=false;mode25=mode;sessionTitle=title;sessionList=id
+ queue=mode==='exam'?q:capQueue(q)
+ sessionWords=[...new Set(queue.map(x=>x.item.text))]
+ qi=score=streak=0;missedItems=[]
+ for(const el of [scrSetup,scrSuivi,scrRes,$('lobby'),$('dresser'),$('stats')])el.style.display='none'
+ scrExo.style.display='block';document.body.dataset.view='play';showExercise()
+}
+function oral25(ex){
+ const exam=mode25==='exam',word=ex.item.text,phrase=/\s/.test(word)
+ exoZone.innerHTML='<div class="exo-kind">'+(exam?'Dictée bilan':'Écoute et écris')+'</div><div class="exo-prompt">'+(phrase?'Écris la phrase entière.':'Écris le mot entendu.')+'</div><div class="row" style="justify-content:center;margin:15px 0"><button class="speak-btn" id="listen25" aria-label="Réécouter">🔊</button><button class="speak-btn slow" id="slow25" aria-label="Écouter lentement">🐢</button></div><form id="form25"><input id="dictInput" aria-label="Ta réponse" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"><button class="btn-main" style="margin-top:16px" id="submit25">'+(exam?(qi===queue.length-1?'Voir mon bilan':'Enregistrer et continuer'):'Vérifier')+'</button></form><div class="feedback" role="status" id="feedback25"></div>'
+ $('listen25').onclick=()=>speak(word);$('slow25').onclick=()=>speak(word,true)
+ const input=$('dictInput')
+ input.focus();speak(word)
+ $('form25').onsubmit=e=>{
+ e.preventDefault()
+ if(answered||ex!==queue[qi]||view!=='play')return
+ if(!input.value.trim()){$('feedback25').textContent='Écris une réponse pour continuer.';return}
+ if(!exam){if(written(ex,word,input,$('feedback25'),phrase))$('submit25').disabled=true;return}
+ ex.given=input.value.trim()
+ ex.exact=strictForm(ex.given)===strictForm(word)
+ ex.accepted=normAns(ex.given,phrase)===normAns(word,phrase)
+ answered=true
+ if(++qi<queue.length){showExercise();return}
+ player()
+ for(const entry of queue){
+ if(entry.accepted)score++;else missedItems.push(entry)
+ remember25(entry,entry.accepted)
+ bumpMastery(entry,entry.accepted)
+ }
+ s.stars+=score;s.xp+=score;s.today+=score;saveStore();showResults()
+ }
+}
+function detail25(rows){
+ return rows.map(r=>'<div class="book25"><strong style="color:'+(r.ok?'#147351':'#a94619')+'">'+(r.ok?(r.exact?'✓ Bravo':'✓ Accepté avec tolérance'):'À revoir')+'</strong><div>'+esc(r.given)+'</div>'+(r.exact?'':'<div>Modèle · <b>'+esc(r.word)+'</b></div>')+'</div>').join('')
+}
+function summary25(){return queue.map(x=>({ok:x.accepted,exact:x.exact,given:x.given,word:x.item.text}))}
+let teacherSheet=[]
+function previewSheet(){
+ dialog25('Lecture par un adulte','<p id="err25"></p>')
+ prepare25(true,true)
+}
+function printSheet(){
+ const zone=document.createElement('div')
+ zone.id='printZone'
+ zone.innerHTML='<h2>Dictée bilan · '+esc(book().name)+'</h2><p>Lire dans cet ordre. Dicter la ponctuation et préciser le sens des homophones.</p><ol>'+teacherSheet.map(e=>'<li class="pw">'+esc(e.item.text)+'</li>').join('')+'</ol>'
+ document.body.appendChild(zone)
+ const d=$('panel25')
+ d.close()
+ try{window.print()}finally{zone.remove();d.showModal()}
+}
+
 function stats(){
 let profile=player(),h=profile.history||[]
-$('stats').innerHTML='<h1>Mes progrès</h1><div class="dashboard"><div class="card"><h2>Mes séances</h2>'+ (h.length?h.slice(-10).reverse().map(v=>'<div class="record"><b>'+esc(v.date)+' · '+Number(v.score)+' / '+Number(v.total)+'</b><p>'+(v.missed.length?'À revoir · '+v.missed.map(esc).join(', '):'Sans faute !')+'</p></div>').join(''):'<p>Termine une séance pour voir tes résultats.</p>')+'<button class="primary" onclick="begin()">Jouer</button></div><div>'+week()+'<div class="card"><h2>Niveau '+(1+Math.floor(s.xp/25))+'</h2>'+xpbar()+'<p>'+s.xp+' bonnes réponses en tout. Une étoile par réussite et un niveau tous les 25 succès.</p></div></div></div>'
+$('stats').innerHTML='<h1>Mes progrès</h1><div class="dashboard"><div class="card"><h2>Mes séances</h2>'+ (h.length?h.slice(-10).reverse().map(v=>'<div class="record"><b>'+esc(v.date)+(v.title?' · '+esc(v.title):'')+' · '+Number(v.score)+' / '+Number(v.total)+'</b><p>'+(v.missed.length?'À revoir · '+v.missed.map(esc).join(', '):'Sans faute !')+'</p></div>').join(''):'<p>Termine une séance pour voir tes résultats.</p>')+'<button class="primary" onclick="begin()">Jouer</button></div><div>'+week()+'<div class="card"><h2>Niveau '+(1+Math.floor(s.xp/25))+'</h2>'+xpbar()+'<p>'+s.xp+' bonnes réponses en tout. Une étoile par réussite et un niveau tous les 25 succès.</p></div></div></div>'
 }
 
 const VOWELS = "aeiouyàâäéèêëïîôöùûüœ";
@@ -374,16 +530,16 @@ function speak(text, slow){
     if(!window.speechSynthesis){audioWarning();return}
     const u=new SpeechSynthesisUtterance(text); u.lang='fr-FR';u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))audioWarning()};
     const vs=frVoices();
-    const chosen = vs.find(v=>v.name===store.voiceName) || vs.find(v=>v.localService) || vs[0];
+    const chosen = vs.find(v=>v.name===prefs().voiceName) || vs.find(v=>v.localService) || vs[0];
     if(chosen) u.voice = chosen;
-    u.rate = (store.rate||0.9) * (slow ? 0.72 : 1);
+    u.rate = (prefs().rate||0.9) * (slow ? 0.72 : 1);
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   }catch(e){audioWarning()}
 }
 function refreshVoices(){
   const sel=document.getElementById('voiceSel');
   const vs=frVoices();
-  sel.innerHTML = '<option value="">Voix du système (recommandée)</option>' + vs.map(v=>`<option value="${esc(v.name)}"${store.voiceName===v.name?' selected':''}>${esc(v.name)}</option>`).join('');
+  sel.innerHTML = '<option value="">Voix du système (recommandée)</option>' + vs.map(v=>`<option value="${esc(v.name)}"${prefs().voiceName===v.name?' selected':''}>${esc(v.name)}</option>`).join('');
 }
 try{ speechSynthesis.onvoiceschanged = refreshVoices; }catch(e){}
 
@@ -395,9 +551,133 @@ try{ localStorage.setItem('__dmTest','1'); localStorage.removeItem('__dmTest'); 
 if(!storageOK){ document.getElementById('storageWarn').classList.add('show'); }
 let store = {};
 try{ store = storageOK ? (JSON.parse(localStorage.getItem(STORE_KEY)) || {}) : {}; }catch(e){ store = {}; }
-store.eleves = store.eleves || {};
-store.voiceName = store.voiceName || '';
-store.rate = store.rate || 0.9;
+function uid25(){return Date.now().toString(36)+Math.random().toString(36).slice(2)}
+const defaultPrefs={niveau:'CP',sessLen:'30',adaptive:true,voiceName:'',rate:0.9,opts:{},rules:{},hints:'normal'}
+const defaultList={name:'Ma première dictée',liste:'',verbes:'',splitWords:false,tensConj:'present',archived:false}
+const copyData=x=>JSON.parse(JSON.stringify(x))
+function pickData(obj,defaults){
+ let result=copyData(defaults)
+ for(const k of Object.keys(result))if(Object.hasOwn(obj,k)&&obj[k]!=null&&typeof obj[k]===typeof result[k])result[k]=copyData(obj[k])
+ return result
+}
+function initP(p,legacy={}){
+ if(!p||typeof p!=='object'||Array.isArray(p))throw Error('profil')
+ p.history??=[]
+ if(!Array.isArray(p.history)||p.hard&&(!Array.isArray(p.hard)||p.hard.some(x=>typeof x!=='string')))throw Error('historique')
+ p.prefs=pickData(p.prefs||legacy,defaultPrefs)
+ if(!grades.includes(p.prefs.niveau))p.prefs.niveau='CP'
+ if(!['0','10','15','30'].includes(p.prefs.sessLen))p.prefs.sessLen='30'
+ p.books??=[pickData(legacy,defaultList)]
+ if(!Array.isArray(p.books))throw Error('listes')
+ p.books=p.books.map(b=>({...pickData(b,defaultList),id:typeof b.id==="string"?b.id:uid25()}))
+ if(!p.books.some(b=>!b.archived))p.books.push({...defaultList,id:uid25()})
+ if(!Number.isInteger(p.active)||!p.books[p.active]||p.books[p.active].archived)p.active=p.books.findIndex(b=>!b.archived)
+ return p
+}
+function migrate(d){
+ if(!d.eleves||Array.isArray(d.eleves)||typeof d.eleves!=='object')throw Error('profils')
+ for(const p of Object.values(d.eleves))initP(p,d)
+ if(!Object.keys(d.eleves).length||d.guest)d.guest=initP(d.guest||{},d)
+ if(!Object.hasOwn(d.eleves,d.currentEleve||''))d.currentEleve=Object.keys(d.eleves)[0]||''
+ for(let k of [...Object.keys(defaultPrefs),'liste','verbes','splitWords','tensConj'])delete d[k]
+ d.version='2.5'
+ return d
+}
+function currentP(){return store.currentEleve?store.eleves[store.currentEleve]:store.guest}
+function book(){const p=currentP();return p.books[p.active]}
+function prefs(){return currentP().prefs}
+store.eleves??={}
+if(!store.version&&storageOK){
+ try{if(localStorage.getItem(STORE_KEY)&&!localStorage.getItem(STORE_KEY+'Backup22'))localStorage.setItem(STORE_KEY+'Backup22',JSON.stringify(store))}catch{}
+}
+migrate(store)
+function syncProfile(){
+ stopAudioTimers();delArmed=clearArmed=false
+ $('delEleveBtn').textContent='🗑️ Supprimer';$('suiviClearBtn').textContent="Effacer l’historique de cet élève"
+ $('setupStatus').textContent=$('ocrStatus').textContent=$('listenStatus').textContent=''
+ $('verbFind').value='';$('verbShelf').open=false
+ $('newEleveForm').classList.add('hidden');$('renameEleveForm').classList.add('hidden')
+ restore();refreshEleveSel();refreshVoices();updateSylWarning();updateConjPreview();saveStore()
+}
+function restore(){
+ const p=prefs(),b=book()
+ niveauSel.value=p.niveau;sessLenSel.value=p.sessLen;applyNiveauDefaults()
+ for(const k of Object.keys(NIV_DEFAULTS[p.niveau]))if(typeof p.opts[k]==='boolean')$('ex-'+k).checked=p.opts[k]
+ for(let id of ['caps','tolAccents','skipPunct'])$(id).checked=p.rules[id]??(id==='caps')
+ $('liste').value=b.liste;$('verbes').value=b.verbes;$('tensConj').value=b.tensConj
+ $('splitWords').checked=b.splitWords;$('adaptive').checked=p.adaptive;$('hints25').value=p.hints
+ $('rateSel').value=p.rate;rateLabel()
+ $('bookName').value=b.name
+ $('shelfBtn').textContent='Bibliothèque · '+currentP().books.length
+}
+function hintChange(){prefs().hints=$('hints25').value;saveStore()}
+function renameBook(el){book().name=el.value.trim().slice(0,60)||'Sans titre';saveStore()}
+function focusBook(i){
+ const p=currentP()
+ p.active=i;p.books[i].archived=false
+ $('panel25').close();syncProfile()
+ if(view==='home')home()
+ else $('bookName').scrollIntoView({block:'center'})
+}
+function newBook(clone=false){
+ let p=currentP(),b=clone?copyData(book()):{...defaultList,name:'Dictée '+(p.books.length+1),tensConj:book().tensConj}
+ if(clone)b.name+=' · copie'
+ b.id=uid25();p.books.push(b);focusBook(p.books.length-1)
+ $('bookName').focus();$('bookName').select()
+}
+function changeBook(i,remove=false){
+ let p=currentP(),b=p.books[i],prev=book()
+ if(remove){
+ if(!confirm('Supprimer « '+b.name+' » pour ce profil ? Les résultats passés sont conservés.'))return
+ p.books.splice(i,1)
+ }else b.archived=!b.archived
+ p.active=p.books.indexOf(prev)
+ initP(p);syncProfile();shelf()
+}
+function dialog25(title,html){
+ const d=$('panel25')
+ $('dialogTitle').textContent=title;$('dialogBody').innerHTML=html
+ if(!d.open)d.showModal()
+ d.scrollTop=0
+}
+function shelf(child=false){
+ let p=currentP()
+ let rows=p.books.map((b,i)=>{
+ if(child&&b.archived)return ''
+ const record=p.history.slice().reverse().find(h=>h.list===b.id&&b.id)
+ const lastExam=p.history.slice().reverse().find(h=>h.list===b.id&&h.answers&&h.total)
+ const count=[b.liste,b.verbes].join('\n').split('\n').filter(l=>l.trim()).length
+ return '<div class="book25 '+(i===p.active?'chosen25':'')+'"><button class="pick25" onclick="focusBook('+i+')"><strong>'+esc(b.name)+'</strong><small>'+(b.archived?'Archivée · toucher pour restaurer':(i===p.active?'En cours · ':'')+count+' ligne'+(count!==1?'s':'')+(record?' · Dernier score '+record.score+'/'+record.total:'')+(lastExam?' · Dernier bilan '+Math.round(100*lastExam.score/lastExam.total)+' %':''))+'</small></button>'+(child?'':'<div class="actions25"><button onclick="changeBook('+i+')">'+(b.archived?'Restaurer':'Archiver')+'</button><button onclick="changeBook('+i+',true)">Supprimer</button></div>')+'</div>'
+ }).join('')
+ dialog25('Mes dictées', (child?'':'<button class="btn-main" onclick="newBook()">＋ Nouvelle liste</button>')+rows+(child?'':'<p class="help">Sélectionnez une liste pour la modifier. Les changements sont enregistrés automatiquement.</p><div class="actions25"><button onclick="newBook(true)">Dupliquer la liste active</button><button onclick="share25()">Attribuer</button><button onclick="exportOne()">Exporter la liste</button><button onclick="$(\'oneFile\').click()">Importer une liste</button></div>'))
+}
+function share25(){
+ let rows=Object.keys(store.eleves).map((n,i)=>n===store.currentEleve?'':'<label class="book25"><input type="checkbox" value="'+i+'"> '+esc(n)+'</label>').join('')
+ dialog25('Attribuer une copie','<p>'+esc(book().name)+' · Chaque élève recevra une copie indépendante, sans changement de ses réglages.</p>'+(rows?rows+'<button class="btn-main" onclick="assign25()">Confirmer</button>':'<p>Créez un autre profil pour lui attribuer cette liste.</p>'))
+}
+function assign25(){
+ let targets=checked25()
+ if(!targets.length)return
+ for(let i of targets){
+ const p=Object.values(store.eleves)[i],b=copyData(book())
+ b.id=uid25();p.books.push(b)
+ }
+ saveStore();$('panel25').close();flashEleveStatus('Liste ajoutée à '+targets.length+' bibliothèque(s).',true)
+}
+function exportOne(){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({dictee:pickData(book(),defaultList)},null,2)],{type:'application/json'}))
+ a.download='dictee-'+book().name.replace(/[^a-zA-Z0-9À-ÿ-]+/g,'-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('oneFile').onchange=async e=>{
+ const p=currentP(),f=e.target.files[0];e.target.value=''
+ if(!f)return
+ try{
+ const b=JSON.parse(await f.text()).dictee
+ if(!b||typeof b.liste!=='string'||typeof b.verbes!=='string'||!Object.hasOwn(TENSES,b.tensConj)||p!==currentP())throw Error()
+ p.books.push({...pickData(b,defaultList),id:uid25()});focusBook(p.books.length-1)
+ }catch{alert('Choisissez un fichier JSON exporté avec « Exporter la liste ».')}
+}
 function saveStore(){ if(!storageOK) return; try{ localStorage.setItem(STORE_KEY, JSON.stringify(store)); }catch(e){storageOK=false;$('storageWarn').classList.add('show')} }
 
 /* ---------- Gestion des élèves (sans prompt/confirm) ---------- */
@@ -419,8 +699,7 @@ function addEleve(){
   if(!name){ flashEleveStatus('Écrivez un prénom.', false); return; }
   if(store.eleves[name]){ flashEleveStatus('Cet élève existe déjà.', false); return; }
   store.eleves[name]=Object.keys(store.eleves).length?{history:[]}:(store.guest||{history:[]});delete store.guest;
-  store.currentEleve=name;
-  saveStore(); refreshEleveSel();
+  store.currentEleve=name;initP(store.eleves[name]);syncProfile();
   newForm.classList.add('hidden'); newName.value='';
   flashEleveStatus(name+' ajouté ✓', true);
   speak('Bonjour ' + name + ' !');
@@ -437,7 +716,7 @@ function doRename(){
   if(!old || !nv || nv===old){ renForm.classList.add('hidden'); return; }
   if(store.eleves[nv]){ flashEleveStatus('Ce prénom existe déjà.', false); return; }
   store.eleves[nv]=store.eleves[old]; delete store.eleves[old];
-  store.currentEleve=nv;
+  store.currentEleve=nv;delArmed=false;
   saveStore(); refreshEleveSel(); renForm.classList.add('hidden');
   flashEleveStatus('Renommé en '+nv+' ✓', true);
 }
@@ -449,10 +728,10 @@ document.getElementById('delEleveBtn').addEventListener('click', function(){
   delArmed=false; this.textContent='🗑️ Supprimer';
   delete store.eleves[name];
   store.currentEleve=Object.keys(store.eleves)[0]||'';
-  saveStore(); refreshEleveSel();
+  if(!store.currentEleve)store.guest=initP({});syncProfile();
   flashEleveStatus(name+' supprimé.', true);
 });
-document.getElementById('eleve').addEventListener('change', e=>{ store.currentEleve=e.target.value;player();header();saveStore(); });
+document.getElementById('eleve').addEventListener('change', e=>{ store.currentEleve=e.target.value;syncProfile(); });
 
 /* ---------- Export / Import ---------- */
 document.getElementById('exportBtn').addEventListener('click', ()=>{
@@ -477,7 +756,7 @@ document.getElementById('importInput').addEventListener('change', (e)=>{
       }
       if(!confirm('Remplacer les profils, les listes et les réglages de cet appareil par la sauvegarde ?'))return;
       data.eleves=data.eleves||{}; data.voiceName=data.voiceName||''; data.rate=data.rate||0.9;
-      store=data; saveStore(); refreshEleveSel(); restore(); refreshVoices();updateConjPreview();
+      store=migrate(data);syncProfile();
       flashEleveStatus('Sauvegarde importée ✓', true);
     }catch(err){ flashEleveStatus('Fichier illisible — utilisez un export de l\'application.', false); }
   };
@@ -550,13 +829,13 @@ function updateSylWarning(){
 function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
 document.getElementById('scanBtn').addEventListener('click', ()=>document.getElementById('photoInput').click());
 document.getElementById('photoInput').addEventListener('change', async (e)=>{
-  const file = e.target.files[0]; if(!file) return;
+  const scanBook=book();const file = e.target.files[0]; if(!file) return;
   const status = document.getElementById('ocrStatus');
   status.textContent = "Lecture de la photo en cours…";
   try{
     if(!window.Tesseract){ await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.0.4/dist/tesseract.min.js'); }
     const { data:{text} } = await Tesseract.recognize(file, 'fra');
-    const lines = text.split('\n').map(l=>l.trim()).filter(l=>l.length>1);
+    if(book()!==scanBook)return;const lines = text.split('\n').map(l=>l.trim()).filter(l=>l.length>1);
     if(lines.length===0){ status.textContent = "Aucun texte détecté — complétez la liste à la main."; return; }
     const ta = document.getElementById('liste');
     ta.value = (ta.value.trim()? ta.value.trim()+"\n":"") + lines.join("\n");
@@ -594,8 +873,8 @@ function applyNiveauDefaults(){
   document.getElementById('row-verbes').style.display = (niveauSel.value==='CP'||niveauSel.value==='CE1') ? 'none' : 'block';
   document.getElementById('tensConj').value = niveauSel.value==='CE2' ? 'present' : niveauSel.value==='CM1' ? 'futur' : 'imparfait';
 }
-niveauSel.addEventListener('change', ()=>{ applyNiveauDefaults();store.opts={};store.splitWords=false; store.niveau=niveauSel.value; store.tensConj=document.getElementById('tensConj').value; saveStore();updateSylWarning();updateConjPreview(); });
-sessLenSel.addEventListener('change', ()=>{ store.sessLen=sessLenSel.value; saveStore(); });
+niveauSel.addEventListener('change', ()=>{ applyNiveauDefaults();prefs().opts={};book().splitWords=false; prefs().niveau=niveauSel.value; book().tensConj=document.getElementById('tensConj').value; saveStore();updateSylWarning();updateConjPreview(); });
+sessLenSel.addEventListener('change', ()=>{ prefs().sessLen=sessLenSel.value; saveStore(); });
 
 /* ---------- Génération des exercices ---------- */
 const spellBank=new Map()
@@ -1508,7 +1787,7 @@ $('verbMatches').addEventListener('click',e=>{
  $('verbMatches').querySelector('[data-verb="'+v+'"]')?.focus({preventScroll:true})
 })
 
-function getVerbes(){return [...new Set($('verbes').value.split(/[,;\n]/).map(low).filter(Boolean).map(v=>verbLookup.get(foldVerb(v))||v))]}
+function getVerbes(raw=$('verbes').value){return [...new Set(raw.split(/[,;\n]/).map(low).filter(Boolean).map(v=>verbLookup.get(foldVerb(v))||v))]}
 function conjItemsFor(){
  let tense=$('tensConj').value,out=[],errs=[]
  for(let inf of getVerbes()){
@@ -1586,7 +1865,7 @@ document.getElementById('startBtn').addEventListener('click', ()=>{
     mystere: document.getElementById('ex-mystere').checked,
     famille: document.getElementById('ex-famille').checked
   };
-  queue = buildQueue(items, families, opts);
+  mode25='normal';sessionTitle=demo25?'Découverte':book().name;sessionList=demo25?'':book().id;queue = buildQueue(items, families, opts);
   const uncovered=items.filter(it=>!queue.some(q=>q.item===it))
   if(uncovered.length){$('setupStatus').textContent='Aucun exercice adapté pour '+uncovered.map(it=>it.text).join(', ')+'. Activez la dictée flash ou adaptez les choix de la séance.';return}
   if(queue.length===0){ document.getElementById('setupStatus').textContent="Aucun exercice possible avec ces réglages — cochez au moins un type adapté à votre liste."; return; }
@@ -1608,6 +1887,7 @@ document.getElementById('quitBtn').addEventListener('click', ()=>route(0));
 document.getElementById('restartBtn').addEventListener('click', ()=>route(0));
 document.getElementById('retryMissBtn').addEventListener('click', ()=>{
   if(missedItems.length===0) return;
+  if(mode25==='exam'){launch25('hard',missedItems.map(x=>({item:x.item,type:'oral25'})),'Reprise du bilan');return}
   queue = interleave(missedItems); qi=0; score=0; missedItems=[]; streak=0;
   scrRes.style.display='none'; scrExo.style.display='block'; showExercise();
 });
@@ -1621,7 +1901,7 @@ document.getElementById('suiviClearBtn').addEventListener('click', function(){
   if(!name || !store.eleves[name]) return;
   if(!clearArmed){ clearArmed=true; this.textContent='Confirmer l\'effacement ?'; setTimeout(()=>{ clearArmed=false; this.textContent='Effacer l\'historique de cet élève'; }, 2500); return; }
   clearArmed=false; this.textContent='Effacer l\'historique de cet élève';
-  store.eleves[name].history=[];delete store.eleves[name].mastery; saveStore(); showSuivi();
+  store.eleves[name].history=[];delete store.eleves[name].mastery;store.eleves[name].hard=[]; saveStore(); showSuivi();
 });
 function showSuivi(){
   scrSuivi.style.display='block';
@@ -1639,7 +1919,7 @@ function showSuivi(){
   const name=store.currentEleve;
   const el=name? store.eleves[name] : null;
   if(name && el && el.history && el.history.length){
-    const rows = el.history.slice(-10).reverse().map(h=>`<div class="check-row"><div><div class="t">${esc(h.date)} — ${h.score} / ${h.total}</div><div class="d">${h.missed.length? 'à revoir : '+h.missed.map(esc).join(', ') : 'sans faute, bravo !'}</div></div></div>`).join('');
+    const rows = el.history.slice(-10).reverse().map(h=>`<div class="check-row"><div><div class="t">${esc(h.date)} ${esc(h.title||'')} — ${h.score} / ${h.total}</div><div class="d">${h.missed.length? 'à revoir : '+h.missed.map(esc).join(', ') : 'sans faute, bravo !'}</div>${Array.isArray(h.answers)?'<details><summary>Voir les réponses</summary>'+detail25(h.answers)+'</details>':''}</div></div>`).join('');
     const counts={};
     el.history.forEach(h=>h.missed.forEach(w=>counts[w]=(counts[w]||0)+1));
     const worst=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8);
@@ -1655,13 +1935,14 @@ function showSuivi(){
 }
 function recordSession(){
   const e=player();e.history??=[];
-  e.history.push({date:new Date().toLocaleDateString('fr-FR'), score, total:queue.length, missed:[...new Set(missedItems.map(m=>missLabel(m)))]});
+  e.history.push({title:sessionTitle,list:sessionList,answers:mode25==='exam'?summary25():null,date:new Date().toLocaleDateString('fr-FR'), score, total:queue.length, missed:[...new Set(missedItems.map(m=>missLabel(m)))]});
   if(e.history.length>50) e.history.shift();
   saveStore();
 }
 
 function updateProgress(){
   const ex=queue[qi];
+  if(mode25==='exam'){progress.innerHTML=bird()+'<span>Bilan · '+(qi+1)+' / '+queue.length+'</span><div class="track"><div style="width:'+100*qi/queue.length+'%"></div></div>';return}
   progress.innerHTML=bird()+'<span>Défi '+(qi+1)+' / '+queue.length+'</span><div class="track"><div style="width:'+100*(qi+Number(answered))/queue.length+'%"></div></div><b class="award">'+(answered&&streak?'+1 ⭐':score+' ⭐')+'</b>';
 }
 function showExercise(){$('soundAlert').textContent='';view='play';answered=false;player();header();scrollTo(0,0);
@@ -1670,7 +1951,7 @@ function showExercise(){$('soundAlert').textContent='';view='play';answered=fals
   const ex = queue[qi];
   updateProgress();
   exoZone.innerHTML='';
-  if(ex.type==='syllabe') renderSyllabe(ex);
+  if(ex.type==='oral25')oral25(ex);else if(ex.type==='syllabe') renderSyllabe(ex);
   else if(ex.type==='graphie') renderGraphie(ex);
   else if(ex.type==='lettres') renderLettres(ex);
   else if(ex.type==='lettresSyl') renderLettresSyl(ex);
@@ -1690,7 +1971,7 @@ function finishExercise(correct, ex){
  exoZone.querySelectorAll('.answer-strip button').forEach(el=>el.disabled=true)
  
   if(correct){ score++; streak++; } else { streak=0; missedItems.push(ex); }
-  bumpMastery(ex, correct);saveStore();
+  if(!demo25){remember25(ex,correct);bumpMastery(ex,correct)}saveStore();
   nextBtn.classList.remove('hidden');
   updateProgress();
 }
@@ -1716,6 +1997,7 @@ function showResults(){view='results';header();$('resultPet').innerHTML=bird();s
     mz.innerHTML = `<p>Tout est réussi, bravo ! 🎉</p>`;
     document.getElementById('retryMissBtn').classList.add('hidden');
   }
+  if(mode25==='exam')mz.innerHTML='<h3>'+esc(sessionTitle)+'</h3>'+detail25(summary25())
 }
 document.getElementById('printBtn').addEventListener('click', ()=>{
   const words = missedItems.length? [...new Set(missedItems.map(m=>missLabel(m)))] : sessionWords;
@@ -1962,6 +2244,8 @@ function renderMystere(ex){ex.helped=false;
     if(hintLevel>=ex.hints.length-1){ hintBtn.disabled=true; }
     promptZone.textContent = ex.hints.slice(0,hintLevel+1).join(' ');
   });
+  if(prefs().hints==='none'){hintBtn.hidden=true;promptZone.textContent='Écoute puis écris le mot.'}
+  if(prefs().hints==='plus')hintBtn.click()
   if(ex.hints.length<=1) hintBtn.disabled=true;
   document.getElementById('checkMystere').addEventListener('click', ()=>{
     if(written(ex,ex.word,$('mystereInput'),$('fbMystere'),false)){$('checkMystere').disabled=true;hintBtn.disabled=true}
@@ -2040,44 +2324,26 @@ function renderTerminaison(ex){
 }
 
 /* ---------- Restauration des réglages ---------- */
-function restore(){
-  const ta=document.getElementById('liste');
-  ta.value=store.liste||'';
-  updateSylWarning();
-  if(store.niveau){ niveauSel.value = store.niveau; }
-  if(store.sessLen!==undefined){ sessLenSel.value = store.sessLen; }
-  applyNiveauDefaults();
-  if(store.opts){ for(const k in store.opts){ const el=document.getElementById('ex-'+k); if(el) el.checked = store.opts[k]; } }
-  for(let id of ['caps','tolAccents','skipPunct'])$(id).checked=store.rules?.[id]??(id==='caps')
-  updateSylWarning()
-  if(typeof store.splitWords === 'boolean'){ document.getElementById('splitWords').checked = store.splitWords; }
-  if(typeof store.adaptive === 'boolean'){ document.getElementById('adaptive').checked = store.adaptive; }
-  document.getElementById('verbes').value=store.verbes||'';
-  if(store.tensConj){ document.getElementById('tensConj').value = store.tensConj; }
-  const rateSel=document.getElementById('rateSel');
-  rateSel.value = store.rate;
-  rateLabel();
-}
 function rateLabel(){const rateSel=document.getElementById("rateSel"); document.getElementById('rateLabel').textContent = 'Vitesse : '+Number(document.getElementById('rateSel').value).toFixed(2).replace('.',',')+(Number(rateSel.value)<=0.7?' 🐢 (très lent)':Number(rateSel.value)>=1.1?' 🐇 (rapide)':''); }
 (function init(){
   const ta=document.getElementById('liste');
-  ta.addEventListener('input', ()=>{ store.liste=ta.value; saveStore(); updateSylWarning(); updateConjPreview(); });
+  ta.addEventListener('input', ()=>{ book().liste=ta.value; saveStore(); updateSylWarning(); updateConjPreview(); });
   ['syllabe','encodage','graphie','lettres','flash','phrase','chasse','mystere','famille'].forEach(k=>{
     const el=document.getElementById('ex-'+k);
-    el.addEventListener('change', ()=>{ store.opts = store.opts||{}; store.opts[k]=el.checked; saveStore(); });
+    el.addEventListener('change', ()=>{ prefs().opts = prefs().opts||{}; prefs().opts[k]=el.checked; saveStore(); });
   });
-  for(let id of ['caps','tolAccents','skipPunct'])$(id).addEventListener('change',()=>{store.rules??={};store.rules[id]=$(id).checked;saveStore()})
+  for(let id of ['caps','tolAccents','skipPunct'])$(id).addEventListener('change',()=>{prefs().rules??={};prefs().rules[id]=$(id).checked;saveStore()})
   $('ex-chasse').addEventListener('change',updateSylWarning)
   $('ex-famille').addEventListener('change',updateSylWarning)
-  document.getElementById('splitWords').addEventListener('change', e=>{ store.splitWords=e.target.checked; saveStore(); updateSylWarning(); });
-  document.getElementById('adaptive').addEventListener('change', e=>{ store.adaptive=e.target.checked; saveStore(); });
+  document.getElementById('splitWords').addEventListener('change', e=>{ book().splitWords=e.target.checked; saveStore(); updateSylWarning(); });
+  document.getElementById('adaptive').addEventListener('change', e=>{ prefs().adaptive=e.target.checked; saveStore(); });
   const verbesTa=document.getElementById('verbes');
-  verbesTa.addEventListener('input', ()=>{ store.verbes=verbesTa.value; saveStore();updateSylWarning();updateConjPreview(); });
-  document.getElementById('tensConj').addEventListener('change', e=>{ store.tensConj=e.target.value; saveStore();updateSylWarning();updateConjPreview(); });
+  verbesTa.addEventListener('input', ()=>{ book().verbes=verbesTa.value; saveStore();updateSylWarning();updateConjPreview(); });
+  document.getElementById('tensConj').addEventListener('change', e=>{ book().tensConj=e.target.value; saveStore();updateSylWarning();updateConjPreview(); });
   const rateSel=document.getElementById('rateSel');
-  rateSel.addEventListener('input', ()=>{ store.rate=Number(rateSel.value); saveStore(); rateLabel(); });
-  document.getElementById('voiceSel').addEventListener('change', e=>{ store.voiceName=e.target.value; saveStore(); speak('Bonjour ! Je lis les mots de la dictée.'); });
-  restore();
+  rateSel.addEventListener('input', ()=>{ prefs().rate=Number(rateSel.value); saveStore(); rateLabel(); });
+  document.getElementById('voiceSel').addEventListener('change', e=>{ prefs().voiceName=e.target.value; saveStore(); speak('Bonjour ! Je lis les mots de la dictée.'); });
+  restore();saveStore();
   refreshEleveSel();
   refreshVoices();
   updateSylWarning();

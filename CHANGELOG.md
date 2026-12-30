@@ -2,6 +2,29 @@
 
 [Retour au guide d’utilisation](README.md) · [Ouvrir l’application](https://cdenner-jerez-collab.github.io/dictee-maligne/)
 
+Les étapes 2.3 et 2.4 sont incluses dans la livraison 2.5 du 30 décembre 2026.
+
+## 2.5 — Modes de révision et dictée bilan
+
+- Accueil avec la dictée du jour, les difficultés du profil, le mélange de listes et le bilan.
+- Bilan de la liste complète avec réécoute, sans indice. Score, corrections et étoiles à la fin uniquement.
+- Consultation des réponses récentes dans le suivi adulte et reprise des erreurs.
+- Fiche à imprimer pour une dictée lue par un adulte dans le même ordre que le bilan.
+
+## 2.4 — Bibliothèque individuelle
+
+- Titres, sélection, création, modification automatique, duplication, archivage, restauration et suppression.
+- Copie vers un ou plusieurs autres profils sans partager les résultats.
+- Export et import JSON d’une seule dictée, distincts de la sauvegarde globale.
+- Affichage du dernier score et du dernier pourcentage de bilan disponible par liste.
+
+## 2.3 — Profils et migration
+
+- Copie des réglages et de la liste commune de 2.2 dans chaque profil existant.
+- Personnalisation des activités, du niveau, de l’audio, des indices, des corrections, de la révision intelligente et de la durée.
+- Ajout du format express de dix défis.
+- Conservation de l’historique et du vestiaire, sans création de compte en ligne.
+
 ## 2.2 — 30 décembre 2026
 
 ### Répertoire de conjugaison
